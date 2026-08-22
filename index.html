@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C8CBE0">
+  <meta name="description" content="卓琳凌的个人作品集：过往履历、Vibe Coding 项目与好奇心试验场。">
+  <title>卓琳凌 · Whimsical Thinker</title>
+  <style>
+    :root {
+      --periwinkle: #c8cbe0;
+      --paper: #f8f8f4;
+      --ink: #111218;
+      --lime: #c9ff3d;
+      --violet: #7564c6;
+      --white-72: rgba(255, 255, 255, 0.72);
+      --line: rgba(255, 255, 255, 0.72);
+      --page-pad: clamp(20px, 4vw, 68px);
+      --nav-h: 78px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: rgba(255, 255, 255, 0.58) rgba(17, 18, 24, 0.14);
+      scrollbar-width: thin;
+    }
+
+    *::-webkit-scrollbar { width: 10px; height: 10px; }
+    *::-webkit-scrollbar-track { background: rgba(17, 18, 24, 0.14); }
+    *::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.58); border: 2px solid transparent; background-clip: padding-box; }
+    *::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.78); }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--paper);
+      background: var(--ink);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a[href] { cursor: pointer; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+
+    .site-nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--page-pad);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(200, 203, 224, 0.96);
+    }
+
+    .brand, .nav-actions, .nav-links { display: flex; align-items: center; }
+    .brand { gap: 11px; flex: 0 0 auto; }
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--violet);
+      color: white;
+      font: 700 18px/1 Georgia, serif;
+    }
+    .brand-name { font-size: 14px; font-weight: 900; letter-spacing: 0.055em; white-space: nowrap; }
+    .nav-actions { gap: clamp(20px, 3vw, 44px); }
+    .nav-links { gap: clamp(18px, 2.3vw, 34px); }
+    .nav-links a {
+      position: relative;
+      color: var(--white-72);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      transition: color 180ms ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -7px;
+      height: 1px;
+      background: white;
+      transition: right 180ms ease;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { right: 0; }
+
+    .catch-button {
+      display: inline-grid;
+      place-items: center;
+      min-height: 34px;
+      padding: 0 15px;
+      border-radius: 4px;
+      color: var(--ink);
+      background: var(--lime);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+    .catch-button:hover { transform: translateY(-2px); background: #dcff7d; }
+    .catch-button:active { transform: translateY(0); }
+
+    .hero {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      height: 100svh;
+      min-height: 620px;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: var(--periwinkle);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.19;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Ccircle cx='1.5' cy='1.5' r='.75' fill='%23ffffff'/%3E%3C/svg%3E");
+      background-size: 22px 22px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: var(--nav-h) var(--page-pad) 20px;
+      z-index: -1;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .wordmark {
+      position: absolute;
+      z-index: 1;
+      top: clamp(88px, 11.5vh, 122px);
+      left: 50%;
+      width: calc(100% - (var(--page-pad) * 1.36));
+      margin: 0;
+      transform: translateX(-50%);
+      color: var(--paper);
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: clamp(72px, 11vw, 220px);
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: 0.028em;
+      text-align: center;
+      white-space: nowrap;
+      animation: wordmark-in 900ms cubic-bezier(.2,.72,.18,1) both;
+    }
+
+    @keyframes wordmark-in {
+      from { opacity: 0; transform: translate(-50%, 30px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .character-stage {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: -1.8vh;
+      width: min(48vw, 660px);
+      height: calc(100% - var(--nav-h) + 8px);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .character-stage canvas,
+    .character-fallback {
+      position: absolute;
+      inset: auto 50% 0 auto;
+      width: 100%;
+      height: 100%;
+      transform: translateX(50%);
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    .character-stage canvas { opacity: 0; transition: opacity 300ms ease; }
+    .character-stage.is-ready canvas { opacity: 1; }
+    .character-stage.is-ready .character-fallback { opacity: 0; }
+    .character-fallback { opacity: 0.12; mix-blend-mode: multiply; transition: opacity 200ms ease; }
+    .source-video { position: fixed; width: 2px; height: 2px; left: -10px; bottom: -10px; opacity: 0; pointer-events: none; }
+
+    .positioning {
+      position: absolute;
+      z-index: 5;
+      left: var(--page-pad);
+      bottom: clamp(108px, 19vh, 190px);
+      width: clamp(260px, 25vw, 370px);
+    }
+    .positioning-role {
+      margin: 0 0 13px;
+      font-size: clamp(12px, 1vw, 15px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+    .positioning-copy {
+      margin: 0;
+      max-width: 350px;
+      font-size: clamp(16px, 1.4vw, 22px);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.015em;
+    }
+
+    .profile {
+      position: absolute;
+      z-index: 5;
+      right: var(--page-pad);
+      top: 48%;
+      display: grid;
+      grid-template-columns: 2px minmax(218px, 25vw);
+      gap: 20px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .profile-rule {
+      width: 2px;
+      height: 100%;
+      min-height: 176px;
+      background: white;
+      transform: scaleY(0);
+      transform-origin: top;
+      animation: rule-draw 620ms 500ms cubic-bezier(.24,.7,.2,1) forwards;
+    }
+    @keyframes rule-draw { to { transform: scaleY(1); } }
+    .profile-list { display: grid; align-content: start; gap: 10px; margin: 0; }
+    .profile-row {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 8px;
+      margin: 0;
+      font-size: clamp(11px, 0.85vw, 13px);
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: profile-in 480ms cubic-bezier(.2,.72,.18,1) forwards;
+    }
+    .profile-row:nth-child(1) { animation-delay: 980ms; }
+    .profile-row:nth-child(2) { animation-delay: 1080ms; }
+    .profile-row:nth-child(3) { animation-delay: 1180ms; }
+    .profile-row:nth-child(4) { animation-delay: 1280ms; }
+    .profile-row:nth-child(5) { animation-delay: 1380ms; }
+    @keyframes profile-in { to { opacity: 1; transform: translateY(0); } }
+    .profile-row dt { color: rgba(255, 255, 255, 0.58); }
+    .profile-row dd { margin: 0; font-weight: 700; }
+
+    .hero-actions {
+      position: absolute;
+      z-index: 6;
+      left: var(--page-pad);
+      bottom: 34px;
+      display: flex;
+      gap: 9px;
+    }
+    .pill {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .pill:first-child { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+    .pill:hover { transform: translateY(-2px); color: var(--ink); background: var(--lime); border-color: var(--lime); }
+    .pill:active { transform: translateY(0); }
+
+    .hero-footer {
+      position: absolute;
+      z-index: 5;
+      right: var(--page-pad);
+      bottom: 34px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: 0.12em;
+      text-align: right;
+    }
+
+    .portfolio {
+      position: relative;
+      z-index: 20;
+      background: var(--paper);
+    }
+
+    .content-section {
+      position: relative;
+      scroll-margin-top: var(--nav-h);
+      padding: clamp(104px, 11vw, 178px) var(--page-pad);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(112px, 14vw) 1fr;
+      gap: clamp(24px, 4vw, 72px);
+      align-items: start;
+      padding-top: 18px;
+      border-top: 1px solid currentColor;
+    }
+
+    .section-index,
+    .section-kicker {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.4;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .display-title {
+      margin: 0;
+      max-width: 9ch;
+      font: 900 clamp(74px, 10.4vw, 166px)/.84 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      letter-spacing: .018em;
+      text-transform: uppercase;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 680ms cubic-bezier(.2,.72,.18,1), transform 680ms cubic-bezier(.2,.72,.18,1);
+    }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+    .about-section {
+      min-height: 100svh;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, .75fr) minmax(440px, 1.45fr);
+      gap: clamp(50px, 8vw, 140px);
+      margin-top: clamp(72px, 9vw, 132px);
+      align-items: start;
+    }
+
+    .about-name {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, 56px);
+      font-weight: 900;
+      letter-spacing: -.04em;
+    }
+
+    .about-title {
+      margin: 0;
+      max-width: 22em;
+      color: rgba(17, 18, 24, .62);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.7;
+      letter-spacing: .04em;
+    }
+
+    .about-quote {
+      margin: 0;
+      max-width: none;
+      font-weight: 900;
+      letter-spacing: -.04em;
+    }
+    .quote-lead {
+      display: block;
+      color: var(--violet);
+      font-size: clamp(46px, 6.3vw, 98px);
+      line-height: .98;
+    }
+    .quote-tail {
+      display: block;
+      margin-top: clamp(28px, 3.4vw, 54px);
+      max-width: 18em;
+      font-size: clamp(25px, 3.2vw, 52px);
+      line-height: 1.2;
+    }
+    .about-quote em { color: var(--violet); font-style: normal; }
+
+    .education-section {
+      min-height: 100svh;
+      color: var(--paper);
+      background: #090a0d;
+    }
+    .education-section .section-index { color: #8b7cff; }
+    .education-title {
+      margin: 0;
+      font-size: clamp(54px, 9vw, 142px);
+      font-weight: 900;
+      line-height: .9;
+      letter-spacing: -.065em;
+    }
+    .education-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(230px, .65fr);
+      column-gap: clamp(42px, 8vw, 120px);
+      row-gap: 28px;
+      margin-top: clamp(72px, 9vw, 132px);
+      padding: clamp(34px, 5vw, 72px);
+      border: 1px solid rgba(248, 248, 244, .26);
+      background: rgba(255, 255, 255, .015);
+    }
+    .education-panel::before {
+      content: "";
+      position: absolute;
+      inset: -1px auto -1px -1px;
+      width: 5px;
+      background: var(--violet);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 720ms cubic-bezier(.2,.72,.18,1) 120ms;
+    }
+    .education-panel.is-visible::before { transform: scaleY(1); }
+    .education-school { margin: 0; font-size: clamp(32px, 5vw, 70px); font-weight: 900; line-height: 1.08; letter-spacing: -.045em; }
+    .education-major { margin: 24px 0 0; color: #9a8cff; font-size: clamp(17px, 2vw, 27px); font-weight: 800; letter-spacing: .06em; }
+    .education-copy { grid-column: 1 / -1; margin: 18px 0 0; max-width: 42em; color: rgba(248,248,244,.67); font-size: clamp(18px, 2.1vw, 30px); line-height: 1.8; }
+    .education-meta { align-self: start; text-align: right; }
+    .education-date { margin: 0; color: rgba(248,248,244,.48); font-size: clamp(15px, 1.6vw, 22px); font-weight: 800; letter-spacing: .11em; }
+    .education-degree { margin: 26px 0 0; color: rgba(248,248,244,.68); font-size: 14px; font-weight: 800; line-height: 1.8; }
+    .education-degree strong { color: #9a8cff; }
+
+    .experience-section {
+      color: var(--paper);
+      background: var(--ink);
+    }
+    .experience-section .section-index { color: var(--lime); }
+
+    .role-summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      margin-top: 72px;
+      padding: 24px 0 30px;
+      border-top: 1px solid rgba(255,255,255,.24);
+      border-bottom: 1px solid rgba(255,255,255,.24);
+    }
+    .role-company { margin: 0 0 9px; font-size: clamp(22px, 2.5vw, 38px); font-weight: 900; }
+    .role-name, .role-date { margin: 0; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.6; }
+    .role-date { text-align: right; }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border-bottom: 1px solid rgba(255,255,255,.24);
+    }
+    .metric {
+      min-height: 154px;
+      padding: 24px 18px 24px 0;
+      border-right: 1px solid rgba(255,255,255,.18);
+    }
+    .metric:not(:first-child) { padding-left: 18px; }
+    .metric:last-child { border-right: 0; }
+    .metric strong { display: block; color: var(--lime); font: 900 clamp(30px, 3.4vw, 52px)/1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; letter-spacing: .015em; }
+    .metric span { display: block; margin-top: 12px; color: rgba(255,255,255,.62); font-size: 11px; line-height: 1.45; }
+
+    .job-block { padding: clamp(70px, 8vw, 120px) 0 0; }
+    .job-heading {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 24px;
+      align-items: baseline;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.5);
+    }
+    .job-number, .job-date { margin: 0; color: rgba(255,255,255,.5); font-size: 11px; font-weight: 900; letter-spacing: .1em; }
+    .job-heading h3 { margin: 0; font-size: clamp(24px, 3.2vw, 48px); line-height: 1.14; letter-spacing: -.03em; }
+    .job-content {
+      display: grid;
+      grid-template-columns: minmax(240px, .72fr) minmax(440px, 1.28fr);
+      gap: clamp(44px, 7vw, 112px);
+      margin-top: 40px;
+    }
+    .job-intro { margin: 0; color: rgba(255,255,255,.66); font-size: 14px; line-height: 1.8; }
+    .work-points { margin: 0; padding: 0; list-style: none; }
+    .work-points li { position: relative; padding: 16px 0 16px 24px; border-top: 1px solid rgba(255,255,255,.16); font-size: 14px; line-height: 1.7; }
+    .work-points li:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
+    .work-points li::before { content: "↳"; position: absolute; left: 0; color: var(--lime); font-weight: 900; }
+    .work-points strong { color: white; }
+
+    .projects-section {
+      color: var(--ink);
+      background: var(--periwinkle);
+    }
+    .projects-section .section-index { color: var(--violet); }
+    .projects-list { margin-top: clamp(72px, 9vw, 130px); }
+    .project-link {
+      display: grid;
+      grid-template-columns: 62px minmax(250px, .8fr) minmax(360px, 1.2fr) 48px;
+      gap: clamp(20px, 4vw, 64px);
+      align-items: start;
+      padding: 32px 0;
+      border-top: 1px solid rgba(17,18,24,.52);
+      transition: background-color 180ms ease, padding 180ms ease;
+    }
+    .project-link:last-child { border-bottom: 1px solid rgba(17,18,24,.52); }
+    .project-link:hover { padding-inline: 18px; background: rgba(248,248,244,.76); }
+    .project-link:active { background: rgba(248,248,244,.96); }
+    .project-number, .project-date { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: .1em; }
+    .project-title { margin: 0 0 12px; font-size: clamp(24px, 3vw, 46px); line-height: 1.04; letter-spacing: -.035em; }
+    .project-subtitle { margin: 0; color: rgba(17,18,24,.58); font-size: 12px; font-weight: 700; line-height: 1.55; }
+    .project-copy { margin: 0 0 18px; max-width: 52em; font-size: 14px; line-height: 1.75; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-tags span { padding: 7px 10px; border: 1px solid rgba(17,18,24,.45); border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: .05em; }
+    .project-arrow { font-size: 28px; text-align: right; transition: transform 180ms ease; }
+    .project-link:hover .project-arrow { transform: translate(4px,-4px); }
+
+    .playground-section { color: var(--ink); background: var(--paper); }
+    .hobby-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: clamp(72px, 9vw, 130px);
+      border: 1px solid var(--ink);
+    }
+    .hobby-panel {
+      min-height: clamp(330px, 40vw, 540px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 4vw, 58px);
+    }
+    .hobby-panel + .hobby-panel { border-left: 1px solid var(--ink); }
+    .hobby-panel:first-child { color: white; background: var(--violet); }
+    .hobby-panel:last-child { background: var(--lime); }
+    .hobby-label { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: .14em; }
+    .hobby-title { margin: 0; font: 900 clamp(58px, 7vw, 112px)/.82 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; letter-spacing: .015em; }
+    .hobby-title span { display: block; margin-top: .3em; font-size: .43em; line-height: 1; letter-spacing: .035em; }
+    .hobby-note { margin: 24px 0 0; max-width: 27em; font-size: 13px; font-weight: 700; line-height: 1.6; }
+    .hobby-note strong { display: inline-block; margin-bottom: 6px; font-size: 15px; }
+
+    .contact-section {
+      min-height: 86svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ink);
+      background: var(--lime);
+    }
+    .contact-topline { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid var(--ink); }
+    .contact-title { margin: 70px 0 90px; max-width: 14ch; font: 900 clamp(62px, 9.5vw, 152px)/.82 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; letter-spacing: .01em; }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(50px, 10vw, 150px); }
+    .contact-copy { margin: 0; max-width: 29em; font-size: clamp(20px, 2.2vw, 32px); font-weight: 900; line-height: 1.35; }
+    .contact-list { margin: 0; }
+    .contact-row { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 15px 0; border-top: 1px solid rgba(17,18,24,.45); }
+    .contact-row:last-child { border-bottom: 1px solid rgba(17,18,24,.45); }
+    .contact-row dt { font-size: 10px; font-weight: 900; letter-spacing: .12em; }
+    .contact-row dd { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.45; }
+    .contact-row a { text-decoration: underline; text-underline-offset: 4px; }
+    .contact-row a:hover { text-decoration-thickness: 2px; }
+    .page-footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 92px; padding-top: 18px; border-top: 1px solid var(--ink); font-size: 10px; font-weight: 900; letter-spacing: .12em; }
+
+    @media (max-width: 1000px) {
+      :root { --page-pad: 28px; }
+      .nav-links { display: none; }
+      .wordmark { top: 106px; font-size: clamp(62px, 10.8vw, 108px); }
+      .character-stage { width: min(63vw, 620px); }
+      .positioning { width: 270px; bottom: 138px; }
+      .profile { top: 48%; grid-template-columns: 2px minmax(190px, 25vw); gap: 14px; }
+      .about-grid { grid-template-columns: .7fr 1.3fr; gap: 44px; }
+      .metric-strip { grid-template-columns: repeat(3, 1fr); }
+      .metric:nth-child(3) { border-right: 0; }
+      .metric:nth-child(n+4) { border-top: 1px solid rgba(255,255,255,.18); }
+      .job-content { grid-template-columns: .7fr 1.3fr; gap: 42px; }
+      .project-link { grid-template-columns: 46px minmax(220px,.8fr) minmax(300px,1.2fr) 34px; gap: 22px; }
+    }
+
+    @media (max-width: 720px) {
+      :root { --page-pad: 18px; --nav-h: 66px; }
+      .site-nav { height: var(--nav-h); }
+      .brand-name { font-size: 12px; }
+      .catch-button { min-height: 36px; padding-inline: 13px; }
+      .hero { min-height: 600px; }
+      .hero::after { bottom: 12px; }
+      .wordmark { top: 92px; width: calc(100% - 20px); font-size: clamp(41px, 12.6vw, 88px); letter-spacing: .005em; }
+      .character-stage { width: min(104vw, 530px); height: calc(100% - 90px); bottom: -2vh; }
+      .positioning { left: 18px; bottom: 116px; width: min(55vw, 235px); }
+      .positioning-role { max-width: 170px; font-size: 10px; line-height: 1.35; }
+      .positioning-copy { font-size: clamp(13px, 3.7vw, 17px); line-height: 1.42; }
+      .profile { top: 45%; right: 15px; grid-template-columns: 2px minmax(124px, 31vw); gap: 9px; text-shadow: 0 1px 1px rgba(17, 18, 24, .22); }
+      .profile-rule { min-height: 150px; }
+      .profile-list { gap: 7px; }
+      .profile-row { display: block; font-size: 9px; line-height: 1.4; }
+      .profile-row dt { margin-bottom: 1px; }
+      .profile-row dd { overflow-wrap: anywhere; }
+      .hero-actions { left: 18px; bottom: 24px; gap: 7px; }
+      .pill { min-height: 40px; padding: 0 13px; font-size: 10px; }
+      .hero-footer { right: 18px; bottom: 26px; font-size: 8px; }
+      .content-section { padding: 96px var(--page-pad); }
+      .section-head { grid-template-columns: 1fr; gap: 24px; }
+      .display-title { font-size: clamp(58px, 19vw, 96px); }
+      .about-grid { grid-template-columns: 1fr; gap: 42px; margin-top: 58px; }
+      .quote-lead { font-size: clamp(48px, 14vw, 74px); }
+      .quote-tail { font-size: clamp(24px, 7.4vw, 40px); }
+      .education-title { font-size: clamp(56px, 18vw, 92px); }
+      .education-panel { grid-template-columns: 1fr; gap: 28px; margin-top: 58px; padding: 34px 26px; }
+      .education-meta { text-align: left; }
+      .education-copy { grid-column: 1; margin-top: 6px; font-size: 17px; line-height: 1.72; }
+      .role-summary { grid-template-columns: 1fr; margin-top: 56px; }
+      .role-date { text-align: left; }
+      .metric-strip { grid-template-columns: repeat(2, 1fr); }
+      .metric, .metric:nth-child(3) { border-right: 1px solid rgba(255,255,255,.18); }
+      .metric:nth-child(even) { border-right: 0; }
+      .metric:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.18); }
+      .job-heading { grid-template-columns: 36px 1fr; }
+      .job-date { grid-column: 2; }
+      .job-content { grid-template-columns: 1fr; gap: 34px; }
+      .project-link { grid-template-columns: 38px 1fr 30px; gap: 14px; padding: 28px 0; }
+      .project-detail { grid-column: 2 / -1; }
+      .project-arrow { grid-column: 3; grid-row: 1; }
+      .hobby-board { grid-template-columns: 1fr; }
+      .hobby-panel { min-height: 350px; }
+      .hobby-panel + .hobby-panel { border-left: 0; border-top: 1px solid var(--ink); }
+      .contact-title { margin-block: 58px 72px; font-size: 15.4vw; }
+      .contact-grid { grid-template-columns: 1fr; gap: 52px; }
+      .contact-row { grid-template-columns: 90px 1fr; }
+      .page-footer { flex-direction: column; gap: 9px; margin-top: 72px; }
+    }
+
+    @media (max-width: 430px) {
+      .brand-name { max-width: 86px; line-height: 1.05; white-space: normal; }
+      .wordmark { top: 82px; font-size: 12.3vw; }
+      .character-stage { width: 111vw; left: 51.5%; }
+      .profile { top: 44%; }
+      .hero-footer { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      /* Accessibility override: decorative entrance motion must never outlive the reduced-motion preference. */
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+      .profile-rule { transform: scaleY(1); }
+      .profile-row { opacity: 1; transform: none; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+
+    @media (forced-colors: active) {
+      * { scrollbar-color: auto; }
+      .site-nav, .hero, .content-section { forced-color-adjust: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav" aria-label="主导航">
+    <a class="brand" href="#home" aria-label="卓琳凌首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span class="brand-name">ZHUO LINLING</span>
+    </a>
+    <div class="nav-actions">
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#about">关于我</a>
+        <a href="#projects">创作案例</a>
+        <a href="#experience">工作方法</a>
+      </nav>
+      <a class="catch-button" href="assets/卓琳凌-简历.pdf" download="卓琳凌-简历.pdf" aria-label="下载卓琳凌的 PDF 简历">抓住我</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <h1 class="wordmark" id="hero-title">ZHUO LINLING</h1>
+
+      <div class="character-stage" id="characterStage" aria-label="动态 3D 潮玩女孩形象">
+        <img class="character-fallback" src="assets/hero-character-22533-poster.png" alt="" aria-hidden="true">
+        <canvas id="characterCanvas" aria-hidden="true"></canvas>
+        <video class="source-video" id="characterVideo" src="assets/hero-character-22533.mp4" poster="assets/hero-character-22533-poster.png" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+
+      <div class="positioning">
+        <p class="positioning-role">AI PRODUCT MANAGER</p>
+        <p class="positioning-copy">把奇思妙想，<br>变成好玩、能落地的产品</p>
+      </div>
+
+      <aside class="profile" aria-label="个人档案">
+        <span class="profile-rule" aria-hidden="true"></span>
+        <dl class="profile-list">
+          <div class="profile-row"><dt>姓名</dt><dd>卓琳凌</dd></div>
+          <div class="profile-row"><dt>邮箱</dt><dd>1607601703@qq.com</dd></div>
+          <div class="profile-row"><dt>地址</dt><dd>浙江·杭州</dd></div>
+          <div class="profile-row"><dt>求职意向</dt><dd>AI产品经理</dd></div>
+          <div class="profile-row"><dt>公司</dt><dd>腾讯音乐娱乐有限公司<br>(2024.08–2026.04)</dd></div>
+        </dl>
+      </aside>
+
+      <div class="hero-actions" aria-label="首屏操作">
+        <a class="pill" href="#projects">探索作品&nbsp;→</a>
+        <a class="pill" href="#about">认识我&nbsp;↓</a>
+      </div>
+
+      <p class="hero-footer">WHIMSICAL THINKER<br>HANGZHOU&nbsp;&nbsp;2026</p>
+    </section>
+
+    <div class="portfolio">
+      <section class="content-section about-section" id="about" aria-labelledby="about-title">
+        <header class="section-head" data-reveal>
+          <p class="section-index">01 / 06<br>ABOUT ME</p>
+          <h2 class="display-title" id="about-title">CURIOUS<br>BY NATURE.</h2>
+        </header>
+
+        <div class="about-grid">
+          <div data-reveal>
+            <p class="about-name">卓琳凌</p>
+            <p class="about-title">沙发能量吸收者 / 随机人生玩家<br>AI PRODUCT MANAGER · HANGZHOU</p>
+          </div>
+          <p class="about-quote" data-reveal>
+            <span class="quote-lead">永葆好奇，<br>永远探索。</span>
+            <span class="quote-tail">没点文青病的艺术爱好者，不是好<em>Whimsical thinker</em>。</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section education-section" id="education" aria-labelledby="education-title">
+        <header class="section-head" data-reveal>
+          <p class="section-index">02 / 06<br>教育经历</p>
+          <h2 class="education-title" id="education-title">教育经历</h2>
+        </header>
+
+        <article class="education-panel" data-reveal>
+          <div>
+            <h3 class="education-school">北京印刷学院</h3>
+            <p class="education-major">物流工程 · 本科</p>
+          </div>
+          <div class="education-meta">
+            <p class="education-date">2020.09 → 2024.06</p>
+            <p class="education-degree">学历：<strong>本科</strong><br>专业：<strong>物流工程</strong></p>
+          </div>
+          <p class="education-copy">一所和互联网毫无关系的学校，但在这里学会了怎么从零学一件事。物流系统仿真设计、供应链模拟沙盘意外地用在了后来的产运工作中——流程拆解、节点优化、资源协调、跨部门协同，都是类似的事儿；</p>
+        </article>
+      </section>
+
+      <section class="content-section experience-section" id="experience" aria-labelledby="experience-title">
+        <header class="section-head" data-reveal>
+          <p class="section-index">03 / 06<br>EXPERIENCE</p>
+          <h2 class="display-title" id="experience-title">过往履历</h2>
+        </header>
+
+        <div class="role-summary" data-reveal>
+          <div>
+            <p class="role-company">腾讯音乐娱乐集团</p>
+            <p class="role-name">营收产品运营 · 虚拟内容、商业化与增长策略</p>
+          </div>
+          <p class="role-date">2024.08–2026.04<br>HANGZHOU</p>
+        </div>
+
+        <div class="metric-strip" aria-label="关键工作成果" data-reveal>
+          <div class="metric"><strong>6倍</strong><span>内容生产效率提升</span></div>
+          <div class="metric"><strong>10W+</strong><span>每月设计成本降低</span></div>
+          <div class="metric"><strong>¥3998</strong><span>AI 音频首批验证 GMV</span></div>
+          <div class="metric"><strong>+3.6%</strong><span>礼物收入占比提升</span></div>
+          <div class="metric"><strong>+4%</strong><span>核心曝光 UV 止跌回升</span></div>
+          <div class="metric"><strong>+11%</strong><span>新主播人均日流水提升</span></div>
+        </div>
+
+        <article class="job-block" data-reveal>
+          <header class="job-heading">
+            <p class="job-number">01</p>
+            <h3>AIGC 虚拟内容生产平台建设与业务落地</h3>
+            <p class="job-date">2025.09–2026.04</p>
+          </header>
+          <div class="job-content">
+            <p class="job-intro">负责 AIGC 能力在虚拟礼物生产场景的产品化落地，推进内容生产中台一期上线验收与二期功能迭代，围绕短动画、长动画等多类型虚拟外显内容建立标准化生产能力。</p>
+            <ul class="work-points">
+              <li><strong>AI 工作流设计：</strong>梳理 AIGC 生产流程与业务需求，沉淀 Prompt 模板、生成规范与质量标准。</li>
+              <li><strong>平台体验优化：</strong>收集内部使用反馈并评估问题优先级，持续提升生成质量与产品可用率。</li>
+              <li><strong>AI 能力平台迭代：</strong>推动长动画、虚拟勋章、座驾等外显能力接入，以统一参数模板降低业务使用门槛。</li>
+              <li><strong>规模化推广：</strong>通过培训、使用手册与反馈闭环推动平台在公司内部 100+ 用户规模化使用。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job-block" data-reveal>
+          <header class="job-heading">
+            <p class="job-number">02</p>
+            <h3>AI 商业化验证与秀场直播商业化产品运营</h3>
+            <p class="job-date">2024.08-2026.04</p>
+          </header>
+          <div class="job-content">
+            <p class="job-intro">把 AI 能力、用户行为与业务增长放进同一个决策框架：既验证新能力能否被真实付费，也通过礼物、流量、主播成长和用户权益策略持续提升业务效率。</p>
+            <ul class="work-points">
+              <li><strong>AI 音频商业化：</strong>设计主播创作场景中的 AI 音频付费权益，实现首批 GMV 3998 元。</li>
+              <li><strong>礼物运营：</strong>基于消费与售卖数据调整价格、活动机制及权益，礼物收入占比提升 3.6%。</li>
+              <li><strong>流量策略：</strong>联动推荐团队调整核心曝光策略，在大盘下跌时推动 UV 指标止跌回升 4%。</li>
+              <li><strong>主播成长：</strong>搭建新主播成长路径与激励机制，新主播人均日流水提升 11%。</li>
+              <li><strong>用户分层：</strong>优化用户等级体系与权益组合，提高高价值用户的付费效率。</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
+        <header class="section-head" data-reveal>
+          <p class="section-index">04 / 06<br>VIBE CODING</p>
+          <h2 class="display-title" id="projects-title">SHIP THE<br>QUESTION.</h2>
+        </header>
+
+        <div class="projects-list">
+          <a class="project-link" href="https://career-ai-os.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="打开职引 Career OS 项目" data-reveal>
+            <p class="project-number">01</p>
+            <div>
+              <h3 class="project-title">职引 Career OS</h3>
+              <p class="project-subtitle">基于 LLM Agent 的职业成长系统 · MVP<br>2026.07–至今</p>
+            </div>
+            <div class="project-detail">
+              <p class="project-copy">面向职业发展与成长场景，将目标分析、职业方向推荐、岗位能力 Gap 分析、成长路径规划与任务反馈连接成可持续提升的 Agent 闭环。</p>
+              <div class="project-tags" aria-label="项目技术与能力标签">
+                <span>Next.js</span><span>TypeScript</span><span>LLM Agent</span><span>DeepSeek API</span>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="project-link" href="https://friend-manual-demo.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="打开朋友说明书项目" data-reveal>
+            <p class="project-number">02</p>
+            <div>
+              <h3 class="project-title">朋友说明书</h3>
+              <p class="project-subtitle">AI 人格洞察与个性化内容生成 · MVP<br>2026.06–至今</p>
+            </div>
+            <div class="project-detail">
+              <p class="project-copy">把开放式问答转化为人格标签、行为模式和价值特征，再生成个性化身份卡与关系说明书，用“自我画像 → 好友反馈 → 关系理解”的互动机制探索 AI 与社交理解。</p>
+              <div class="project-tags" aria-label="项目技术与能力标签">
+                <span>Next.js</span><span>TypeScript</span><span>AI Persona</span><span>Content System</span>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="content-section playground-section" id="playground" aria-labelledby="playground-title">
+        <header class="section-head" data-reveal>
+          <p class="section-index">05 / 06<br>PLAYGROUND</p>
+          <h2 class="display-title" id="playground-title">爱好</h2>
+        </header>
+
+        <div class="hobby-board" data-reveal>
+          <article class="hobby-panel">
+            <p class="hobby-label">MOVE / RHYTHM / STAGE</p>
+            <div>
+              <h3 class="hobby-title">KPOP DANCE<br><span>&amp; BALLET</span></h3>
+              <p class="hobby-note"><strong>动静相宜</strong><br>跟随节拍律动，拥抱鲜活张扬的舞台情绪<br>踮起足尖，在日复一日的重复极致舒展中感受内敛的柔韧力量</p>
+            </div>
+          </article>
+          <article class="hobby-panel">
+            <p class="hobby-label">SUGAR / BUTTER / JOY</p>
+            <div>
+              <h3 class="hobby-title">DESSERT<br>QUEEN</h3>
+              <p class="hobby-note">甜点是生活里的高浓度小确幸。对好吃的标准很认真，对分享快乐这件事更认真。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
+        <div>
+          <div class="contact-topline" data-reveal>
+            <p class="section-kicker">06 / 06 · CONTACT</p>
+            <p class="section-kicker">HANGZHOU · 2026</p>
+          </div>
+          <h2 class="contact-title" id="contact-title" data-reveal>LET'S BE A<br>WHIMSICAL THINKER.</h2>
+          <div class="contact-grid" data-reveal>
+            <p class="contact-copy">谢谢观看，欢迎随时交流</p>
+            <dl class="contact-list">
+              <div class="contact-row"><dt>NAME</dt><dd>卓琳凌</dd></div>
+              <div class="contact-row"><dt>EMAIL</dt><dd><a href="mailto:1607601703@qq.com">1607601703@qq.com</a></dd></div>
+              <div class="contact-row"><dt>BASE</dt><dd>浙江 · 杭州</dd></div>
+              <div class="contact-row"><dt>下载简历</dt><dd><a href="assets/卓琳凌-简历.pdf" download="卓琳凌-简历.pdf">下载 PDF ↓</a></dd></div>
+            </dl>
+          </div>
+        </div>
+        <footer class="page-footer">
+          <span>DESIGNED &amp; BUILT WITH CURIOSITY</span>
+          <span>© 2026 ZHUO LINLING</span>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const video = document.getElementById('characterVideo');
+      const canvas = document.getElementById('characterCanvas');
+      const stage = document.getElementById('characterStage');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const gl = canvas.getContext('webgl', {
+        alpha: true,
+        antialias: true,
+        premultipliedAlpha: false,
+        preserveDrawingBuffer: false
+      });
+
+      if (!gl) return;
+
+      const vertexSource = `
+        attribute vec2 a_position;
+        attribute vec2 a_texCoord;
+        varying vec2 v_texCoord;
+        void main() {
+          gl_Position = vec4(a_position, 0.0, 1.0);
+          v_texCoord = a_texCoord;
+        }
+      `;
+
+      const fragmentSource = `
+        precision mediump float;
+        uniform sampler2D u_video;
+        varying vec2 v_texCoord;
+
+        float luminance(vec3 c) {
+          return dot(c, vec3(0.299, 0.587, 0.114));
+        }
+
+        void main() {
+          vec3 color = texture2D(u_video, v_texCoord).rgb;
+          vec3 cornerA = texture2D(u_video, vec2(0.018, 0.035)).rgb;
+          vec3 cornerB = texture2D(u_video, vec2(0.982, 0.035)).rgb;
+          vec3 cornerC = texture2D(u_video, vec2(0.018, 0.965)).rgb;
+          vec3 cornerD = texture2D(u_video, vec2(0.982, 0.965)).rgb;
+          vec3 topBg = mix(cornerA, cornerB, v_texCoord.x);
+          vec3 bottomBg = mix(cornerC, cornerD, v_texCoord.x);
+          vec3 background = mix(topBg, bottomBg, v_texCoord.y);
+
+          float rgbDistance = distance(color, background);
+          float chroma = length(vec2(color.r - color.g, color.b - color.g));
+          float shade = max(0.0, luminance(background) - luminance(color));
+          float detail = rgbDistance + chroma * 0.56 + shade * 0.20;
+          float alpha = smoothstep(0.060, 0.155, detail);
+          float neutral = 1.0 - smoothstep(0.018, 0.085, chroma);
+          float bright = smoothstep(0.72, 0.94, luminance(color));
+          alpha *= 1.0 - neutral * bright * 0.82;
+          alpha = smoothstep(0.18, 0.72, alpha);
+
+          float lowerFrame = smoothstep(0.58, 0.92, v_texCoord.y);
+          float lowerSilhouette = 1.0 - smoothstep(0.34, 0.46, abs(v_texCoord.x - 0.5));
+          alpha *= mix(1.0, lowerSilhouette, lowerFrame * 0.92);
+
+          float edgeDistance = min(min(v_texCoord.x, 1.0 - v_texCoord.x), min(v_texCoord.y, 1.0 - v_texCoord.y));
+          alpha *= smoothstep(0.0, 0.018, edgeDistance);
+          if (alpha < 0.025) alpha = 0.0;
+
+          gl_FragColor = vec4(color, alpha);
+        }
+      `;
+
+      function compile(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(shader));
+          return null;
+        }
+        return shader;
+      }
+
+      const program = gl.createProgram();
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+      gl.useProgram(program);
+
+      function setBuffer(name, values) {
+        const location = gl.getAttribLocation(program, name);
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(values), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location, 2, gl.FLOAT, false, 0, 0);
+      }
+
+      setBuffer('a_position', [-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]);
+      setBuffer('a_texCoord', [0,1, 1,1, 0,0, 0,0, 1,1, 1,0]);
+
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+
+      let active = true;
+      let hasPainted = false;
+
+      function resize() {
+        if (!video.videoWidth || !video.videoHeight) return;
+        const maxWidth = window.innerWidth < 720 ? 440 : 620;
+        const ratio = video.videoHeight / video.videoWidth;
+        canvas.width = Math.round(maxWidth * Math.min(window.devicePixelRatio || 1, 1.5));
+        canvas.height = Math.round(canvas.width * ratio);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+
+      function draw() {
+        if (!active || video.readyState < 2) {
+          requestAnimationFrame(draw);
+          return;
+        }
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        if (!hasPainted) {
+          hasPainted = true;
+          stage.classList.add('is-ready');
+        }
+        if (!reduceMotion.matches) requestAnimationFrame(draw);
+      }
+
+      function start() {
+        resize();
+        active = true;
+        const play = video.play();
+        if (play && typeof play.catch === 'function') play.catch(() => {});
+        requestAnimationFrame(draw);
+      }
+
+      video.addEventListener('loadeddata', start, { once: true });
+      window.addEventListener('resize', resize, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        active = !document.hidden;
+        if (active && !reduceMotion.matches) requestAnimationFrame(draw);
+      });
+
+      if (reduceMotion.matches) {
+        video.addEventListener('canplay', () => {
+          video.currentTime = Math.min(0.3, video.duration || 0.3);
+          video.pause();
+          requestAnimationFrame(draw);
+        }, { once: true });
+      }
+    })();
+
+    (() => {
+      const items = document.querySelectorAll('[data-reveal]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        items.forEach((item) => item.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+      items.forEach((item) => observer.observe(item));
+    })();
+  </script>
+</body>
+</html>
