@@ -95,22 +95,6 @@
     .nav-links a:hover { color: white; }
     .nav-links a:hover::after { right: 0; }
 
-    .catch-button {
-      display: inline-grid;
-      place-items: center;
-      min-height: 34px;
-      padding: 0 15px;
-      border-radius: 4px;
-      color: var(--ink);
-      background: var(--lime);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      transition: transform 160ms ease, background-color 160ms ease;
-    }
-    .catch-button:hover { transform: translateY(-2px); background: #dcff7d; }
-    .catch-button:active { transform: translateY(0); }
-
     .hero {
       position: sticky;
       top: 0;
@@ -425,6 +409,7 @@
       transition: transform 720ms cubic-bezier(.2,.72,.18,1) 120ms;
     }
     .education-panel.is-visible::before { transform: scaleY(1); }
+    .education-placeholder { min-height: clamp(280px, 34vw, 500px); }
     .education-school { margin: 0; font-size: clamp(30px, 3.8vw, 56px); font-weight: 900; line-height: 1.08; letter-spacing: -.045em; }
     .education-major { margin: 24px 0 0; color: #9a8cff; font-size: clamp(17px, 2vw, 27px); font-weight: 800; letter-spacing: .06em; }
     .education-copy { grid-column: 1 / -1; margin: 18px 0 0; max-width: 42em; color: rgba(248,248,244,.67); font-size: clamp(18px, 2.1vw, 30px); line-height: 1.8; }
@@ -438,6 +423,12 @@
       background: var(--ink);
     }
     .experience-section .section-index { color: var(--lime); }
+    .experience-placeholder {
+      min-height: clamp(520px, 58vw, 860px);
+      margin-top: clamp(56px, 7vw, 96px);
+      border-top: 1px solid rgba(248,248,244,.18);
+      border-bottom: 1px solid rgba(248,248,244,.18);
+    }
 
     .role-summary {
       display: grid;
@@ -582,7 +573,6 @@
       :root { --page-pad: 18px; --nav-h: 66px; }
       .site-nav { height: var(--nav-h); }
       .brand-name { font-size: 12px; }
-      .catch-button { min-height: 36px; padding-inline: 13px; }
       .hero { min-height: 600px; }
       .hero::after { bottom: 12px; }
       .wordmark { top: 92px; width: calc(100% - 20px); font-size: clamp(41px, 12.6vw, 88px); letter-spacing: .005em; }
@@ -664,7 +654,6 @@
         <a href="#projects">创作案例</a>
         <a href="#experience">工作方法</a>
       </nav>
-      <a class="catch-button" href="assets/卓琳凌-简历.pdf" download="卓琳凌-简历.pdf" aria-label="下载卓琳凌的 PDF 简历">抓住我</a>
     </div>
   </header>
 
@@ -690,7 +679,6 @@
           <div class="profile-row"><dt>邮箱</dt><dd>1607601703@qq.com</dd></div>
           <div class="profile-row"><dt>地址</dt><dd>浙江·杭州</dd></div>
           <div class="profile-row"><dt>求职意向</dt><dd>AI产品经理</dd></div>
-          <div class="profile-row"><dt>公司</dt><dd>腾讯音乐娱乐有限公司<br>(2024.08–2026.04)</dd></div>
         </dl>
       </aside>
 
@@ -727,17 +715,7 @@
           <h2 class="display-title" id="education-title">EDUCATIONAL<br>BACKGROUND</h2>
         </header>
 
-        <article class="education-panel" data-reveal>
-          <div>
-            <h3 class="education-school">北京印刷学院</h3>
-            <p class="education-major">物流工程 · 本科</p>
-          </div>
-          <div class="education-meta">
-            <p class="education-date">2020.09 → 2024.06</p>
-            <p class="education-degree">学历：<strong>本科</strong><br>专业：<strong>物流工程</strong></p>
-          </div>
-          <p class="education-copy">一所和互联网毫无关系的学校，但在这里学会了怎么从零学一件事：物流系统仿真设计、供应链模拟沙盘意外地用在了后来的产运工作中——流程拆解、节点优化、资源协调、跨部门协同，都是类似的事儿。</p>
-        </article>
+        <article class="education-panel education-placeholder" data-reveal aria-label="教育背景内容暂未公开"></article>
       </section>
 
       <section class="content-section experience-section" id="experience" aria-labelledby="experience-title">
@@ -746,57 +724,7 @@
           <h2 class="display-title" id="experience-title">WORK<br>EXPERIENCE</h2>
         </header>
 
-        <div class="role-summary" data-reveal>
-          <div>
-            <p class="role-company">腾讯音乐娱乐集团</p>
-            <p class="role-name">营收产品运营 · 虚拟内容、商业化与增长策略</p>
-          </div>
-          <p class="role-date">2024.08–2026.04<br>HANGZHOU</p>
-        </div>
-
-        <div class="metric-strip" aria-label="关键工作成果" data-reveal>
-          <div class="metric"><strong>6倍</strong><span>内容生产效率提升</span></div>
-          <div class="metric"><strong>10W+</strong><span>每月设计成本降低</span></div>
-          <div class="metric"><strong>¥3998</strong><span>AI 音频首批验证 GMV</span></div>
-          <div class="metric"><strong>+3.6%</strong><span>礼物收入占比提升</span></div>
-          <div class="metric"><strong>+4%</strong><span>核心曝光 UV 止跌回升</span></div>
-          <div class="metric"><strong>+11%</strong><span>新主播人均日流水提升</span></div>
-        </div>
-
-        <article class="job-block" data-reveal>
-          <header class="job-heading">
-            <p class="job-number">01</p>
-            <h3>AIGC 虚拟内容生产平台建设与业务落地</h3>
-            <p class="job-date">2025.09–2026.04</p>
-          </header>
-          <div class="job-content">
-            <p class="job-intro">负责 AIGC 能力在虚拟礼物生产场景的产品化落地，推进内容生产中台一期上线验收与二期功能迭代，围绕短动画、长动画等多类型虚拟外显内容建立标准化生产能力。</p>
-            <ul class="work-points">
-              <li><strong>AI 工作流设计：</strong>梳理 AIGC 生产流程与业务需求，沉淀 Prompt 模板、生成规范与质量标准。</li>
-              <li><strong>平台体验优化：</strong>收集内部使用反馈并评估问题优先级，持续提升生成质量与产品可用率。</li>
-              <li><strong>AI 能力平台迭代：</strong>推动长动画、虚拟勋章、座驾等外显能力接入，以统一参数模板降低业务使用门槛。</li>
-              <li><strong>规模化推广：</strong>通过培训、使用手册与反馈闭环推动平台在公司内部 100+ 用户规模化使用。</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="job-block" data-reveal>
-          <header class="job-heading">
-            <p class="job-number">02</p>
-            <h3>AI 商业化验证与秀场直播商业化产品运营</h3>
-            <p class="job-date">2024.08-2026.04</p>
-          </header>
-          <div class="job-content">
-            <p class="job-intro">把 AI 能力、用户行为与业务增长放进同一个决策框架：既验证新能力能否被真实付费，也通过礼物、流量、主播成长和用户权益策略持续提升业务效率。</p>
-            <ul class="work-points">
-              <li><strong>AI 音频商业化：</strong>设计主播创作场景中的 AI 音频付费权益，实现首批 GMV 3998 元。</li>
-              <li><strong>礼物运营：</strong>基于消费与售卖数据调整价格、活动机制及权益，礼物收入占比提升 3.6%。</li>
-              <li><strong>流量策略：</strong>联动推荐团队调整核心曝光策略，在大盘下跌时推动 UV 指标止跌回升 4%。</li>
-              <li><strong>主播成长：</strong>搭建新主播成长路径与激励机制，新主播人均日流水提升 11%。</li>
-              <li><strong>用户分层：</strong>优化用户等级体系与权益组合，提高高价值用户的付费效率。</li>
-            </ul>
-          </div>
-        </article>
+        <div class="experience-placeholder" data-reveal aria-label="工作经历内容暂未公开"></div>
       </section>
 
       <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
@@ -875,7 +803,6 @@
               <div class="contact-row"><dt>NAME</dt><dd>卓琳凌</dd></div>
               <div class="contact-row"><dt>EMAIL</dt><dd><a href="mailto:1607601703@qq.com">1607601703@qq.com</a></dd></div>
               <div class="contact-row"><dt>BASE</dt><dd>浙江 · 杭州</dd></div>
-              <div class="contact-row"><dt>下载简历</dt><dd><a href="assets/卓琳凌-简历.pdf" download="卓琳凌-简历.pdf">下载 PDF ↓</a></dd></div>
             </dl>
           </div>
         </div>
