@@ -31,6 +31,7 @@ fi
 
 install -d -m 0755 "${site_dir}"
 install -m 0644 "${repo_dir}/index.html" "${site_dir}/index.html"
+install -m 0644 "${repo_dir}/content.js" "${site_dir}/content.js"
 rm -rf "${site_dir}/assets.new"
 cp -a "${repo_dir}/assets" "${site_dir}/assets.new"
 rm -rf "${site_dir}/assets"

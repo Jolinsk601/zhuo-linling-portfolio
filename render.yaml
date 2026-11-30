@@ -2,6 +2,6 @@ services:
   - type: web
     runtime: static
     name: zhuo-linling-portfolio
-    buildCommand: mkdir -p dist && cp index.html dist/index.html && cp -R assets dist/assets
+    buildCommand: mkdir -p dist && cp index.html content.js dist/ && cp -R assets dist/assets
     staticPublishPath: ./dist
     autoDeploy: true
