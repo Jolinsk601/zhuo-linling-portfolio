@@ -1,0 +1,310 @@
+import {
+  getSession,
+  isSupabaseConfigured,
+  listAdminArticles,
+  saveArticle,
+  signIn,
+  signOut,
+  uploadArticleImage,
+} from "./article-service.js";
+
+const elements = {
+  message: document.querySelector("#adminMessage"),
+  configPanel: document.querySelector("#configPanel"),
+  loginPanel: document.querySelector("#loginPanel"),
+  loginForm: document.querySelector("#loginForm"),
+  dashboard: document.querySelector("#dashboard"),
+  logoutButton: document.querySelector("#logoutButton"),
+  newArticleButton: document.querySelector("#newArticleButton"),
+  articleList: document.querySelector("#adminArticleList"),
+  editorHeading: document.querySelector("#editorHeading"),
+  articleId: document.querySelector("#articleId"),
+  title: document.querySelector("#articleTitle"),
+  slug: document.querySelector("#articleSlug"),
+  category: document.querySelector("#articleCategory"),
+  excerpt: document.querySelector("#articleExcerpt"),
+  tags: document.querySelector("#articleTags"),
+  coverUrl: document.querySelector("#articleCoverUrl"),
+  coverFile: document.querySelector("#articleCoverFile"),
+  coverPreview: document.querySelector("#coverPreview"),
+  editor: document.querySelector("#richEditor"),
+  toolbar: document.querySelector("#editorToolbar"),
+  saveDraftButton: document.querySelector("#saveDraftButton"),
+  publishButton: document.querySelector("#publishButton"),
+  unpublishButton: document.querySelector("#unpublishButton"),
+};
+
+let articles = [];
+let currentStatus = "draft";
+let slugWasEdited = false;
+
+function setMessage(message, isError = false) {
+  elements.message.textContent = message;
+  elements.message.style.color = isError ? "#ff8c8c" : "";
+}
+
+function slugify(value) {
+  return value
+    .normalize("NFKD")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\u4e00-\u9fff]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 100);
+}
+
+function parseTags(value) {
+  return [...new Set(value.split(/[,，]/).map((tag) => tag.trim()).filter(Boolean))];
+}
+
+function formatDate(value) {
+  if (!value) return "未发布";
+  return new Intl.DateTimeFormat("zh-CN", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(value));
+}
+
+async function sanitizeHtml(html) {
+  const { default: DOMPurify } = await import(
+    "https://cdn.jsdelivr.net/npm/dompurify@3.2.7/+esm"
+  );
+  return DOMPurify.sanitize(html, {
+    USE_PROFILES: { html: true },
+    FORBID_TAGS: ["style", "script", "iframe", "object", "embed"],
+    FORBID_ATTR: ["style", "onerror", "onclick", "onload"],
+  });
+}
+
+function updateCoverPreview() {
+  const value = elements.coverUrl.value.trim();
+  if (!value) {
+    elements.coverPreview.classList.add("hidden");
+    elements.coverPreview.removeAttribute("src");
+    return;
+  }
+  elements.coverPreview.src = value;
+  elements.coverPreview.classList.remove("hidden");
+}
+
+function resetEditor() {
+  currentStatus = "draft";
+  slugWasEdited = false;
+  elements.editorHeading.textContent = "新文章";
+  elements.articleId.value = "";
+  elements.title.value = "";
+  elements.slug.value = "";
+  elements.category.value = "";
+  elements.excerpt.value = "";
+  elements.tags.value = "";
+  elements.coverUrl.value = "";
+  elements.coverFile.value = "";
+  elements.editor.innerHTML = "<p>从这里开始写作……</p>";
+  updateCoverPreview();
+  elements.title.focus();
+}
+
+function loadEditor(article) {
+  currentStatus = article.status;
+  slugWasEdited = true;
+  elements.editorHeading.textContent = article.title;
+  elements.articleId.value = article.id;
+  elements.title.value = article.title;
+  elements.slug.value = article.slug;
+  elements.category.value = article.category || "";
+  elements.excerpt.value = article.excerpt || "";
+  elements.tags.value = (article.tags || []).join(", ");
+  elements.coverUrl.value = article.cover_url || "";
+  elements.editor.innerHTML = article.body_html || "<p></p>";
+  updateCoverPreview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderArticleList() {
+  const nodes = articles.map((article) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "admin-article-item";
+    const title = document.createElement("strong");
+    title.textContent = article.title;
+    const meta = document.createElement("span");
+    meta.textContent = `${article.status === "published" ? "已发布" : "草稿"} · ${formatDate(article.published_at)}`;
+    button.append(title, meta);
+    button.addEventListener("click", () => loadEditor(article));
+    return button;
+  });
+  elements.articleList.replaceChildren(...nodes);
+}
+
+async function refreshArticles() {
+  articles = await listAdminArticles();
+  renderArticleList();
+}
+
+async function collectArticle(status) {
+  const title = elements.title.value.trim();
+  const slug = slugify(elements.slug.value);
+  const bodyHtml = await sanitizeHtml(elements.editor.innerHTML);
+  const plainText = elements.editor.textContent.trim();
+
+  if (!title) throw new Error("请填写文章标题");
+  if (!slug) throw new Error("请填写文章地址");
+  if (!plainText) throw new Error("请填写文章正文");
+
+  let publishedAt = null;
+  if (status === "published") {
+    const existing = articles.find((article) => String(article.id) === elements.articleId.value);
+    publishedAt = existing?.published_at || new Date().toISOString();
+  }
+
+  return {
+    id: elements.articleId.value ? Number(elements.articleId.value) : null,
+    title,
+    slug,
+    excerpt: elements.excerpt.value.trim(),
+    category: elements.category.value.trim(),
+    tags: parseTags(elements.tags.value),
+    cover_url: elements.coverUrl.value.trim(),
+    body_html: bodyHtml,
+    status,
+    published_at: publishedAt,
+  };
+}
+
+async function persist(status) {
+  try {
+    setMessage(status === "published" ? "正在发布……" : "正在保存……");
+    const article = await collectArticle(status);
+    const saved = await saveArticle(article);
+    currentStatus = saved.status;
+    elements.articleId.value = saved.id;
+    await refreshArticles();
+    loadEditor(saved);
+    setMessage(status === "published" ? "文章已发布。" : "草稿已保存。");
+  } catch (error) {
+    console.error("Failed to save article", error);
+    setMessage(error.message || "保存失败，请稍后重试。", true);
+  }
+}
+
+async function uploadCover() {
+  const [file] = elements.coverFile.files;
+  if (!file) return;
+  if (file.size > 8 * 1024 * 1024) {
+    setMessage("封面图片不能超过 8MB。", true);
+    elements.coverFile.value = "";
+    return;
+  }
+  try {
+    setMessage("正在上传封面……");
+    elements.coverUrl.value = await uploadArticleImage(file);
+    updateCoverPreview();
+    setMessage("封面上传完成。保存文章后生效。");
+  } catch (error) {
+    console.error("Failed to upload cover", error);
+    setMessage(error.message || "封面上传失败。", true);
+  }
+}
+
+function showDashboard() {
+  elements.loginPanel.classList.add("hidden");
+  elements.configPanel.classList.add("hidden");
+  elements.dashboard.classList.remove("hidden");
+  elements.logoutButton.classList.remove("hidden");
+}
+
+function showLogin() {
+  elements.dashboard.classList.add("hidden");
+  elements.logoutButton.classList.add("hidden");
+  elements.loginPanel.classList.remove("hidden");
+}
+
+function bindEvents() {
+  elements.loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = new FormData(elements.loginForm);
+    try {
+      setMessage("正在登录……");
+      await signIn(String(form.get("email")), String(form.get("password")));
+      showDashboard();
+      resetEditor();
+      await refreshArticles();
+      setMessage("已登录。", false);
+    } catch (error) {
+      console.error("Login failed", error);
+      setMessage("登录失败，请检查账号、密码和管理员权限。", true);
+    }
+  });
+
+  elements.logoutButton.addEventListener("click", async () => {
+    await signOut();
+    articles = [];
+    elements.articleList.replaceChildren();
+    showLogin();
+    setMessage("已退出登录。", false);
+  });
+
+  elements.newArticleButton.addEventListener("click", resetEditor);
+  elements.saveDraftButton.addEventListener("click", () => persist("draft"));
+  elements.publishButton.addEventListener("click", () => persist("published"));
+  elements.unpublishButton.addEventListener("click", () => persist("draft"));
+  elements.coverFile.addEventListener("change", uploadCover);
+  elements.coverUrl.addEventListener("change", updateCoverPreview);
+
+  elements.title.addEventListener("input", () => {
+    if (!slugWasEdited) elements.slug.value = slugify(elements.title.value);
+  });
+  elements.slug.addEventListener("input", () => {
+    slugWasEdited = true;
+    elements.slug.value = slugify(elements.slug.value);
+  });
+
+  elements.toolbar.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-command]");
+    if (!button) return;
+    elements.editor.focus();
+    const command = button.dataset.command;
+    let value = button.dataset.value || null;
+    if (command === "createLink") {
+      value = window.prompt("请输入链接地址（https://…）");
+      if (!value) return;
+      try {
+        const url = new URL(value);
+        if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+        value = url.toString();
+      } catch {
+        setMessage("请输入有效的 http 或 https 链接。", true);
+        return;
+      }
+    }
+    document.execCommand(command, false, value);
+  });
+}
+
+async function init() {
+  bindEvents();
+  if (!isSupabaseConfigured) {
+    elements.configPanel.classList.remove("hidden");
+    setMessage("等待连接 Supabase。", false);
+    return;
+  }
+
+  try {
+    const session = await getSession();
+    if (!session) {
+      showLogin();
+      return;
+    }
+    showDashboard();
+    resetEditor();
+    await refreshArticles();
+    setMessage("后台已就绪。", false);
+  } catch (error) {
+    console.error("Admin initialization failed", error);
+    showLogin();
+    setMessage("无法读取管理员权限，请检查 Supabase 配置。", true);
+  }
+}
+
+init();

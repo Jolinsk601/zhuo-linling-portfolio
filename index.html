@@ -988,13 +988,9 @@
         <div class="writing-layout">
           <p class="writing-intro" data-reveal>记录 AI、产品、商业，以及持续变化中的个人判断。</p>
           <div data-reveal>
-            <div class="article-list" aria-label="公众号文章列表">
-              <article class="article-row">
-                <p class="article-meta">WECHAT<br>待同步</p>
-                <div><h3>公众号文章正在整理</h3><p>文章标题、摘要和原文链接将在确认公开内容后接入；当前版本不使用虚构标题或无效跳转。</p></div>
-              </article>
-            </div>
-            <p class="article-note">数据结构已预留标题、分类、日期、摘要、标签和公众号原文链接，后续可直接追加内容。</p>
+            <div class="article-list" id="homeArticleList" aria-label="站内文章列表"></div>
+            <p class="article-note" id="homeArticleNote">正在加载文章……</p>
+            <a class="text-link" href="writing/">查看全部文章 ↗</a>
           </div>
         </div>
       </section>
@@ -1256,6 +1252,7 @@
       });
     })();
   </script>
+  <script type="module" src="js/home-articles.js"></script>
   <script>
    window.difyChatbotConfig = {
     token: 'ugnlFTYipmsOsV0V',

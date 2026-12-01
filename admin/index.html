@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="robots" content="noindex,nofollow">
+  <title>文章管理 · 卓琳凌</title>
+  <link rel="stylesheet" href="../styles/content.css">
+</head>
+<body class="admin-body">
+  <header class="content-nav">
+    <a class="content-brand" href="../index.html#home"><span class="content-brand-mark">Z</span><span>ZHUO LINLING</span></a>
+    <nav class="content-nav-links" aria-label="后台导航">
+      <a href="../writing/" target="_blank" rel="noopener noreferrer">查看文章</a>
+      <button class="admin-button hidden" id="logoutButton" type="button">退出登录</button>
+    </nav>
+  </header>
+
+  <main class="admin-shell">
+    <p class="admin-message" id="adminMessage" role="status" aria-live="polite"></p>
+
+    <section class="admin-panel config-panel hidden" id="configPanel">
+      <h1>连接 Supabase</h1>
+      <p>文章后台已经构建完成。请先在 <code>js/supabase-config.js</code> 中填写项目 URL 和公开的 anon key，并执行仓库内的数据库迁移。</p>
+      <p>anon key 可以安全用于浏览器；真正的写入权限由数据库 RLS 和管理员名单控制。</p>
+    </section>
+
+    <section class="admin-panel login-panel hidden" id="loginPanel">
+      <h1>文章管理</h1>
+      <p>仅限站点管理员登录。</p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">邮箱</label><input id="loginEmail" name="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="loginPassword">密码</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required></div>
+        <div class="admin-actions"><button class="admin-button primary" type="submit">登录</button></div>
+      </form>
+    </section>
+
+    <section class="admin-layout hidden" id="dashboard">
+      <aside class="admin-panel article-manager">
+        <div class="manager-head"><h2>文章</h2><button class="admin-button" id="newArticleButton" type="button">新建</button></div>
+        <div class="admin-article-list" id="adminArticleList"></div>
+      </aside>
+
+      <section class="admin-panel editor-panel">
+        <h2 id="editorHeading">新文章</h2>
+        <form id="articleForm">
+          <input id="articleId" type="hidden">
+          <div class="editor-grid">
+            <div class="field wide"><label for="articleTitle">标题</label><input id="articleTitle" required></div>
+            <div class="field"><label for="articleSlug">文章地址</label><input id="articleSlug" placeholder="my-article" required></div>
+            <div class="field"><label for="articleCategory">分类</label><input id="articleCategory" placeholder="AI 与产品"></div>
+            <div class="field wide"><label for="articleExcerpt">摘要</label><textarea id="articleExcerpt" maxlength="360"></textarea></div>
+            <div class="field"><label for="articleTags">标签（用逗号分隔）</label><input id="articleTags" placeholder="AI, 产品设计"></div>
+            <div class="field"><label for="articleCoverUrl">封面地址</label><input id="articleCoverUrl" type="url" placeholder="https://..."></div>
+            <div class="field wide">
+              <label for="articleCoverFile">上传封面</label>
+              <input id="articleCoverFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+              <img class="cover-preview hidden" id="coverPreview" alt="文章封面预览">
+            </div>
+            <div class="field wide">
+              <label>正文</label>
+              <div class="editor-toolbar" id="editorToolbar" aria-label="富文本工具栏">
+                <button type="button" data-command="formatBlock" data-value="p">正文</button>
+                <button type="button" data-command="formatBlock" data-value="h2">H2</button>
+                <button type="button" data-command="formatBlock" data-value="h3">H3</button>
+                <button type="button" data-command="bold"><strong>B</strong></button>
+                <button type="button" data-command="italic"><em>I</em></button>
+                <button type="button" data-command="formatBlock" data-value="blockquote">引用</button>
+                <button type="button" data-command="insertUnorderedList">列表</button>
+                <button type="button" data-command="insertOrderedList">编号</button>
+                <button type="button" data-command="createLink">链接</button>
+                <button type="button" data-command="removeFormat">清除格式</button>
+              </div>
+              <div class="rich-editor" id="richEditor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="文章正文"></div>
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="admin-button" id="saveDraftButton" type="button">保存草稿</button>
+            <button class="admin-button primary" id="publishButton" type="button">发布</button>
+            <button class="admin-button violet" id="unpublishButton" type="button">转为草稿</button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>
