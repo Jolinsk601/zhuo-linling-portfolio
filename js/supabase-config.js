@@ -1,5 +1,5 @@
-export const SUPABASE_URL = "__SUPABASE_URL__";
-export const SUPABASE_ANON_KEY = "__SUPABASE_ANON_KEY__";
+export const SUPABASE_URL = "https://itcropqmpdqlovigeydd.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_G2aSd_fp-CGlQQEhGglATg_KH8nqSw-";
 
 export const isSupabaseConfigured =
   SUPABASE_URL.startsWith("https://") &&

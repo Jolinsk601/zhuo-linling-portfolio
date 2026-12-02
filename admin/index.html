@@ -54,6 +54,11 @@
             <div class="field"><label for="articleTags">标签（用逗号分隔）</label><input id="articleTags" placeholder="AI, 产品设计"></div>
             <div class="field"><label for="articleCoverUrl">封面地址</label><input id="articleCoverUrl" type="url" placeholder="https://..."></div>
             <div class="field wide">
+              <label for="articlePublishedAt">发布时间</label>
+              <input id="articlePublishedAt" type="datetime-local">
+              <p class="field-help">默认使用当前时间。补录旧文章时可选择过去时间；选择未来时间后，文章将在到达该时间时公开。</p>
+            </div>
+            <div class="field wide">
               <label for="articleCoverFile">上传封面</label>
               <input id="articleCoverFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
               <img class="cover-preview hidden" id="coverPreview" alt="文章封面预览">
@@ -84,6 +89,6 @@
       </section>
     </section>
   </main>
-  <script type="module" src="../js/admin.js"></script>
+  <script type="module" src="../js/admin.js?v=20261202"></script>
 </body>
 </html>

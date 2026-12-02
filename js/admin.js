@@ -25,6 +25,7 @@ const elements = {
   excerpt: document.querySelector("#articleExcerpt"),
   tags: document.querySelector("#articleTags"),
   coverUrl: document.querySelector("#articleCoverUrl"),
+  publishedAt: document.querySelector("#articlePublishedAt"),
   coverFile: document.querySelector("#articleCoverFile"),
   coverPreview: document.querySelector("#coverPreview"),
   editor: document.querySelector("#richEditor"),
@@ -66,6 +67,20 @@ function formatDate(value) {
   }).format(new Date(value));
 }
 
+function toDatetimeLocal(value = new Date()) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const pad = (part) => String(part).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function toIsoDate(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) throw new Error("请填写有效的发布时间");
+  return date.toISOString();
+}
+
 async function sanitizeHtml(html) {
   const { default: DOMPurify } = await import(
     "https://cdn.jsdelivr.net/npm/dompurify@3.2.7/+esm"
@@ -99,6 +114,7 @@ function resetEditor() {
   elements.excerpt.value = "";
   elements.tags.value = "";
   elements.coverUrl.value = "";
+  elements.publishedAt.value = toDatetimeLocal();
   elements.coverFile.value = "";
   elements.editor.innerHTML = "<p>从这里开始写作……</p>";
   updateCoverPreview();
@@ -116,6 +132,7 @@ function loadEditor(article) {
   elements.excerpt.value = article.excerpt || "";
   elements.tags.value = (article.tags || []).join(", ");
   elements.coverUrl.value = article.cover_url || "";
+  elements.publishedAt.value = toDatetimeLocal(article.published_at || new Date());
   elements.editor.innerHTML = article.body_html || "<p></p>";
   updateCoverPreview();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -152,11 +169,10 @@ async function collectArticle(status) {
   if (!slug) throw new Error("请填写文章地址");
   if (!plainText) throw new Error("请填写文章正文");
 
-  let publishedAt = null;
-  if (status === "published") {
-    const existing = articles.find((article) => String(article.id) === elements.articleId.value);
-    publishedAt = existing?.published_at || new Date().toISOString();
-  }
+  const existing = articles.find((article) => String(article.id) === elements.articleId.value);
+  const publishedAt = toIsoDate(elements.publishedAt.value)
+    || existing?.published_at
+    || (status === "published" ? new Date().toISOString() : null);
 
   return {
     id: elements.articleId.value ? Number(elements.articleId.value) : null,

@@ -90,6 +90,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: rgba(255,255,255,.04);
 }
 .field textarea { min-height: 90px; resize: vertical; }
+.field-help { margin: 0; color: rgba(255,255,255,.5); font-size: 11px; line-height: 1.6; }
 .admin-button { min-height: 42px; padding: 0 18px; border: 1px solid rgba(255,255,255,.52); border-radius: 999px; color: white; background: transparent; font-size: 12px; font-weight: 900; cursor: pointer; }
 .admin-button.primary { color: var(--ink); border-color: var(--lime); background: var(--lime); }
 .admin-button.violet { border-color: var(--violet); background: var(--violet); }
