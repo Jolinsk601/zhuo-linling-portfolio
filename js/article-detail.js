@@ -19,11 +19,20 @@ async function sanitizeHtml(html) {
   const { default: DOMPurify } = await import(
     "https://cdn.jsdelivr.net/npm/dompurify@3.2.7/+esm"
   );
-  return DOMPurify.sanitize(html, {
+  const cleanHtml = DOMPurify.sanitize(html, {
     USE_PROFILES: { html: true },
     FORBID_TAGS: ["style", "script", "iframe", "object", "embed"],
     FORBID_ATTR: ["style", "onerror", "onclick", "onload"],
   });
+  const template = document.createElement("template");
+  template.innerHTML = cleanHtml;
+  template.content.querySelectorAll("h1").forEach((heading) => {
+    const replacement = document.createElement("h2");
+    [...heading.attributes].forEach(({ name, value }) => replacement.setAttribute(name, value));
+    replacement.append(...heading.childNodes);
+    heading.replaceWith(replacement);
+  });
+  return template.innerHTML;
 }
 
 function createTextElement(tag, className, text) {

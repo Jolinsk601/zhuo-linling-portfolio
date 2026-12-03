@@ -13,6 +13,7 @@ const elements = {
   configPanel: document.querySelector("#configPanel"),
   loginPanel: document.querySelector("#loginPanel"),
   loginForm: document.querySelector("#loginForm"),
+  articleForm: document.querySelector("#articleForm"),
   dashboard: document.querySelector("#dashboard"),
   logoutButton: document.querySelector("#logoutButton"),
   newArticleButton: document.querySelector("#newArticleButton"),
@@ -38,6 +39,7 @@ const elements = {
 let articles = [];
 let currentStatus = "draft";
 let slugWasEdited = false;
+let hasUnsavedChanges = false;
 
 function setMessage(message, isError = false) {
   elements.message.textContent = message;
@@ -85,11 +87,28 @@ async function sanitizeHtml(html) {
   const { default: DOMPurify } = await import(
     "https://cdn.jsdelivr.net/npm/dompurify@3.2.7/+esm"
   );
-  return DOMPurify.sanitize(html, {
+  const cleanHtml = DOMPurify.sanitize(html, {
     USE_PROFILES: { html: true },
     FORBID_TAGS: ["style", "script", "iframe", "object", "embed"],
     FORBID_ATTR: ["style", "onerror", "onclick", "onload"],
   });
+  return normalizeHeadingLevels(cleanHtml);
+}
+
+function normalizeHeadingLevels(html) {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  template.content.querySelectorAll("h1").forEach((heading) => {
+    const replacement = document.createElement("h2");
+    [...heading.attributes].forEach(({ name, value }) => replacement.setAttribute(name, value));
+    replacement.append(...heading.childNodes);
+    heading.replaceWith(replacement);
+  });
+  return template.innerHTML;
+}
+
+function confirmDiscardChanges() {
+  return !hasUnsavedChanges || window.confirm("这篇文章还有未保存的修改，确定要离开吗？");
 }
 
 function updateCoverPreview() {
@@ -118,6 +137,7 @@ function resetEditor() {
   elements.coverFile.value = "";
   elements.editor.innerHTML = "<p>从这里开始写作……</p>";
   updateCoverPreview();
+  hasUnsavedChanges = false;
   elements.title.focus();
 }
 
@@ -133,8 +153,9 @@ function loadEditor(article) {
   elements.tags.value = (article.tags || []).join(", ");
   elements.coverUrl.value = article.cover_url || "";
   elements.publishedAt.value = toDatetimeLocal(article.published_at || new Date());
-  elements.editor.innerHTML = article.body_html || "<p></p>";
+  elements.editor.innerHTML = normalizeHeadingLevels(article.body_html || "<p></p>");
   updateCoverPreview();
+  hasUnsavedChanges = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -148,7 +169,9 @@ function renderArticleList() {
     const meta = document.createElement("span");
     meta.textContent = `${article.status === "published" ? "已发布" : "草稿"} · ${formatDate(article.published_at)}`;
     button.append(title, meta);
-    button.addEventListener("click", () => loadEditor(article));
+    button.addEventListener("click", () => {
+      if (confirmDiscardChanges()) loadEditor(article);
+    });
     return button;
   });
   elements.articleList.replaceChildren(...nodes);
@@ -168,6 +191,12 @@ async function collectArticle(status) {
   if (!title) throw new Error("请填写文章标题");
   if (!slug) throw new Error("请填写文章地址");
   if (!plainText) throw new Error("请填写文章正文");
+  if (status === "published" && !elements.category.value.trim()) {
+    throw new Error("发布前请填写文章分类");
+  }
+  if (status === "published" && !elements.excerpt.value.trim()) {
+    throw new Error("发布前请填写文章摘要");
+  }
 
   const existing = articles.find((article) => String(article.id) === elements.articleId.value);
   const publishedAt = toIsoDate(elements.publishedAt.value)
@@ -197,6 +226,7 @@ async function persist(status) {
     elements.articleId.value = saved.id;
     await refreshArticles();
     loadEditor(saved);
+    hasUnsavedChanges = false;
     setMessage(status === "published" ? "文章已发布。" : "草稿已保存。");
   } catch (error) {
     console.error("Failed to save article", error);
@@ -216,6 +246,7 @@ async function uploadCover() {
     setMessage("正在上传封面……");
     elements.coverUrl.value = await uploadArticleImage(file);
     updateCoverPreview();
+    hasUnsavedChanges = true;
     setMessage("封面上传完成。保存文章后生效。");
   } catch (error) {
     console.error("Failed to upload cover", error);
@@ -254,6 +285,7 @@ function bindEvents() {
   });
 
   elements.logoutButton.addEventListener("click", async () => {
+    if (!confirmDiscardChanges()) return;
     await signOut();
     articles = [];
     elements.articleList.replaceChildren();
@@ -261,12 +293,20 @@ function bindEvents() {
     setMessage("已退出登录。", false);
   });
 
-  elements.newArticleButton.addEventListener("click", resetEditor);
+  elements.newArticleButton.addEventListener("click", () => {
+    if (confirmDiscardChanges()) resetEditor();
+  });
   elements.saveDraftButton.addEventListener("click", () => persist("draft"));
   elements.publishButton.addEventListener("click", () => persist("published"));
   elements.unpublishButton.addEventListener("click", () => persist("draft"));
   elements.coverFile.addEventListener("change", uploadCover);
   elements.coverUrl.addEventListener("change", updateCoverPreview);
+  elements.articleForm.addEventListener("input", () => {
+    hasUnsavedChanges = true;
+  });
+  elements.articleForm.addEventListener("change", () => {
+    hasUnsavedChanges = true;
+  });
 
   elements.title.addEventListener("input", () => {
     if (!slugWasEdited) elements.slug.value = slugify(elements.title.value);
@@ -295,6 +335,13 @@ function bindEvents() {
       }
     }
     document.execCommand(command, false, value);
+    hasUnsavedChanges = true;
+  });
+
+  window.addEventListener("beforeunload", (event) => {
+    if (!hasUnsavedChanges) return;
+    event.preventDefault();
+    event.returnValue = "";
   });
 }
 
