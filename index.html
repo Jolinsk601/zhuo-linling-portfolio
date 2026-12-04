@@ -165,7 +165,7 @@
       pointer-events: none;
     }
 
-    .character-stage canvas,
+    .character-alpha-video,
     .character-fallback {
       position: absolute;
       inset: auto 50% 0 auto;
@@ -176,11 +176,10 @@
       object-position: center bottom;
     }
 
-    .character-stage canvas { opacity: 0; transition: opacity 300ms ease; }
-    .character-stage.is-ready canvas { opacity: 1; }
+    .character-alpha-video { opacity: 0; transition: opacity 300ms ease; }
+    .character-stage.is-ready .character-alpha-video { opacity: 1; }
     .character-stage.is-ready .character-fallback { opacity: 0; }
     .character-fallback { opacity: 0.12; mix-blend-mode: multiply; transition: opacity 200ms ease; }
-    .source-video { position: fixed; width: 2px; height: 2px; left: -10px; bottom: -10px; opacity: 0; pointer-events: none; }
 
     .positioning {
       position: absolute;
@@ -796,9 +795,8 @@
       <h1 class="wordmark" id="hero-title">ZHUO LINLING</h1>
 
       <div class="character-stage" id="characterStage" aria-label="动态 3D 潮玩女孩形象">
-        <img class="character-fallback" src="assets/hero-character-22533-poster.png" alt="" aria-hidden="true">
-        <canvas id="characterCanvas" aria-hidden="true"></canvas>
-        <video class="source-video" id="characterVideo" src="assets/hero-character-22533.mp4" poster="assets/hero-character-22533-poster.png" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <img class="character-fallback" src="assets/hero-character-alpha-poster.png" alt="" aria-hidden="true">
+        <video class="character-alpha-video" id="characterAlphaVideo" poster="assets/hero-character-alpha-poster.png" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       </div>
 
       <div class="positioning">
@@ -1056,6 +1054,31 @@
 
   <script>
     (() => {
+      const alphaVideo = document.getElementById('characterAlphaVideo');
+      const alphaStage = document.getElementById('characterStage');
+      const alphaReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const isIOSWebKit = /iP(?:hone|ad|od)/.test(navigator.userAgent) && /AppleWebKit/.test(navigator.userAgent);
+      const isDesktopSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      alphaVideo.src = isIOSWebKit || isDesktopSafari
+        ? 'assets/hero-character-alpha.mov'
+        : 'assets/hero-character-alpha.webm';
+
+      const showAlphaVideo = () => {
+        alphaStage.classList.add('is-ready');
+        if (alphaReduceMotion.matches) {
+          alphaVideo.currentTime = Math.min(0.3, alphaVideo.duration || 0.3);
+          alphaVideo.pause();
+          return;
+        }
+        const play = alphaVideo.play();
+        if (play && typeof play.catch === 'function') play.catch(() => {});
+      };
+
+      alphaVideo.addEventListener('loadeddata', showAlphaVideo, { once: true });
+      alphaVideo.addEventListener('error', () => alphaStage.classList.remove('is-ready'));
+      if (alphaVideo.readyState >= 2) showAlphaVideo();
+      return;
+
       const video = document.getElementById('characterVideo');
       const canvas = document.getElementById('characterCanvas');
       const stage = document.getElementById('characterStage');
