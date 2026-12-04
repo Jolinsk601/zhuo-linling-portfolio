@@ -14,6 +14,15 @@ function formatDate(value) {
   }).format(new Date(value));
 }
 
+function getReadTime(bodyHtml = "") {
+  const text = bodyHtml
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&[a-z]+;/gi, " ")
+    .replace(/\s+/g, "")
+    .trim();
+  return Math.max(1, Math.ceil(text.length / 500));
+}
+
 function renderArticle(article) {
   const item = document.createElement("article");
   item.className = "article-row";
@@ -23,6 +32,7 @@ function renderArticle(article) {
   meta.textContent = `${article.category || "ARTICLE"}\n${formatDate(article.published_at)}`;
 
   const content = document.createElement("div");
+  content.className = "article-content";
   const title = document.createElement("h3");
   const link = document.createElement("a");
   link.href = `writing/article.html?slug=${encodeURIComponent(article.slug)}`;
@@ -30,8 +40,24 @@ function renderArticle(article) {
   title.append(link);
 
   const excerpt = document.createElement("p");
+  excerpt.className = "article-excerpt";
   excerpt.textContent = article.excerpt || "阅读全文";
-  content.append(title, excerpt);
+
+  const support = document.createElement("div");
+  support.className = "article-support";
+  (article.tags || []).slice(0, 3).forEach((tag) => {
+    const pill = document.createElement("span");
+    pill.className = "article-tag";
+    pill.textContent = `#${tag}`;
+    support.append(pill);
+  });
+
+  const readTime = document.createElement("span");
+  readTime.className = "article-read-time";
+  readTime.textContent = `${getReadTime(article.body_html)} min read`;
+  support.append(readTime);
+
+  content.append(title, excerpt, support);
   item.append(meta, content);
   return item;
 }
@@ -44,7 +70,7 @@ async function load() {
   }
 
   try {
-    const articles = await listPublishedArticles(3);
+    const articles = await listPublishedArticles(3, { includeBody: true });
     list.replaceChildren(...articles.map(renderArticle));
     note.textContent = articles.length
       ? "点击文章标题，在个人网站内阅读全文。"

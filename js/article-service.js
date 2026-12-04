@@ -31,13 +31,13 @@ function throwIfError(error) {
   if (error) throw error;
 }
 
-export async function listPublishedArticles(limit = 20) {
+export async function listPublishedArticles(limit = 20, { includeBody = false } = {}) {
   const client = await getSupabaseClient();
   if (!client) return [];
   const now = new Date().toISOString();
   const { data, error } = await client
     .from("articles")
-    .select("id,slug,title,excerpt,cover_url,category,tags,published_at")
+    .select(`id,slug,title,excerpt,cover_url,category,tags,published_at${includeBody ? ",body_html" : ""}`)
     .eq("status", "published")
     .lte("published_at", now)
     .order("published_at", { ascending: false })
