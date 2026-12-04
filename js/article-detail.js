@@ -61,20 +61,30 @@ async function renderArticle(article) {
     article.excerpt || "",
   );
 
-  const nodes = [meta, title];
-  if (article.excerpt) nodes.push(excerpt);
+  const header = document.createElement("header");
+  header.className = "article-detail-header";
+  header.append(meta, title);
+  if (article.excerpt) header.append(excerpt);
+
+  const nodes = [header];
   if (article.cover_url) {
+    const coverRegion = document.createElement("div");
+    coverRegion.className = "article-cover-region";
     const cover = document.createElement("img");
     cover.className = "article-cover";
     cover.src = article.cover_url;
     cover.alt = article.title;
-    nodes.push(cover);
+    coverRegion.append(cover);
+    nodes.push(coverRegion);
   }
 
+  const bodyRegion = document.createElement("div");
+  bodyRegion.className = "article-body-region";
   const body = document.createElement("article");
-  body.className = "article-body";
+  body.className = "article-body heti";
   body.innerHTML = await sanitizeHtml(article.body_html);
-  nodes.push(body);
+  bodyRegion.append(body);
+  nodes.push(bodyRegion);
   detail.replaceChildren(...nodes);
 }
 
