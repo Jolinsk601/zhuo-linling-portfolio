@@ -651,16 +651,6 @@
     .article-row p:last-child { margin: 0; color: rgba(17,18,24,.62); font-size: 13px; line-height: 1.7; }
     .article-note { margin: 24px 0 0; color: rgba(17,18,24,.58); font-size: 12px; line-height: 1.7; }
 
-    .exploration-section { color: white; background: var(--violet); }
-    .exploration-section .section-index { color: var(--lime); }
-    .exploration-section .display-title { max-width: 12ch; }
-    .timeline { margin-top: clamp(70px,8vw,120px); }
-    .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: clamp(30px,7vw,110px); padding: 30px 0; border-top: 1px solid rgba(255,255,255,.42); }
-    .timeline-item:last-child { border-bottom: 1px solid rgba(255,255,255,.42); }
-    .timeline-date { margin: 0; color: var(--lime); font-size: 11px; font-weight: 900; letter-spacing: .1em; }
-    .timeline-item h3 { margin: 0 0 10px; font-size: clamp(22px,2.8vw,42px); letter-spacing: -.035em; }
-    .timeline-item p:last-child { margin: 0; max-width: 50em; color: rgba(255,255,255,.72); font-size: 14px; line-height: 1.75; }
-
     @media (max-width: 1000px) {
       :root { --page-pad: 28px; }
       .site-nav { gap: 20px; }
@@ -740,7 +730,6 @@
       .method-row p:last-child { grid-column: 2; }
       .writing-layout { grid-template-columns: 1fr; gap: 48px; }
       .article-row { grid-template-columns: 1fr; gap: 12px; }
-      .timeline-item { grid-template-columns: 1fr; gap: 12px; }
       .hobby-board { grid-template-columns: 1fr; }
       .hobby-panel { min-height: 350px; }
       .hobby-panel + .hobby-panel { border-left: 0; border-top: 1px solid var(--ink); }
@@ -785,7 +774,6 @@
         <a href="#projects">项目实践</a>
         <a href="#methods">思考与方法</a>
         <a href="#writing">文章创作</a>
-        <a href="#exploration">探索成长</a>
       </nav>
     </div>
   </header>
@@ -824,7 +812,7 @@
     <div class="portfolio">
       <section class="content-section about-section" id="about" aria-labelledby="about-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">01 / 07<br>ABOUT ME</p>
+          <p class="section-index">01 / 06<br>ABOUT ME</p>
           <h2 class="display-title" id="about-title">CURIOUS<br>BY NATURE.</h2>
         </header>
 
@@ -839,23 +827,23 @@
           </p>
         </div>
 
-        <div class="about-records" data-reveal aria-label="教育与职业轨迹">
+        <div class="about-records" data-reveal aria-label="产品实践路径">
           <article class="about-record">
-            <p class="about-record-label">2024.08 — 2026.04 / PRACTICE</p>
-            <h3>商业化产品实践</h3>
-            <p>围绕虚拟内容、AIGC 生产平台与增长策略，参与从业务问题到产品落地的完整过程。</p>
+            <p class="about-record-label">2024.08 — 2026.04 / AI PRODUCT</p>
+            <h3>从业务问题到产品落地</h3>
+            <p>在商业化业务中持续练习需求梳理、流程设计、验收迭代与用户反馈闭环。</p>
           </article>
           <article class="about-record">
-            <p class="about-record-label">2026.07 — NOW / EXPLORING</p>
-            <h3>独立产品构建</h3>
-            <p>持续迭代 Career OS，并用真实产品练习 AI Agent、内容系统与端到端验证。</p>
+            <p class="about-record-label">2026.07 — NOW / INDEPENDENT BUILDER</p>
+            <h3>从产品判断到独立构建</h3>
+            <p>用独立构建持续训练产品判断、AI Agent、内容系统与端到端实现能力。</p>
           </article>
         </div>
       </section>
 
       <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">02 / 07<br>SELECTED WORKS</p>
+          <p class="section-index">02 / 06<br>SELECTED WORKS</p>
           <h2 class="display-title" id="projects-title">BUILDING<br>THINGS.</h2>
         </header>
 
@@ -962,7 +950,7 @@
 
       <section class="content-section methods-section" id="methods" aria-labelledby="methods-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">03 / 07<br>THINKING &amp; METHODS</p>
+          <p class="section-index">03 / 06<br>THINKING &amp; METHODS</p>
           <h2 class="display-title" id="methods-title">HOW I<br>BUILD.</h2>
         </header>
         <div class="method-list">
@@ -974,7 +962,7 @@
 
       <section class="content-section writing-section" id="writing" aria-labelledby="writing-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">04 / 07<br>WRITING</p>
+          <p class="section-index">04 / 06<br>WRITING</p>
           <h2 class="display-title" id="writing-title">THOUGHTS<br>INTO WORDS.</h2>
         </header>
         <div class="writing-layout">
@@ -987,21 +975,9 @@
         </div>
       </section>
 
-      <section class="content-section exploration-section" id="exploration" aria-labelledby="exploration-title">
-        <header class="section-head" data-reveal>
-          <p class="section-index">05 / 07<br>EXPLORATION LOG</p>
-          <h2 class="display-title" id="exploration-title">STILL<br>EXPLORING.</h2>
-        </header>
-        <div class="timeline">
-          <article class="timeline-item" data-reveal><p class="timeline-date">2026.07 — NOW</p><div><h3>Career OS 持续迭代</h3><p>用独立产品探索职业成长 Agent 的长期反馈闭环，同时训练从产品判断到前端实现的端到端能力。</p></div></article>
-          <article class="timeline-item" data-reveal><p class="timeline-date">2026.06 — NOW</p><div><h3>AI 与关系理解</h3><p>通过「朋友说明书」验证人格内容生成、可分享身份卡与好友反馈机制。</p></div></article>
-          <article class="timeline-item" data-reveal><p class="timeline-date">2025.09 — 2026.04</p><div><h3>AIGC 生产平台</h3><p>探索如何把模型能力沉淀成业务可理解、可操作、可持续迭代的内容生产工具。</p></div></article>
-        </div>
-      </section>
-
       <section class="content-section playground-section" id="playground" aria-labelledby="playground-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">06 / 07<br>AFTER THE WORK</p>
+          <p class="section-index">05 / 06<br>AFTER THE WORK</p>
           <h2 class="display-title" id="playground-title">AFTER THE WORK</h2>
         </header>
 
@@ -1026,7 +1002,7 @@
       <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
         <div>
           <div class="contact-topline" data-reveal>
-            <p class="section-kicker">07 / 07 · CONTACT</p>
+            <p class="section-kicker">06 / 06 · CONTACT</p>
             <p class="section-kicker">2026</p>
           </div>
           <h2 class="contact-title" id="contact-title" data-reveal>LET'S BE A<br>WHIMSICAL THINKER.</h2>
