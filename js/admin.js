@@ -2,9 +2,11 @@ import {
   getSession,
   isSupabaseConfigured,
   listAdminArticles,
+  onAuthStateChange,
   saveArticle,
   signIn,
   signOut,
+  updatePassword,
   uploadArticleImage,
 } from "./article-service.js";
 
@@ -13,6 +15,8 @@ const elements = {
   configPanel: document.querySelector("#configPanel"),
   loginPanel: document.querySelector("#loginPanel"),
   loginForm: document.querySelector("#loginForm"),
+  passwordResetPanel: document.querySelector("#passwordResetPanel"),
+  passwordResetForm: document.querySelector("#passwordResetForm"),
   articleForm: document.querySelector("#articleForm"),
   dashboard: document.querySelector("#dashboard"),
   logoutButton: document.querySelector("#logoutButton"),
@@ -40,6 +44,10 @@ let articles = [];
 let currentStatus = "draft";
 let slugWasEdited = false;
 let hasUnsavedChanges = false;
+let isPasswordRecovery = false;
+const recoveryIntentAtLoad =
+  new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery" ||
+  new URLSearchParams(window.location.search).get("type") === "recovery";
 
 function setMessage(message, isError = false) {
   elements.message.textContent = message;
@@ -256,6 +264,7 @@ async function uploadCover() {
 
 function showDashboard() {
   elements.loginPanel.classList.add("hidden");
+  elements.passwordResetPanel.classList.add("hidden");
   elements.configPanel.classList.add("hidden");
   elements.dashboard.classList.remove("hidden");
   elements.logoutButton.classList.remove("hidden");
@@ -263,8 +272,22 @@ function showDashboard() {
 
 function showLogin() {
   elements.dashboard.classList.add("hidden");
+  elements.passwordResetPanel.classList.add("hidden");
   elements.logoutButton.classList.add("hidden");
   elements.loginPanel.classList.remove("hidden");
+}
+
+function showPasswordReset() {
+  isPasswordRecovery = true;
+  elements.dashboard.classList.add("hidden");
+  elements.loginPanel.classList.add("hidden");
+  elements.logoutButton.classList.add("hidden");
+  elements.passwordResetPanel.classList.remove("hidden");
+  setMessage("已验证密码重置链接，请设置新密码。", false);
+}
+
+function clearRecoveryUrl() {
+  window.history.replaceState({}, document.title, window.location.pathname);
 }
 
 function bindEvents() {
@@ -281,6 +304,35 @@ function bindEvents() {
     } catch (error) {
       console.error("Login failed", error);
       setMessage("登录失败，请检查账号、密码和管理员权限。", true);
+    }
+  });
+
+  elements.passwordResetForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = new FormData(elements.passwordResetForm);
+    const password = String(form.get("password") || "");
+    const confirmation = String(form.get("confirmPassword") || "");
+    if (password.length < 8) {
+      setMessage("新密码至少需要 8 位。", true);
+      return;
+    }
+    if (password !== confirmation) {
+      setMessage("两次输入的新密码不一致。", true);
+      return;
+    }
+    try {
+      setMessage("正在更新密码……");
+      await updatePassword(password);
+      isPasswordRecovery = false;
+      clearRecoveryUrl();
+      elements.passwordResetForm.reset();
+      showDashboard();
+      resetEditor();
+      await refreshArticles();
+      setMessage("密码已更新，后台已就绪。", false);
+    } catch (error) {
+      console.error("Password update failed", error);
+      setMessage(error.message || "密码更新失败，请重新打开最新的重置邮件。", true);
     }
   });
 
@@ -354,7 +406,12 @@ async function init() {
   }
 
   try {
+    await onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") showPasswordReset();
+    });
     const session = await getSession();
+    if (recoveryIntentAtLoad && session) showPasswordReset();
+    if (isPasswordRecovery) return;
     if (!session) {
       showLogin();
       return;

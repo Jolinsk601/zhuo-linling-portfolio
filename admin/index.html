@@ -36,6 +36,17 @@
       </form>
     </section>
 
+    <section class="admin-panel login-panel hidden" id="passwordResetPanel">
+      <h1>设置新密码</h1>
+      <p>请为站点管理员账号设置一个新密码。</p>
+      <form id="passwordResetForm">
+        <div class="field"><label for="newPassword">新密码</label><input id="newPassword" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="field"><label for="confirmPassword">确认新密码</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+        <p class="field-help">密码至少 8 位。设置成功后会直接进入文章后台。</p>
+        <div class="admin-actions"><button class="admin-button primary" type="submit">保存新密码</button></div>
+      </form>
+    </section>
+
     <section class="admin-layout hidden" id="dashboard">
       <aside class="admin-panel article-manager">
         <div class="manager-head"><h2>文章</h2><button class="admin-button" id="newArticleButton" type="button">新建</button></div>
@@ -89,6 +100,6 @@
       </section>
     </section>
   </main>
-  <script type="module" src="../js/admin.js?v=20261203"></script>
+  <script type="module" src="../js/admin.js?v=20261204"></script>
 </body>
 </html>

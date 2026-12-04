@@ -80,6 +80,21 @@ export async function signIn(email, password) {
   return data.session;
 }
 
+export async function onAuthStateChange(callback) {
+  const client = await getSupabaseClient();
+  if (!client) return null;
+  const { data } = client.auth.onAuthStateChange(callback);
+  return data.subscription;
+}
+
+export async function updatePassword(password) {
+  const client = await getSupabaseClient();
+  if (!client) throw new Error("Supabase 尚未配置");
+  const { data, error } = await client.auth.updateUser({ password });
+  throwIfError(error);
+  return data.user;
+}
+
 export async function signOut() {
   const client = await getSupabaseClient();
   if (!client) return;
