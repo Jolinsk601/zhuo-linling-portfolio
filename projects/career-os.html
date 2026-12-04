@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111218">
+  <meta name="description" content="Career OS 职业成长 Agent 的产品案例：从一次性职业建议，到目标、能力 Gap、成长路径与任务反馈闭环。">
+  <title>Career OS 产品案例 · 卓琳凌</title>
+  <link rel="stylesheet" href="../styles/project-detail.css">
+</head>
+<body>
+  <header class="case-nav">
+    <a class="case-brand" href="../index.html#home" aria-label="卓琳凌首页"><span>Z</span><strong>ZHUO LINLING</strong></a>
+    <nav aria-label="案例导航"><a href="../index.html#projects">全部项目</a><a href="../index.html">首页</a></nav>
+  </header>
+
+  <main>
+    <header class="case-hero">
+      <a class="case-back" href="../index.html#projects">← 返回项目实践</a>
+      <div class="case-kicker"><span>CASE STUDY · INDEPENDENT PRODUCT</span><span>2026.07 — NOW</span></div>
+      <h1>职引<br>Career OS</h1>
+      <p class="case-summary">把职业成长从一次性建议，连接成目标分析、方向推荐、岗位能力 Gap、成长路径与任务反馈的 Agent 闭环。</p>
+      <ul class="case-tags" aria-label="项目标签"><li>LLM AGENT</li><li>CAREER GROWTH</li><li>NEXT.JS</li><li>MVP</li></ul>
+    </header>
+
+    <section class="case-overview" aria-labelledby="contributions-title">
+      <aside class="case-toc" aria-label="项目目录">
+        <p>CONTENTS</p>
+        <ol>
+          <li><a href="#context">01 为什么做</a></li>
+          <li><a href="#judgment">02 产品判断</a></li>
+          <li><a href="#system">03 系统闭环</a></li>
+          <li><a href="#validation">04 验证状态</a></li>
+          <li><a href="#reflection">05 当前反思</a></li>
+        </ol>
+      </aside>
+      <div class="case-contributions">
+        <p class="eyebrow" id="contributions-title">CONTRIBUTIONS</p>
+        <p class="contribution-lead">从真实的职业决策问题出发，独立推进产品判断、Agent 闭环设计与 MVP 实现。</p>
+        <ol class="contribution-list">
+          <li><strong>定义连续成长问题：</strong>不把职业建议停留在一次性答案，而是连接方向、能力与行动。</li>
+          <li><strong>设计 Agent 成长闭环：</strong>让目标分析、方向推荐、能力 Gap、成长路径和任务反馈在同一系统中衔接。</li>
+          <li><strong>完成 MVP 并持续迭代：</strong>用 Next.js、TypeScript、LLM Agent 与 DeepSeek API 快速验证产品结构。</li>
+        </ol>
+        <div class="case-actions"><a class="action-primary" href="https://career-ai-os.onrender.com" target="_blank" rel="noopener noreferrer">体验当前 MVP ↗</a><a href="#context">阅读案例 ↓</a></div>
+      </div>
+    </section>
+
+    <div class="case-story">
+      <section class="story-section" id="context">
+        <p class="story-index">01 / CONTEXT</p>
+        <h2>职业建议不该止于一次对话</h2>
+        <div class="story-copy">
+          <p>很多职业产品能够回答“我适合做什么”，但答案给出之后，用户如何理解自己与目标岗位的差距、应该先完成什么、行动后如何调整，往往没有被继续承接。</p>
+          <p>Career OS 把问题重新定义为：如何让职业方向判断与后续行动保持连续，让每次任务和反馈都能进入下一轮成长判断。</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="judgment">
+        <p class="story-index">02 / PRODUCT JUDGMENT</p>
+        <h2>先连接成长路径，再扩展单点能力</h2>
+        <div class="story-copy">
+          <p>产品的核心不是让 Agent 回答更多问题，而是让不同阶段的判断相互连接。方向推荐应该影响目标岗位，岗位要求应该形成能力 Gap，Gap 应该进入成长路径，任务反馈则应该修正后续建议。</p>
+          <blockquote>重点不是生成一份看起来完整的职业报告，而是建立一个可以被行动和反馈持续更新的成长系统。</blockquote>
+        </div>
+      </section>
+
+      <section class="story-section" id="system">
+        <p class="story-index">03 / SYSTEM</p>
+        <h2>从目标到反馈的 Agent 闭环</h2>
+        <ol class="system-flow">
+          <li><span>01</span><div><h3>目标分析</h3><p>明确当前背景、职业目标与需要解决的问题。</p></div></li>
+          <li><span>02</span><div><h3>方向与岗位</h3><p>把抽象职业方向转化为可继续分析的岗位目标。</p></div></li>
+          <li><span>03</span><div><h3>能力 Gap</h3><p>对照目标岗位，识别当前能力与要求之间的差距。</p></div></li>
+          <li><span>04</span><div><h3>成长路径</h3><p>把差距组织为可执行的成长顺序与任务。</p></div></li>
+          <li><span>05</span><div><h3>任务反馈</h3><p>让完成情况与新的判断回到系统，连接下一轮调整。</p></div></li>
+        </ol>
+      </section>
+
+      <section class="story-section" id="validation">
+        <p class="story-index">04 / VALIDATION</p>
+        <h2>MVP 是问题探测器，不是完成证明</h2>
+        <div class="story-copy">
+          <p>当前版本已经用 Next.js、TypeScript、LLM Agent 与 DeepSeek API 完成 MVP，用于验证从目标分析到任务反馈的产品结构。</p>
+          <p>项目仍在持续迭代。本页仅展示已经建立的方向与当前产品结构，不将规划中的能力或未公开的结果写成已完成成果。</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="reflection">
+        <p class="story-index">05 / REFLECTION</p>
+        <h2>职业成长系统需要被真实行动持续修正</h2>
+        <div class="story-copy">
+          <p>如果只有越来越长的建议，Career OS 依然只是另一个问答工具。当前更需要持续验证的，是任务是否足够具体、反馈是否真的能修正后续路径，以及 Agent 在不同阶段是否能保持连续的上下文。</p>
+        </div>
+      </section>
+    </div>
+
+    <nav class="case-pagination" aria-label="相邻项目">
+      <a href="../index.html#projects"><span>← ALL PROJECTS</span><strong>返回项目列表</strong></a>
+      <a href="../index.html#projects"><span>NEXT PROJECT →</span><strong>朋友说明书</strong></a>
+    </nav>
+  </main>
+
+  <footer class="case-footer"><span>ZHUO LINLING · THE EXPLORER</span><span>© 2026</span></footer>
+</body>
+</html>
