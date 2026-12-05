@@ -1,5 +1,6 @@
 import {
   getSession,
+  generateArticleMetadata,
   isSupabaseConfigured,
   listAdminArticles,
   onAuthStateChange,
@@ -8,7 +9,7 @@ import {
   signOut,
   updatePassword,
   uploadArticleImage,
-} from "./article-service.js";
+} from "./article-service.js?v=20261206";
 
 const elements = {
   message: document.querySelector("#adminMessage"),
@@ -37,6 +38,7 @@ const elements = {
   toolbar: document.querySelector("#editorToolbar"),
   saveDraftButton: document.querySelector("#saveDraftButton"),
   publishButton: document.querySelector("#publishButton"),
+  generateMetadataButton: document.querySelector("#generateMetadataButton"),
   unpublishButton: document.querySelector("#unpublishButton"),
 };
 
@@ -262,6 +264,48 @@ async function uploadCover() {
   }
 }
 
+async function generateMetadata() {
+  const title = elements.title.value.trim();
+  const bodyText = elements.editor.textContent.trim();
+  if (!title) {
+    setMessage("请先填写文章标题。", true);
+    elements.title.focus();
+    return;
+  }
+  if (bodyText.length < 80) {
+    setMessage("正文至少写到 80 个字后再生成发布信息。", true);
+    elements.editor.focus();
+    return;
+  }
+
+  const hasMetadata = [elements.category.value, elements.excerpt.value, elements.tags.value]
+    .some((value) => value.trim());
+  if (hasMetadata && !window.confirm("现有分类、标签或摘要将被 AI 生成结果覆盖，是否继续？")) return;
+
+  const button = elements.generateMetadataButton;
+  const originalLabel = button.textContent;
+  button.disabled = true;
+  button.textContent = "正在生成……";
+  try {
+    setMessage("AI 正在阅读文章并生成发布信息……");
+    const metadata = await generateArticleMetadata({
+      title,
+      bodyText: bodyText.slice(0, 12000),
+    });
+    elements.category.value = metadata.category;
+    elements.excerpt.value = metadata.excerpt.slice(0, 360);
+    elements.tags.value = metadata.tags.slice(0, 5).join(", ");
+    hasUnsavedChanges = true;
+    setMessage("分类、标签和摘要已生成，请确认后再发布。");
+  } catch (error) {
+    console.error("Failed to generate article metadata", error);
+    setMessage(error.message || "生成失败，请稍后重试。", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = originalLabel;
+  }
+}
+
 function showDashboard() {
   elements.loginPanel.classList.add("hidden");
   elements.passwordResetPanel.classList.add("hidden");
@@ -350,6 +394,7 @@ function bindEvents() {
   });
   elements.saveDraftButton.addEventListener("click", () => persist("draft"));
   elements.publishButton.addEventListener("click", () => persist("published"));
+  elements.generateMetadataButton.addEventListener("click", generateMetadata);
   elements.unpublishButton.addEventListener("click", () => persist("draft"));
   elements.coverFile.addEventListener("change", uploadCover);
   elements.coverUrl.addEventListener("change", updateCoverPreview);

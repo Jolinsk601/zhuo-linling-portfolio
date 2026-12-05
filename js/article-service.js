@@ -161,3 +161,28 @@ export async function uploadArticleImage(file) {
   throwIfError(error);
   return client.storage.from("article-images").getPublicUrl(path).data.publicUrl;
 }
+
+export async function generateArticleMetadata({ title, bodyText }) {
+  const client = await getSupabaseClient();
+  if (!client) throw new Error("Supabase 尚未配置");
+  const session = await getSession();
+  if (!session?.user) throw new Error("请先登录");
+
+  const { data, error } = await client.functions.invoke("article-metadata", {
+    body: { title, bodyText },
+  });
+  if (error) {
+    let message = error.message || "AI 发布信息生成失败";
+    try {
+      const details = await error.context?.json();
+      if (details?.error) message = details.error;
+    } catch {
+      // Keep the SDK error when the function does not return JSON.
+    }
+    throw new Error(message);
+  }
+  if (!data?.category || !data?.excerpt || !Array.isArray(data?.tags)) {
+    throw new Error("AI 返回的数据格式不完整，请重试");
+  }
+  return data;
+}

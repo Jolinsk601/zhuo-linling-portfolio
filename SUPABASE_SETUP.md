@@ -55,3 +55,16 @@ The anon key is designed for browser use. Security is enforced by RLS. Never use
 5. Confirm a non-admin authenticated user cannot insert or update articles.
 
 Do not change the production deployment until these checks pass on the feature branch.
+
+## 6. Enable AI-generated article metadata
+
+The admin editor can generate a category, 3–5 tags, and a short excerpt from the article title and body. The request runs through the authenticated `article-metadata` Edge Function so the model key is never exposed in browser code.
+
+Set the DeepSeek secret and deploy the function with the Supabase CLI:
+
+```bash
+supabase secrets set DEEPSEEK_API_KEY=YOUR_DEEPSEEK_API_KEY
+supabase functions deploy article-metadata
+```
+
+The function verifies that the caller is signed in and listed in `site_admins` before making a model request.

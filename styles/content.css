@@ -106,6 +106,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .admin-button { min-height: 42px; padding: 0 18px; border: 1px solid rgba(255,255,255,.52); border-radius: 999px; color: white; background: transparent; font-size: 12px; font-weight: 900; cursor: pointer; }
 .admin-button.primary { color: var(--ink); border-color: var(--lime); background: var(--lime); }
 .admin-button.violet { border-color: var(--violet); background: var(--violet); }
+.admin-button:disabled { opacity: .58; cursor: wait; }
+.ai-metadata-field { align-self: end; }
+.ai-metadata-field .admin-button { width: 100%; padding-inline: 14px; }
 .admin-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
 .admin-layout { display: grid; grid-template-columns: minmax(240px,.58fr) minmax(520px,1.42fr); gap: 26px; }
 .article-manager, .editor-panel { padding: clamp(22px,3vw,38px); }

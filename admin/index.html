@@ -60,9 +60,14 @@
           <div class="editor-grid">
             <div class="field wide"><label for="articleTitle">标题</label><input id="articleTitle" required></div>
             <div class="field"><label for="articleSlug">文章地址</label><input id="articleSlug" placeholder="my-article" required></div>
-            <div class="field"><label for="articleCategory">分类</label><input id="articleCategory" placeholder="AI 与产品"></div>
+            <div class="field"><label for="articleCategory">分类</label><input id="articleCategory" list="articleCategoryOptions" placeholder="AI 与产品"><datalist id="articleCategoryOptions"><option value="AI 与产品"><option value="产品实践"><option value="商业观察"><option value="创作与表达"><option value="个人成长"></datalist></div>
             <div class="field wide"><label for="articleExcerpt">摘要</label><textarea id="articleExcerpt" maxlength="360"></textarea></div>
             <div class="field"><label for="articleTags">标签（用逗号分隔）</label><input id="articleTags" placeholder="AI, 产品设计"></div>
+            <div class="field ai-metadata-field">
+              <label>AI 发布助手</label>
+              <button class="admin-button violet" id="generateMetadataButton" type="button">自动生成分类、标签与摘要</button>
+              <p class="field-help">根据标题和正文生成，结果会先填入表单，确认后再发布。</p>
+            </div>
             <div class="field"><label for="articleCoverUrl">封面地址</label><input id="articleCoverUrl" type="url" placeholder="https://..."></div>
             <div class="field wide">
               <label for="articlePublishedAt">发布时间</label>
@@ -100,6 +105,6 @@
       </section>
     </section>
   </main>
-  <script type="module" src="../js/admin.js?v=20261204"></script>
+  <script type="module" src="../js/admin.js?v=20261206"></script>
 </body>
 </html>
