@@ -23,7 +23,7 @@ function getReadTime(bodyHtml = "") {
   return Math.max(1, Math.ceil(text.length / 500));
 }
 
-function renderArticle(article) {
+function renderArticle(article, index) {
   const item = document.createElement("article");
   item.className = "article-row";
 
@@ -33,11 +33,31 @@ function renderArticle(article) {
 
   const content = document.createElement("div");
   content.className = "article-content";
+
+  const headingRow = document.createElement("div");
+  headingRow.className = "article-heading-row";
+
+  const number = document.createElement("span");
+  number.className = "article-number";
+  number.setAttribute("aria-hidden", "true");
+  number.textContent = String(index + 1).padStart(2, "0");
+
   const title = document.createElement("h3");
   const link = document.createElement("a");
   link.href = `writing/article.html?slug=${encodeURIComponent(article.slug)}`;
   link.textContent = article.title;
   title.append(link);
+
+  const titleTags = document.createElement("div");
+  titleTags.className = "article-title-tags";
+  (article.tags || []).slice(0, 3).forEach((tag) => {
+    const pill = document.createElement("span");
+    pill.className = "article-tag";
+    pill.textContent = `#${tag}`;
+    titleTags.append(pill);
+  });
+
+  headingRow.append(number, title, titleTags);
 
   const excerpt = document.createElement("p");
   excerpt.className = "article-excerpt";
@@ -45,19 +65,13 @@ function renderArticle(article) {
 
   const support = document.createElement("div");
   support.className = "article-support";
-  (article.tags || []).slice(0, 3).forEach((tag) => {
-    const pill = document.createElement("span");
-    pill.className = "article-tag";
-    pill.textContent = `#${tag}`;
-    support.append(pill);
-  });
 
   const readTime = document.createElement("span");
   readTime.className = "article-read-time";
   readTime.textContent = `${getReadTime(article.body_html)} min read`;
   support.append(readTime);
 
-  content.append(title, excerpt, support);
+  content.append(headingRow, excerpt, support);
   item.append(meta, content);
   return item;
 }

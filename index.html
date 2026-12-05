@@ -321,9 +321,10 @@
     .display-title {
       margin: 0;
       max-width: 9ch;
-      font: 900 clamp(74px, 10.4vw, 166px)/.84 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font: 900 clamp(48px, 8vw, 96px)/.9 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
       letter-spacing: .018em;
       text-transform: uppercase;
+      text-wrap: balance;
     }
 
     [data-reveal] {
@@ -610,6 +611,12 @@
       padding: 32px 0;
       list-style: none;
       cursor: pointer;
+      transition: background-color 180ms ease-out, transform 180ms ease-out;
+    }
+    details.project-card .project-summary:hover,
+    details.project-card .project-summary:focus-visible {
+      background: rgba(248,248,244,.34);
+      transform: translateY(-2px);
     }
     .project-summary::-webkit-details-marker { display: none; }
     .project-card:not(details) .project-summary {
@@ -644,7 +651,7 @@
 
     .writing-section { color: var(--ink); background: var(--paper); }
     .writing-section .section-index { color: var(--violet); }
-    .writing-section .display-title { max-width: 11ch; font-size: clamp(48px, 8vw, 96px); line-height: .9; text-wrap: balance; }
+    .writing-section .display-title { max-width: 11ch; }
     .writing-layout { display: grid; grid-template-columns: minmax(240px,.68fr) minmax(420px,1.32fr); gap: 32px; margin-top: 32px; }
     .writing-intro { position: relative; margin: 0; max-width: 20em; padding-left: 16px; font-size: clamp(20px,2.4vw,32px); font-weight: 600; line-height: 1.4; letter-spacing: -.025em; text-wrap: pretty; }
     .writing-intro::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: #7c6bfa; }
@@ -654,13 +661,16 @@
     .article-row:hover, .article-row:focus-within { background: rgba(117,100,198,.055); transform: translateY(-2px); }
     .article-meta { margin: 0; color: rgba(117,100,198,.78); font-size: 10px; font-weight: 900; line-height: 1.55; letter-spacing: .12em; text-transform: uppercase; }
     .article-content { min-width: 0; }
+    .article-heading-row { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 12px; align-items: start; }
+    .article-number { margin-top: 4px; color: rgba(117,100,198,.78); font-size: 10px; font-weight: 900; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+    .article-title-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
     .article-row h3 { margin: 0 0 8px; font-size: clamp(22px,2.2vw,32px); line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
     .article-row h3 a { position: relative; color: var(--ink); transition: color 150ms ease-out; }
     .article-row h3 a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 2px; background: #7c6bfa; transition: right 180ms ease-out; }
     .article-row:hover h3 a, .article-row h3 a:hover, .article-row h3 a:focus-visible { color: var(--violet); }
     .article-row:hover h3 a::after, .article-row h3 a:hover::after, .article-row h3 a:focus-visible::after { right: 0; }
-    .article-excerpt { margin: 0; color: rgba(17,18,24,.62); font-size: 13px; line-height: 1.7; text-wrap: pretty; }
-    .article-support { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+    .article-excerpt { margin: 0 0 0 36px; color: rgba(17,18,24,.62); font-size: 13px; line-height: 1.7; text-wrap: pretty; }
+    .article-support { display: flex; align-items: center; min-height: 24px; margin: 12px 0 0 36px; }
     .article-tag { display: inline-flex; align-items: center; min-height: 24px; padding: 4px 12px; border-radius: 999px; color: var(--violet); background: rgba(117,100,198,.1); font-size: 10px; font-weight: 800; letter-spacing: .04em; }
     .article-read-time { color: rgba(17,18,24,.5); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
     .article-note { margin: 16px 0 0; color: rgba(17,18,24,.58); font-size: 12px; line-height: 1.7; }
@@ -718,7 +728,7 @@
       .hero-footer { right: 18px; bottom: 26px; font-size: 8px; }
       .content-section { padding: 96px var(--page-pad); }
       .section-head { grid-template-columns: 1fr; gap: 24px; }
-      .display-title { font-size: clamp(58px, 19vw, 96px); }
+      .display-title { font-size: clamp(48px, 15vw, 72px); }
       .about-grid { grid-template-columns: 1fr; gap: 42px; margin-top: 58px; }
       .about-records { grid-template-columns: 1fr; margin-top: 58px; }
       .about-record { min-height: auto; padding: 28px 0; }
@@ -747,10 +757,12 @@
       .case-block { min-height: auto; }
       .method-row { grid-template-columns: 42px 1fr; gap: 16px; }
       .method-row p:last-child { grid-column: 2; }
-      .writing-section .display-title { font-size: clamp(48px, 15vw, 72px); }
       .writing-layout { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
       .writing-intro { max-width: 24em; font-size: clamp(20px, 6vw, 28px); }
       .article-row { grid-template-columns: 1fr; gap: 12px; margin-inline: -12px; padding: 24px 12px; }
+      .article-heading-row { grid-template-columns: 20px minmax(0,1fr) auto; gap: 8px; }
+      .article-title-tags { max-width: 112px; }
+      .article-excerpt, .article-support { margin-left: 28px; }
       .hobby-board { grid-template-columns: 1fr; }
       .hobby-panel { min-height: 350px; }
       .hobby-panel + .hobby-panel { border-left: 0; border-top: 1px solid var(--ink); }
@@ -833,7 +845,7 @@
     <div class="portfolio">
       <section class="content-section about-section" id="about" aria-labelledby="about-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">01 / 06<br>ABOUT ME</p>
+          <p class="section-index">01 / 06<br>关于我</p>
           <h2 class="display-title" id="about-title">CURIOUS<br>BY NATURE.</h2>
         </header>
 
@@ -864,7 +876,7 @@
 
       <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">02 / 06<br>SELECTED WORKS</p>
+          <p class="section-index">02 / 06<br>项目</p>
           <h2 class="display-title" id="projects-title">BUILDING<br>THINGS.</h2>
         </header>
 
@@ -971,7 +983,7 @@
 
       <section class="content-section methods-section" id="methods" aria-labelledby="methods-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">03 / 06<br>THINKING &amp; METHODS</p>
+          <p class="section-index">03 / 06<br>工作思考</p>
           <h2 class="display-title" id="methods-title">HOW I<br>BUILD.</h2>
         </header>
         <div class="method-list">
@@ -983,7 +995,7 @@
 
       <section class="content-section writing-section" id="writing" aria-labelledby="writing-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">04 / 06<br>WRITING</p>
+          <p class="section-index">04 / 06<br>文章</p>
           <h2 class="display-title" id="writing-title">THOUGHTS<br>INTO WORDS.</h2>
         </header>
         <div class="writing-layout">
@@ -998,7 +1010,7 @@
 
       <section class="content-section playground-section" id="playground" aria-labelledby="playground-title">
         <header class="section-head" data-reveal>
-          <p class="section-index">05 / 06<br>AFTER THE WORK</p>
+          <p class="section-index">05 / 06<br>兴趣爱好</p>
           <h2 class="display-title" id="playground-title">AFTER THE WORK</h2>
         </header>
 
@@ -1023,7 +1035,7 @@
       <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
         <div>
           <div class="contact-topline" data-reveal>
-            <p class="section-kicker">06 / 06 · CONTACT</p>
+            <p class="section-kicker">06 / 06 · 联系我</p>
             <p class="section-kicker">2026</p>
           </div>
           <h2 class="contact-title" id="contact-title" data-reveal>LET'S BE A<br>WHIMSICAL THINKER.</h2>
