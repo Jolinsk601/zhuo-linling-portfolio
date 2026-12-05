@@ -602,7 +602,7 @@
     .filter-button:hover, .filter-button[aria-pressed="true"] { color: white; background: var(--violet); border-color: var(--violet); }
     .project-card { border-top: 1px solid rgba(17,18,24,.52); }
     .project-card:last-child { border-bottom: 1px solid rgba(17,18,24,.52); }
-    .project-card[hidden] { display: none; }
+    .project-card[hidden], .project-link[hidden] { display: none; }
     .project-summary {
       display: grid;
       grid-template-columns: 62px minmax(250px,.8fr) minmax(360px,1.2fr) 48px;
@@ -966,18 +966,18 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="product" data-reveal>
-            <div class="project-summary">
-              <p class="project-number">05</p>
-              <div>
-                <h3 class="project-title">心笺 · AI 角色陪伴产品</h3>
-                <p class="project-subtitle">AI 角色陪伴产品</p>
-              </div>
-              <div class="project-detail">
-                <div class="project-tags"><span>AI COMPANION</span><span>CHARACTER</span></div>
-              </div>
+          <a class="project-card project-link" data-category="product" data-reveal href="projects/xinjian/">
+            <p class="project-number">05</p>
+            <div>
+              <h3 class="project-title">心笺 · AI 角色陪伴产品</h3>
+              <p class="project-subtitle">成年向连续剧情与长期记忆陪伴产品 · MVP<br>2026.11–2026.12</p>
             </div>
-          </article>
+            <div class="project-detail">
+              <p class="project-copy">围绕「章节阅读推进 + 5 类透明可控记忆 + BYOK 安全网关」重构 AI 角色陪伴闭环，点击查看完整交互流程与产品架构拆解。</p>
+              <div class="project-tags"><span>AI COMPANION</span><span>STORY ENGINE</span><span>LONG-TERM MEMORY</span><span>NODE.JS</span></div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
 

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8cbe0">
+  <meta name="description" content="心笺 · AI 角色剧场产品案例拆解：面向成年用户的连续章节推进、透明可控长期记忆与 BYOK 安全陪伴 MVP。">
+  <title>心笺 · AI 角色陪伴产品 | 卓琳凌 JOLIN</title>
+  <link rel="stylesheet" href="../../styles/project-case.css">
+</head>
+<body>
+  <header class="case-nav">
+    <a class="case-brand" href="../../index.html#home" aria-label="返回卓琳凌个人主页">
+      <span class="case-brand-mark">Z</span>
+      <span>ZHUO LINLING</span>
+    </a>
+    <nav class="case-nav-actions" aria-label="案例页导航">
+      <a class="case-nav-link" href="../../index.html#projects">← 返回项目实践</a>
+      <a class="case-nav-pill" href="https://github.com/Jolinsk601/xinjian-ai-companion" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+    </nav>
+  </header>
+
+  <section class="case-hero">
+    <div class="case-hero-inner">
+      <div class="case-kicker-row">
+        <p class="case-kicker">PRODUCT CASE STUDY · 05 / BUILDING THINGS</p>
+        <p class="case-period">2026.11 – 2026.12 · CLOSED-BETA MVP</p>
+      </div>
+      <h1 class="case-title">
+        心笺 · AI 角色剧场
+        <span class="case-title-en">Story-Driven AI Companion &amp; Controllable Memory</span>
+      </h1>
+      <p class="case-lead">
+        面向成年用户的剧情驱动型 AI 角色陪伴产品——用「主线章节有效推进 + 5 类透明可控长期记忆 + BYOK 安全推理网关」，把缺乏上下文的碎片化闲聊重构为一段可持续追更的故事关系。
+      </p>
+
+      <div class="case-meta-grid" aria-label="项目关键信息">
+        <div class="case-meta-cell">
+          <span class="case-meta-label">MY ROLE</span>
+          <div class="case-meta-val">独立产品定义、交互机制设计与全栈落地</div>
+        </div>
+        <div class="case-meta-cell">
+          <span class="case-meta-label">TECH STACK</span>
+          <div class="case-meta-val">Vanilla ES6 SPA · Node.js 薄网关 · OpenAI 兼容流</div>
+        </div>
+        <div class="case-meta-cell">
+          <span class="case-meta-label">STAGE &amp; SCOPE</span>
+          <div class="case-meta-val">7 天受邀封闭内测版 · 32 项自动化回归验证通过</div>
+        </div>
+      </div>
+
+      <div class="case-hero-bar">
+        <div class="case-tags" aria-label="项目标签">
+          <span>AI COMPANION</span>
+          <span>STORY ENGINE</span>
+          <span>LONG-TERM MEMORY</span>
+          <span>BYOK GATEWAY</span>
+          <span>SAFETY GUARDRAILS</span>
+        </div>
+        <div class="case-cta-group">
+          <a class="case-btn-primary" href="https://github.com/Jolinsk601/xinjian-ai-companion" target="_blank" rel="noopener noreferrer">
+            <span>GitHub 源码仓库</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="case-cta-note">受邀内测阶段暂不开放公网体验链接 · 本页完整呈现核心体验流程</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="case-shell">
+    <aside class="case-toc" aria-label="文章目录">
+      <p class="case-toc-label">CONTENTS</p>
+      <ol class="case-toc-list" id="tocList">
+        <li><a href="#sec-01" class="is-active"><span>01</span><span>背景与问题定义</span></a></li>
+        <li><a href="#sec-02"><span>02</span><span>核心双循环机制</span></a></li>
+        <li><a href="#sec-03"><span>03</span><span>主线体验拆解</span></a></li>
+        <li><a href="#sec-04"><span>04</span><span>可控长期记忆</span></a></li>
+        <li><a href="#sec-05"><span>05</span><span>商业假设与安全护栏</span></a></li>
+        <li><a href="#sec-06"><span>06</span><span>数据闭环与产品复盘</span></a></li>
+      </ol>
+    </aside>
+
+    <article class="case-prose">
+      <section class="highlights-card" aria-label="核心成果摘要">
+        <p class="highlights-kicker">KEY HIGHLIGHTS · 核心设计摘要</p>
+        <ol class="highlights-list">
+          <li>
+            <span class="highlights-num">01</span>
+            <div><strong>用「可推进章节」替代空转陪聊：</strong>首章免费建立具体情境与情绪切口，后续章节须同时满足「标签页可见阅读 ≥ 45 秒 + 达成章末互动目标 / 3 轮有效对话」方可解锁，解决开放式聊天三句后冷场的留存断层。</div>
+          </li>
+          <li>
+            <span class="highlights-num">02</span>
+            <div><strong>用户主权级长期记忆账本：</strong>支持单轮对话多事实抽取与 5 大结构化分类（身份、喜好、纪念日、经历、备注），用户可随时编辑改写或软删除；服务端网关权威过滤，确保已删记忆绝不二次召回。</div>
+          </li>
+          <li>
+            <span class="highlights-num">03</span>
+            <div><strong>零隐私落盘的商业与安全验证底座：</strong>以「5 轮免费演示 + BYOK 自有密钥同源转发」控制早期推理成本风险，前后端双层拦截危机词并直连 12356 心理援助热线，在不落盘任何聊天原文的前提下实时复算 14 项核心验证漏斗。</div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="case-section" id="sec-01">
+        <p class="sec-index">01 / PROBLEM DEFINITION</p>
+        <h2>为什么多数 AI 角色陪聊会在新鲜感退潮后迅速流失？</h2>
+        <p>
+          在通用大模型能力趋同的背景下，市面上大量 AI 角色产品的首日点开率很高，但次周留存极易断崖下跌。拆解真实用户的互动轨迹后，我把核心阻力收敛为三个产品结构性问题：
+        </p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <span>PAIN 01</span>
+            <h4>空白输入框失语症</h4>
+            <p>一上来直接丢给用户一个聊天框和几句人设简介，缺少共同经历的事件切口，聊完三五句寒暄后迅速陷入“不知道还能聊什么”的空转。</p>
+          </div>
+          <div class="insight-card">
+            <span>PAIN 02</span>
+            <h4>黑盒失忆与人设漂移</h4>
+            <p>要么随着上下文窗口滑动忘记用户的关键身份与偏好，要么把偶发玩笑错当长期设定，而用户既看不见也改不掉模型的“印象账本”。</p>
+          </div>
+          <div class="insight-card">
+            <span>PAIN 03</span>
+            <h4>氪金买好感破坏叙事</h4>
+            <p>直接售卖“好感度道具”或擦边诱导充值，短期虽能刺激冲动付费，却从根源上瓦解了角色独立人格的可信度与成年向陪伴的分寸感。</p>
+          </div>
+        </div>
+
+        <p>
+          因此，「心笺」的核心产品假设非常明确：<strong>好的角色陪伴不该是无限延展的闲聊框，而是一座有剧本节奏、有共同记忆、也有清晰伦理边界的「交互式角色剧场」。</strong>先用文学化的章节把用户带进具体雨夜、案发现场或午休餐桌，再让对话成为推动下一幕故事的钥匙。
+        </p>
+      </section>
+
+      <section class="case-section" id="sec-02">
+        <p class="sec-index">02 / SYSTEM ARCHITECTURE</p>
+        <h2>核心双循环：主线剧情陪伴闭环 × 供给与安全验证底座</h2>
+        <p>
+          为了在单人全栈周期内跑通完整假设，「心笺」在架构上拆分为上下咬合的双循环：上层面向读者构建「入戏阅读 → 目标对话 → 记忆沉淀 → 追更解锁」的情感递进闭环；下层通过轻量无外部依赖的 Node.js 薄网关，统一承载 BYOK 模型转发、创作者分成核算、双端危机护栏与脱敏事件流采集。
+        </p>
+
+        <figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/01-architecture.svg" data-zoom-cap="图 1｜心笺产品核心双循环架构：主线剧情陪伴闭环与底层推理、安全及验证底座">
+            <img src="../../assets/projects/xinjian/01-architecture.svg" alt="心笺产品核心双循环与安全验证架构图" loading="lazy">
+          </button>
+          <figcaption>
+            <span>图 1｜心笺产品核心双循环架构：主线剧情陪伴闭环与底层推理、安全及验证底座</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="sec-03">
+        <p class="sec-index">03 / CORE USER JOURNEY</p>
+        <h2>主线体验拆解：从入戏阅读到服务端权威推进守卫</h2>
+
+        <h3>1. 角色发现与首章低门槛入戏</h3>
+        <p>
+          进入产品后，角色广场首发提供三类差异化叙事切口——都市治愈系的深夜咖啡馆店长「林晏」、古风悬疑向的大理寺少卿「沈临渊」、以及职场轻喜剧风格的隔壁工位同事「夏棠」。角色主页将<strong>主线章节列表</strong>与<strong>创作者月度应援</strong>清晰分栏：首章全部免费开放，创作者应援仅表达对故事连载的支持，绝不直接购买角色好感度。
+        </p>
+
+        <figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/02-square-and-profile.png" data-zoom-cap="图 2｜角色广场与角色主页：多题材情绪标签筛选，首章免费入戏且应援不买好感度">
+            <img src="../../assets/projects/xinjian/02-square-and-profile.png" alt="心笺角色广场与角色主页截图" loading="lazy">
+          </button>
+          <figcaption>
+            <span>图 2｜角色广场与角色主页：多题材情绪标签筛选，首章免费入戏且应援不买好感度</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+
+        <h3>2. 透明边界告知与沉浸式有效阅读</h3>
+        <p>
+          首次进入时，首屏弹窗明确告知 18+ 成年门槛、AI 虚构角色属性（非真人且不提供心理医疗服务）、BYOK 密钥隐私边界及内测模拟资产规则。进入章节后，通过区分<strong>环境动作描写</strong>与<strong>角色高亮台词卡片</strong>营造沉浸阅读节奏，并仅在浏览器标签页处于前台可见状态时累计有效阅读秒数（满 45 秒后开放本章互动入口）。
+        </p>
+
+        <figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/03-immersive-reading.png" data-zoom-cap="图 3｜首屏 18+ 合规边界透明告知（左）与扩写后的沉浸式章节有效阅读计时（右）">
+            <img src="../../assets/projects/xinjian/03-immersive-reading.png" alt="首屏合规须知与沉浸式阅读体验截图" loading="lazy">
+          </button>
+          <figcaption>
+            <span>图 3｜首屏 18+ 合规边界透明告知（左）与扩写后的沉浸式章节有效阅读计时（右）</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+
+        <h3>3. 跨章前置守卫拦截 vs. 达标后一键丝滑衔接</h3>
+        <p>
+          为验证用户是“真正被剧情吸引而追更”而非机械连点跳章，产品在客户端与服务端同步实施<strong>跨章节有效推进守卫</strong>：若上一章未完成 45 秒有效阅读且未达成互动目标（命中本章目标意图词或完成 ≥ 3 轮有效对话），点击付费章节会直接弹出进度拦截卡片，服务端也会拒绝扣除金币或计入分成；一旦在对话中自然达成目标，聊天顶栏即刻浮现绿色达标横幅与「解锁下一章 →」快捷按钮，消除返回主页翻找的路径损耗。
+        </p>
+
+        <figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/04-progression-loop.png" data-zoom-cap="图 4｜未达标跳章前置拦截弹窗（左）与对话命中目标后顶栏即时浮现「解锁下一章 →」（右）">
+            <img src="../../assets/projects/xinjian/04-progression-loop.png" alt="章节前置守卫拦截与达标无缝解锁对比图" loading="lazy">
+          </button>
+          <figcaption>
+            <span>图 4｜未达标跳章前置拦截弹窗（左）与对话命中目标后顶栏即时浮现「解锁下一章 →」（右）</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="sec-04">
+        <p class="sec-index">04 / CONTROLLABLE LONG-TERM MEMORY</p>
+        <h2>透明可控的长期记忆：让「被记住」成为可编辑的用户资产</h2>
+        <p>
+          在长期陪伴场景中，“记得住关键小事”是情绪价值的来源，“允许用户随时修正或抹除记忆”则是信任感的前提。围绕这一原则，我将记忆系统设计为前后端协同的白盒账本：
+        </p>
+        <ul class="case-points">
+          <li><strong>单句多事实抽取与 5 类归档：</strong>当用户在一句话中同时提到「我叫林溪，我超喜欢喝燕麦拿铁」时，规则抽取器会拆解并分别归入<code>称呼与身份</code>、<code>喜好与习惯</code>，同时支持<code>重要经历</code>、<code>纪念日与日期</code>与<code>手动备注</code>共 5 类结构化标签。</li>
+          <li><strong>免费与会员分层容量：</strong>免费用户每个角色默认保留最近 5 条核心记忆，开通会员后自动扩容至 25 条，把“更深度的长期记忆容量”作为健康的订阅增值点。</li>
+          <li><strong>即时改写与网关级软删除隔离：</strong>每条记忆均支持弹窗修改分类与正文（自动标记「已编辑」状态）；一旦用户点击删除，服务端记忆存储立即标记软删除并在 <code>/api/chat</code> 网关层做权威差集过滤——即便前端残留旧缓存，已删除的条目也绝不会被再次拼入系统提示词召回。</li>
+        </ul>
+
+        <figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/05-controllable-memory.png" data-zoom-cap="图 5｜5 类结构化记忆账本与「已编辑」状态展示（左），以及分类与正文即时编辑弹窗（右）">
+            <img src="../../assets/projects/xinjian/05-controllable-memory.png" alt="心笺5类结构化长期记忆管理界面截图" loading="lazy">
+          </button>
+          <figcaption>
+            <span>图 5｜5 类结构化记忆账本与「已编辑」状态展示（左），以及分类与正文即时编辑弹窗（右）</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="sec-05">
+        <p class="sec-index">05 / MONETIZATION, CREATOR &amp; SAFETY</p>
+        <h2>BYOK 防误扣保护、创作者目标配置与双端危机护栏</h2>
+        <p>
+          独立 MVP 最容易踩的两个坑，一是早期免费开放公用大模型接口导致 Token 账单失控，二是忽视情感陪伴类产品的心理危机边界。为此，「心笺」在商业化体验与伦理安全上做了三项关键机制设计：
+        </p>
+        <ul class="case-points">
+          <li><strong>5 轮演示体验 + 解锁前 BYOK 防误扣提醒：</strong>新用户无需任何配置即可直接体验每个角色 5 轮预设剧情演示；当 5 轮演示耗尽且尚未配置自有 API Key 时，点击解锁付费章节会优先弹出温和提醒（「建议先配置 API Key 再解锁」），避免用户花金币解锁后才发现无法继续实时对话。</li>
+          <li><strong>创作者工作台支持自定义章末目标：</strong>创作者新建章节时，除了设定金币价格与剧情摘要，还可自定义<strong>章末互动目标提示</strong>与<strong>逗号分隔的目标触发词</strong>，并在工作台实时查看按「有效章节解锁 70% + 月度应援 80%」规则试算的创作者分成账单。</li>
+          <li><strong>12356 危机词双端短路护栏：</strong>针对自伤、轻生等高危表达，客户端与服务端同步部署最高优先级安全拦截——一旦命中立即中止角色扮演与模型调用，直接返回去角色化的关怀卡片与全国心理援助热线 <code>12356</code>、急救电话 <code>120 / 110</code>，并辅以连续使用 120 分钟温和休息提醒。</li>
+        </ul>
+
+        <figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/06-monetization-and-safety.png" data-zoom-cap="图 6｜演示耗尽解锁前防误扣提醒（左）、创作者自定义章末目标（中）与 12356 危机安全短路卡片（右）">
+            <img src="../../assets/projects/xinjian/06-monetization-and-safety.png" alt="BYOK防误扣提醒、创作者目标配置与危机安全短路截图" loading="lazy">
+          </button>
+          <figcaption>
+            <span>图 6｜演示耗尽解锁前防误扣提醒（左）、创作者自定义章末目标（中）与 12356 危机安全短路卡片（右）</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" id="sec-06">
+        <p class="sec-index">06 / OBSERVABILITY &amp; RETROSPECTIVE</p>
+        <h2>封闭内测门禁、14 项脱敏漏斗闭环与下一步演进</h2>
+        <p>
+          为了让 7 天小范围受邀内测具备扎实的数据决策依据，同时严守隐私承诺，服务端采用<strong>原子文件写入 + JSONL 追加日志 + 损坏自动备份恢复</strong>机制，在不落盘任何用户 API Key 与聊天原文的前提下，仅根据脱敏行为事件实时复算 14 项核心指标（覆盖访问 → 角色页 → 45 秒有效阅读 → 目标达成 → 有效章节完成 → 下一章有效模拟解锁全链路，以及 API Key 配置率、演示转 BYOK 转化率、跨天回访率与记忆编辑互动率）。
+        </p>
+
+        <figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/07-beta-gate-and-funnel.png" data-zoom-cap="图 7｜HMAC HttpOnly 受邀内测门禁（左）与 14 项核心验证指标全局实时复算看板（右）">
+            <img src="../../assets/projects/xinjian/07-beta-gate-and-funnel.png" alt="封闭内测口令门禁与14项漏斗管理看板截图" loading="lazy">
+          </button>
+          <figcaption>
+            <span>图 7｜HMAC HttpOnly 受邀内测门禁（左）与 14 项核心验证指标全局实时复算看板（右）</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure>
+
+        <h3>产品复盘与下一阶段演进方向</h3>
+        <div class="roadmap-grid">
+          <div class="roadmap-item">
+            <strong>01 · 多分支剧情节点</strong>
+            <p>将当前单线性章节升级为带关键抉择分支的树状剧幕，让不同记忆标签在后续章节触发差异化角色开场白。</p>
+          </div>
+          <div class="roadmap-item">
+            <strong>02 · 语义级记忆检索与冲突合并</strong>
+            <p>在规则抽取基础上引入轻量级向量召回与同类偏好新旧覆盖（如口味变更自动更新旧条目），降低长周期对话噪音。</p>
+          </div>
+          <div class="roadmap-item">
+            <strong>03 · 创作者审核流与多端同步</strong>
+            <p>补齐 UGC 角色上架前的人设与安全基线预检工具，并在完成合规备案后逐步接入正式账户体系与托管推理通道。</p>
+          </div>
+        </div>
+
+        <div class="case-bottom-nav">
+          <a class="case-bottom-back" href="../../index.html#projects">← 返回全部项目 · BUILDING THINGS</a>
+          <a class="case-btn-primary" href="https://github.com/Jolinsk601/xinjian-ai-companion" target="_blank" rel="noopener noreferrer">
+            <span>查看 GitHub 源码仓库</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="case-footer">
+    <span>© 2026 卓琳凌 ZHUO LINLING</span>
+    <span>CASE STUDY 05 · XINJIAN AI COMPANION</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose">关闭 ESC ✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <p class="lightbox-cap" id="lightboxCap"></p>
+  </div>
+
+  <script>
+    (() => {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCap = document.getElementById('lightboxCap');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        lightboxImg.removeAttribute('src');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-zoom-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-zoom-src');
+          const cap = btn.getAttribute('data-zoom-cap') || '';
+          lightboxImg.src = src;
+          lightboxImg.alt = cap;
+          lightboxCap.textContent = cap;
+          lightbox.hidden = false;
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+      });
+
+      // Scroll-spy for left TOC
+      const tocLinks = [...document.querySelectorAll('#tocList a')];
+      const sections = tocLinks
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = '#' + entry.target.id;
+              tocLinks.forEach((link) => {
+                link.classList.toggle('is-active', link.getAttribute('href') === id);
+              });
+            });
+          },
+          { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
