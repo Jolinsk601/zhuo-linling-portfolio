@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8cbe0">
+  <meta name="description" content="AIGC 虚拟内容生产平台案例：从多角色协作痛点到生成规范、标准化生产与反馈闭环的脱敏产品拆解。">
+  <title>AIGC 虚拟内容生产平台 | 卓琳凌 JOLIN</title>
+  <link rel="stylesheet" href="../../styles/project-case.css">
+</head>
+<body>
+  <header class="case-nav">
+    <a class="case-brand" href="../../index.html#home" aria-label="返回卓琳凌个人主页"><span class="case-brand-mark">Z</span><span>ZHUO LINLING</span></a>
+    <nav class="case-nav-actions" aria-label="案例页导航"><a class="case-nav-link" href="../../index.html#projects">← 返回项目实践</a></nav>
+  </header>
+  <section class="case-hero">
+    <div class="case-hero-inner">
+      <div class="case-kicker-row"><p class="case-kicker">BUSINESS CASE STUDY · 01 / BUILDING THINGS</p><p class="case-period">2025.09 – 2026.04 · INTERNAL PLATFORM</p></div>
+      <h1 class="case-title">AIGC 虚拟内容生产平台<span class="case-title-en">STANDARDIZED VIRTUAL CONTENT PRODUCTION</span></h1>
+      <p class="case-lead">把依赖多人经验的虚拟内容生产，沉淀为可理解、可复用、可持续迭代的产品能力：从 Prompt 与生成规范，到短/长动画及多类虚拟外显的标准化交付。</p>
+      <div class="case-meta-grid" aria-label="项目关键信息">
+        <div class="case-meta-cell"><span class="case-meta-label">MY ROLE</span><div class="case-meta-val">需求梳理、流程设计、验收迭代与内部推广</div></div>
+        <div class="case-meta-cell"><span class="case-meta-label">TECH STACK</span><div class="case-meta-val">AIGC Workflow · Prompt Template · Parameter System</div></div>
+        <div class="case-meta-cell"><span class="case-meta-label">STAGE &amp; SCOPE</span><div class="case-meta-val">真实商业中台 · 全部内容已脱敏</div></div>
+      </div>
+      <div class="case-hero-bar"><div class="case-tags"><span>AIGC</span><span>PLATFORM</span><span>WORKFLOW</span><span>B2B</span></div><span class="case-cta-note">内部商业项目 · 不提供公网体验或源码链接</span></div>
+    </div>
+  </section>
+  <main class="case-shell">
+    <aside class="case-toc" aria-label="文章目录"><p class="case-toc-label">CONTENTS</p><ol class="case-toc-list" id="tocList">
+      <li><a href="#sec-01" class="is-active"><span>01</span><span>背景与问题定义</span></a></li><li><a href="#sec-02"><span>02</span><span>平台架构</span></a></li><li><a href="#sec-03"><span>03</span><span>标准化生产</span></a></li><li><a href="#sec-04"><span>04</span><span>能力矩阵</span></a></li><li><a href="#sec-05"><span>05</span><span>推广与反馈</span></a></li><li><a href="#sec-06"><span>06</span><span>复盘与演进</span></a></li>
+    </ol></aside>
+    <article class="case-prose">
+      <section class="highlights-card" aria-label="核心成果摘要"><p class="highlights-kicker">KEY HIGHLIGHTS · 核心设计摘要</p><ol class="highlights-list">
+        <li><span class="highlights-num">01</span><div><strong>把分散协作变成统一生产链：</strong>围绕需求、生成、审核与交付明确角色边界，减少依赖口头同步的流程断点。</div></li>
+        <li><span class="highlights-num">02</span><div><strong>把个人经验变成平台资产：</strong>用 Prompt 模板、生成规范和参数模板沉淀可复用生产基线。</div></li>
+        <li><span class="highlights-num">03</span><div><strong>用培训与反馈形成迭代闭环：</strong>通过使用手册、内部培训和真实反馈持续收敛优先级，不展示敏感经营数据。</div></li>
+      </ol></section>
+      <section class="case-section" id="sec-01"><p class="sec-index">01 / PROBLEM DEFINITION</p><h2>当模型能力进入业务，真正的阻力往往发生在协作与标准之间</h2><p>虚拟内容生产并不是一次生成动作，而是需求理解、素材准备、参数配置、结果审核和交付复盘的连续协作。早期流程依赖不同角色的个人经验，规范散落在沟通记录里，同类需求也容易重复试错。</p><div class="insight-grid"><div class="insight-card"><span>PAIN 01</span><h4>协作链条分散</h4><p>需求方、运营与制作角色缺少统一的状态和交付语言。</p></div><div class="insight-card"><span>PAIN 02</span><h4>生成标准隐性</h4><p>Prompt、参数与质量判断掌握在少数经验人员手中。</p></div><div class="insight-card"><span>PAIN 03</span><h4>复用成本过高</h4><p>短动画、长动画和虚拟外显各自重复搭建流程。</p></div></div></section>
+      <section class="case-section" id="sec-02"><p class="sec-index">02 / PLATFORM ARCHITECTURE</p><h2>以任务为中心，连接规范资产、生成能力与审核交付</h2><p>平台把业务输入转化为结构化生产任务，再从模板与参数资产中组合生成配置；结果进入统一审核节点，最终沉淀可复用的案例与反馈。</p><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/01-platform-architecture.svg" data-zoom-cap="图 1｜AIGC 虚拟内容生产平台脱敏模块架构"><img src="../../assets/projects/aigc-platform/01-platform-architecture.svg" alt="AIGC 虚拟内容生产平台脱敏模块架构图" loading="lazy"></button><figcaption><span>图 1｜从业务输入到规范资产、生成引擎与审核交付</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
+      <section class="case-section" id="sec-03"><p class="sec-index">03 / STANDARDIZED WORKFLOW</p><h2>Prompt、生成规范和参数模板共同构成可复制的生产基线</h2><p>Prompt 不再以单段文本孤立存在，而是与内容类型、输入约束、参数组合和验收标准绑定。这样既保留调整空间，也让非技术使用者能基于明确边界完成生产。</p><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/02-standard-workflow.svg" data-zoom-cap="图 2｜标准化虚拟内容生产工作流"><img src="../../assets/projects/aigc-platform/02-standard-workflow.svg" alt="标准化虚拟内容生产工作流图" loading="lazy"></button><figcaption><span>图 2｜需求拆解、模板配置、生成审核与资产回流</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
+      <section class="case-section" id="sec-04"><p class="sec-index">04 / CAPABILITY MATRIX</p><h2>共用底座承接不同内容形态，而不是为每种外显重复造流程</h2><p>短动画强调快速批量生产，长动画需要镜头连续性与阶段审核，虚拟勋章、座驾等外显关注视觉规范和批次一致性。平台以同一套任务、模板和审核底座承接差异化能力。</p><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/03-capability-matrix.svg" data-zoom-cap="图 3｜虚拟内容能力矩阵"><img src="../../assets/projects/aigc-platform/03-capability-matrix.svg" alt="短动画长动画与虚拟外显能力矩阵" loading="lazy"></button><figcaption><span>图 3｜统一底座上的短动画、长动画与虚拟外显能力</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
+      <section class="case-section" id="sec-05"><p class="sec-index">05 / ADOPTION &amp; FEEDBACK</p><h2>平台上线不是终点，真实使用反馈才决定下一轮优先级</h2><ul class="case-points"><li><strong>使用手册：</strong>明确输入要求、模板选择、异常处理和验收步骤。</li><li><strong>内部培训：</strong>用真实任务演示完整流程，降低不同角色的理解偏差。</li><li><strong>反馈闭环：</strong>记录失败样本、操作阻力和高频需求，形成后续迭代清单。</li></ul></section>
+      <section class="case-section" id="sec-06"><p class="sec-index">06 / RETROSPECTIVE</p><h2>产品化的价值，是让模型能力从“偶尔有效”走向“可持续交付”</h2><p>这段实践让我更确认：AIGC 中台的核心不是堆叠模型入口，而是把输入约束、生成规范、质量判断与反馈机制组织成业务能够理解的系统。下一步仍会围绕质量治理、模板版本和失败样本回流持续演进。</p><div class="case-bottom-nav"><a class="case-bottom-back" href="../../index.html#projects">← 返回全部项目 · BUILDING THINGS</a></div></section>
+    </article>
+  </main>
+  <footer class="case-footer"><span>© 2026 卓琳凌 ZHUO LINLING</span><span>CASE STUDY 01 · AIGC PLATFORM</span></footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden><button type="button" class="lightbox-close" id="lightboxClose">关闭 ESC ✕</button><img class="lightbox-img" id="lightboxImg" src="" alt=""><p class="lightbox-cap" id="lightboxCap"></p></div>
+  <script src="../../js/project-case.js"></script>
+</body>
+</html>
