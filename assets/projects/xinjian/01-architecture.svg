@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="心笺产品核心双循环与安全验证架构图">
+  <defs>
+    <style>
+      .bg { fill: #f6f3ee; }
+      .panel { fill: #ffffff; stroke: #111218; stroke-width: 1.5; }
+      .panel-soft { fill: #faf7f2; stroke: #d8cfc4; stroke-width: 1.25; }
+      .panel-dark { fill: #111218; }
+      .tag-violet { fill: #7564c6; }
+      .tag-accent { fill: #c4562b; }
+      .tag-ok { fill: #2f7d5b; }
+      .tag-lime { fill: #c9ff3d; }
+      .kicker { font: 800 11px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.14em; fill: #7564c6; }
+      .h-main { font: 900 22px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111218; }
+      .h-card { font: 800 15px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111218; }
+      .h-card-inv { font: 800 14px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #f8f8f4; }
+      .body { font: 500 12.5px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #5a5368; }
+      .body-inv { font: 500 12px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #c8cbe0; }
+      .badge-txt { font: 800 10.5px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.06em; fill: #ffffff; }
+      .badge-dark { font: 900 10.5px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.06em; fill: #111218; }
+      .arrow { stroke: #111218; stroke-width: 1.6; fill: none; marker-end: url(#arrowHead); }
+      .arrow-accent { stroke: #c4562b; stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; marker-end: url(#arrowAccent); }
+    </style>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#111218"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c4562b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="680" rx="20"/>
+
+  <!-- Header -->
+  <text class="kicker" x="44" y="46">PRODUCT ARCHITECTURE · XINJIAN MVP</text>
+  <text class="h-main" x="44" y="78">心笺核心机制：把「碎片化 AI 陪聊」重构为「可推进的章节剧场与可控记忆闭环」</text>
+  <line x1="44" y1="98" x2="1076" y2="98" stroke="#111218" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Loop 1: User Story & Companion Loop -->
+  <rect class="panel-soft" x="44" y="118" width="1032" height="236" rx="16"/>
+  <rect class="tag-accent" x="64" y="134" width="152" height="24" rx="12"/>
+  <text class="badge-txt" x="140" y="150" text-anchor="middle">LOOP 01 · 用户剧情陪伴主线</text>
+  <text class="body" x="230" y="150">先建立具体故事境遇，再进入角色对话；用真实阅读与有效互动替代“付费刷好感度”</text>
+
+  <!-- Step 1 -->
+  <rect class="panel" x="64" y="176" width="218" height="152" rx="14"/>
+  <text class="kicker" x="82" y="200">STEP 01</text>
+  <text class="h-card" x="82" y="224">角色广场与首章免费</text>
+  <text class="body" x="82" y="248">· 18+ 成年门槛与 AI 身份透明告知</text>
+  <text class="body" x="82" y="270">· 都市治愈 / 古风悬疑 / 职场轻喜剧</text>
+  <text class="body" x="82" y="292">· 第 1 章免费入戏，建立角色关系起点</text>
+
+  <!-- Step 2 -->
+  <rect class="panel" x="322" y="176" width="224" height="152" rx="14"/>
+  <text class="kicker" x="340" y="200">STEP 02</text>
+  <text class="h-card" x="340" y="224">沉浸阅读 + 有效互动守卫</text>
+  <text class="body" x="340" y="248">· 标签页可见累计阅读 ≥ 45 秒</text>
+  <text class="body" x="340" y="270">· 命中本章目标词 或 有效对话 ≥ 3 轮</text>
+  <text class="body" x="340" y="292">· 服务端重算校验，拦截未完成跳章</text>
+
+  <!-- Step 3 -->
+  <rect class="panel" x="586" y="176" width="224" height="152" rx="14"/>
+  <text class="kicker" x="604" y="200">STEP 03</text>
+  <text class="h-card" x="604" y="224">5 类透明可控长期记忆</text>
+  <text class="body" x="604" y="248">· 单句多事实抽取 + 手动分类备注</text>
+  <text class="body" x="604" y="270">· 免费 5 条 / 会员 25 条差异化扩容</text>
+  <text class="body" x="604" y="292">· 软删除后网关权威剔除，绝不召回</text>
+
+  <!-- Step 4 -->
+  <rect class="panel" x="850" y="176" width="206" height="152" rx="14"/>
+  <text class="kicker" x="868" y="200">STEP 04</text>
+  <text class="h-card" x="868" y="224">下一幕解锁与持续追更</text>
+  <text class="body" x="868" y="248">· 达标即时浮现「解锁下一章 →」</text>
+  <text class="body" x="868" y="270">· 演示耗尽前主动提醒配置 BYOK</text>
+  <text class="body" x="868" y="292">· 记忆跨章节延续，推动下一幕剧情</text>
+
+  <line class="arrow" x1="282" y1="252" x2="318" y2="252"/>
+  <line class="arrow" x1="546" y1="252" x2="582" y2="252"/>
+  <line class="arrow" x1="810" y1="252" x2="846" y2="252"/>
+  <path class="arrow-accent" d="M 953 328 C 953 346, 434 346, 434 330"/>
+
+  <!-- Loop 2: Creator, BYOK Gateway & Safety/Funnel Foundation -->
+  <rect class="panel-dark" x="44" y="380" width="1032" height="258" rx="16"/>
+  <rect class="tag-lime" x="64" y="398" width="184" height="24" rx="12"/>
+  <text class="badge-dark" x="156" y="414" text-anchor="middle">LOOP 02 · 供给、安全与验证底座</text>
+  <text class="body-inv" x="262" y="414">薄服务单进程闭环：控制早期模型推理风险，守住成年向陪伴伦理，回收真实转化漏斗</text>
+
+  <!-- Pillar A -->
+  <rect x="64" y="440" width="318" height="176" rx="12" fill="#1b1d26" stroke="#34384a" stroke-width="1"/>
+  <rect class="tag-violet" x="82" y="456" width="96" height="20" rx="10"/>
+  <text class="badge-txt" x="130" y="470" text-anchor="middle">BYOK 推理网关</text>
+  <text class="h-card-inv" x="82" y="498">5 轮免费演示 + 自有 Key 同源转发</text>
+  <text class="body-inv" x="82" y="522">· DeepSeek / SiliconFlow / OpenAI 固定白名单</text>
+  <text class="body-inv" x="82" y="544">· Key 仅留当前标签页 sessionStorage，零落盘</text>
+  <text class="body-inv" x="82" y="566">· 单客户端上海自然日 40 次配额持久化保护</text>
+  <text class="body-inv" x="82" y="588">· 断网 / 超时 / 错 Key 显式归一化，绝不假冒回复</text>
+
+  <!-- Pillar B -->
+  <rect x="401" y="440" width="318" height="176" rx="12" fill="#1b1d26" stroke="#34384a" stroke-width="1"/>
+  <rect class="tag-ok" x="419" y="456" width="108" height="20" rx="10"/>
+  <text class="badge-txt" x="473" y="470" text-anchor="middle">创作者与分成假设</text>
+  <text class="h-card-inv" x="419" y="498">自定义角色章节 + 有效解锁核算</text>
+  <text class="body-inv" x="419" y="522">· 创作者可配置章末互动目标提示与触发词</text>
+  <text class="body-inv" x="419" y="544">· 按 clientId + chapterId 隔离持久化参与校验</text>
+  <text class="body-inv" x="419" y="566">· 章节解锁 70% / 月度应援 80% 分成模拟试算</text>
+  <text class="body-inv" x="419" y="588">· 应援支持更新但不改变角色态度，拒绝买好感</text>
+
+  <!-- Pillar C -->
+  <rect x="738" y="440" width="318" height="176" rx="12" fill="#1b1d26" stroke="#34384a" stroke-width="1"/>
+  <rect class="tag-accent" x="756" y="456" width="118" height="20" rx="10"/>
+  <text class="badge-txt" x="815" y="470" text-anchor="middle">合规护栏与漏斗看板</text>
+  <text class="h-card-inv" x="756" y="498">双端危机短路 + 14 项脱敏验证指标</text>
+  <text class="body-inv" x="756" y="522">· 自伤/危机词前后端双拦截，即时切 12356 热线</text>
+  <text class="body-inv" x="756" y="544">· 120 分钟连续使用休息提醒 + 输出安全过滤</text>
+  <text class="body-inv" x="756" y="566">· JSONL 原子写 + .bak 损坏自愈 + SHA-256 备份</text>
+  <text class="body-inv" x="756" y="588">· 0 聊天/记忆原文落盘，零误差复算 14 项核心漏斗</text>
+</svg>

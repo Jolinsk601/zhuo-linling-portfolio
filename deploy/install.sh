@@ -31,10 +31,14 @@ fi
 
 install -d -m 0755 "${site_dir}"
 install -m 0644 "${repo_dir}/index.html" "${site_dir}/index.html"
-rm -rf "${site_dir}/assets.new"
-cp -a "${repo_dir}/assets" "${site_dir}/assets.new"
-rm -rf "${site_dir}/assets"
-mv "${site_dir}/assets.new" "${site_dir}/assets"
+for subdir in assets styles projects writing js admin; do
+  if [[ -d "${repo_dir}/${subdir}" ]]; then
+    rm -rf "${site_dir}/${subdir}.new"
+    cp -a "${repo_dir}/${subdir}" "${site_dir}/${subdir}.new"
+    rm -rf "${site_dir}/${subdir}"
+    mv "${site_dir}/${subdir}.new" "${site_dir}/${subdir}"
+  fi
+done
 find "${site_dir}" -type d -exec chmod 0755 {} +
 find "${site_dir}" -type f -exec chmod 0644 {} +
 
