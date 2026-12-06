@@ -3,29 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f4">
+  <meta name="theme-color" content="#f7f7f5">
   <meta name="description" content="卓琳凌的文章与思考：AI、产品、商业与个人探索。">
-  <title>文章 · 卓琳凌</title>
-  <link rel="stylesheet" href="../styles/content.css">
+  <title>文章专栏 · 卓琳凌</title>
+  <link rel="stylesheet" href="../styles/content.css?v=20261206b">
 </head>
-<body>
+<body class="writing-body">
   <header class="content-nav">
-    <a class="content-brand" href="../index.html#home"><span class="content-brand-mark">Z</span><span>ZHUO LINLING</span></a>
-    <nav class="content-nav-links" aria-label="文章导航">
-      <a href="../index.html">首页</a>
-      <a href="../index.html#projects">项目</a>
-      <a href="./" aria-current="page">文章</a>
-    </nav>
+    <div class="content-nav-inner">
+      <a class="content-brand" href="../index.html#home">
+        <span class="content-brand-mark">Z</span>
+        <span>ZHUO LINLING</span>
+      </a>
+      <nav class="content-nav-links" aria-label="文章导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#projects">项目</a>
+        <a href="./" aria-current="page">文章</a>
+      </nav>
+    </div>
   </header>
-  <main class="content-shell">
-    <header class="content-head">
-      <p class="content-index">WRITING<br>ARTICLES</p>
-      <h1 class="content-title">THOUGHTS<br>INTO WORDS.</h1>
+
+  <main class="writing-page">
+    <header class="writing-hero">
+      <div class="writing-hero-rule" aria-hidden="true"></div>
+      <p class="writing-hero-sub">WRITING &amp; NOTES · 记录 AI、产品、商业与持续变化中的个人判断</p>
+      <div class="writing-filter-bar" id="categoryFilterBar" role="tablist" aria-label="文章分类筛选">
+        <button class="writing-filter-pill is-active" type="button" data-category="all">全部文章</button>
+        <button class="writing-filter-pill" type="button" data-category="AI 与产品">AI 与产品</button>
+        <button class="writing-filter-pill" type="button" data-category="产品实践">产品实践</button>
+        <button class="writing-filter-pill" type="button" data-category="商业观察">商业观察</button>
+        <button class="writing-filter-pill" type="button" data-category="个人成长">个人成长</button>
+      </div>
     </header>
-    <p class="content-lead">记录 AI、产品、商业，以及持续变化中的个人判断。</p>
-    <section class="article-grid" id="articleGrid" aria-live="polite"></section>
-    <p class="empty-state" id="articleEmpty">正在加载文章……</p>
+
+    <div class="writing-layout-shell">
+      <section class="writing-feed-col" aria-label="文章列表">
+        <div class="writing-active-stage hidden" id="activeStageBanner">
+          <span id="activeStageLabel"></span>
+          <button type="button" id="clearStageFilter">显示全部 ✕</button>
+        </div>
+        <div class="writing-feed" id="articleGrid" aria-live="polite"></div>
+        <p class="empty-state" id="articleEmpty">正在加载文章……</p>
+        <div class="writing-load-more-wrap hidden" id="loadMoreWrap">
+          <button class="writing-load-more-btn" id="loadMoreBtn" type="button">加载更多文章</button>
+        </div>
+      </section>
+
+      <aside class="writing-sidebar" aria-label="专栏侧边栏">
+        <section class="side-card side-profile-card">
+          <p class="side-kicker">ABOUT · 关于作者</p>
+          <div class="side-profile-head">
+            <span class="side-avatar" aria-hidden="true">Z</span>
+            <div>
+              <h2 class="side-profile-name">卓琳凌 · Jolin</h2>
+              <p class="side-profile-role">AI 产品经理 · 独立构建者</p>
+            </div>
+          </div>
+          <p class="side-profile-bio">
+            从 2025 年夏开始持续记录 AI 行业观察、产品方法与独立构建复盘。关注如何把不确定的模型能力转化为可评估、可落地的产品价值。
+          </p>
+          <div class="side-profile-meta">
+            <span>已发布 <strong id="totalArticleCount">—</strong> 篇</span>
+            <a href="https://github.com/Jolinsk601" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </section>
+
+        <section class="side-card side-featured-card hidden" id="featuredCardWrap">
+          <p class="side-kicker">FEATURED · 精选实践</p>
+          <a class="side-featured-link" id="featuredCardLink" href="./">
+            <div class="side-featured-media">
+              <img id="featuredCardImg" src="" alt="" loading="lazy">
+              <div class="side-featured-overlay">
+                <span class="side-featured-badge" id="featuredCardBadge">产品实践</span>
+                <h3 class="side-featured-title" id="featuredCardTitle"></h3>
+              </div>
+            </div>
+          </a>
+        </section>
+
+        <section class="side-card">
+          <div class="side-card-head">
+            <p class="side-kicker">TIMELINE · 成长阶段脉络</p>
+          </div>
+          <div class="side-stage-list" id="stageFilterList">
+            <button class="side-stage-item" type="button" data-stage="2025">
+              <div>
+                <strong>初探与业务落地</strong>
+                <span>好奇触发、礼物流水线与 Prompt 资产</span>
+              </div>
+              <em data-stage-count="2025">2025</em>
+            </button>
+            <button class="side-stage-item" type="button" data-stage="2026-h1">
+              <div>
+                <strong>AI 产品认知与实践</strong>
+                <span>岗位边界、技术选型、商业化与工作流</span>
+              </div>
+              <em data-stage-count="2026-h1">2026.01–10</em>
+            </button>
+            <button class="side-stage-item" type="button" data-stage="2026-q4">
+              <div>
+                <strong>Agent 与行业深水区</strong>
+                <span>Personal Agent、组织进化与独立构建</span>
+              </div>
+              <em data-stage-count="2026-q4">2026.11–12</em>
+            </button>
+          </div>
+        </section>
+
+        <section class="side-card">
+          <p class="side-kicker">BUILDING · 独立构建作品</p>
+          <div class="side-project-list">
+            <a class="side-project-item" href="../projects/career-os/">
+              <span class="side-proj-icon violet">C</span>
+              <div>
+                <strong>职引 Career OS</strong>
+                <span>确定性差距评估与阈值 RAG 成长系统</span>
+              </div>
+            </a>
+            <a class="side-project-item" href="../projects/xinjian/">
+              <span class="side-proj-icon rose">心</span>
+              <div>
+                <strong>心笺 · AI 角色剧场</strong>
+                <span>章节有效推进与 5 类透明可控长期记忆</span>
+              </div>
+            </a>
+            <a class="side-project-item" href="../projects/quicklyseek/">
+              <span class="side-proj-icon ink">Q</span>
+              <div>
+                <strong>quicklyseek Skill</strong>
+                <span>固定检索预算的行业研究与财报核查协议</span>
+              </div>
+            </a>
+            <a class="side-project-item" href="../projects/friend-manual/">
+              <span class="side-proj-icon lime">友</span>
+              <div>
+                <strong>朋友说明书</strong>
+                <span>5 道情境题生成可分享非诊断关系说明书</span>
+              </div>
+            </a>
+            <a class="side-project-item" href="../projects/aigc-platform/">
+              <span class="side-proj-icon slate">A</span>
+              <div>
+                <strong>AIGC 虚拟内容中台</strong>
+                <span>短/长动画与虚拟外显标准化生产链路</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      </aside>
+    </div>
   </main>
-  <script type="module" src="../js/writing-list.js"></script>
+
+  <script type="module" src="../js/writing-list.js?v=20261206b"></script>
 </body>
 </html>
