@@ -24,85 +24,42 @@
 
   <main class="listing">
     <header class="listing-head">
-      <p class="listing-index">02 / 06<br>项目</p>
-      <div class="listing-title-row">
-        <h1 class="listing-title">BUILDING<br>THINGS.</h1>
-        <a class="listing-back" href="../index.html#projects">返回精选 ↗</a>
-      </div>
+      <div><p class="listing-kicker">02 · PROJECTS</p><h1 class="listing-title">全部项目<br><span>做过的和正在做的</span></h1></div>
+      <p class="listing-desc">一个真实商业项目、一个主力独立产品，以及三个小产品。</p>
+      <a class="listing-back" href="../index.html#projects">返回首页 <span aria-hidden="true">↗</span></a>
     </header>
 
     <div class="filter-bar" role="group" aria-label="项目分类筛选">
-      <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部项目</button>
+      <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部</button>
       <button class="filter-button" type="button" data-filter="business" aria-pressed="false">商业项目</button>
       <button class="filter-button" type="button" data-filter="product" aria-pressed="false">独立产品</button>
-      <button class="filter-button" type="button" data-filter="experiment" aria-pressed="false">创意实验</button>
+      <button class="filter-button" type="button" data-filter="experiment" aria-pressed="false">小产品</button>
     </div>
     <p class="empty-filter" id="emptyFilter" hidden>这个分类下还没有项目。</p>
 
-    <div class="project-list" id="projectList">
-      <a class="project-row" data-category="business" href="aigc-platform/">
-        <p class="project-index">01</p>
-        <div>
-          <h2>AIGC 虚拟内容生产平台</h2>
-          <p class="project-meta">真实商业项目 · 内容生产中台</p>
-        </div>
-        <div class="project-detail">
-          <p class="project-copy">把分散的虚拟内容生产流程产品化，围绕短动画、长动画与虚拟外显建立标准化能力，点击查看脱敏流程与平台架构。</p>
-          <div class="project-tags"><span>AIGC</span><span>PLATFORM</span><span>WORKFLOW</span><span>B2B</span></div>
-        </div>
-        <span class="project-arrow" aria-hidden="true">↗</span>
+    <div class="project-grid">
+      <a class="project-card" data-category="business" href="aigc-platform/">
+        <div class="cover cover-aigc"><div class="flow"><i>短动画</i>→<i>长动画</i>→<i class="on">虚拟外显</i></div><b>AIGC</b></div>
+        <div class="cap"><div><small>商业项目 · 内容生产中台</small><h2>AIGC 虚拟内容生产平台</h2><p>把分散的虚拟内容生产流程产品化、标准化。</p></div><span class="arrow" aria-hidden="true">↗</span></div>
       </a>
-
-      <a class="project-row" data-category="product" href="career-os/">
-        <p class="project-index">02</p>
-        <div>
-          <h2>职引 Career OS</h2>
-          <p class="project-meta">确定性差距评估与阈值 RAG 职业成长系统 · MVP<br>2026.04–至今</p>
-        </div>
-        <div class="project-detail">
-          <p class="project-copy">聚焦 AI 产品经理转型：从多格式简历与 JD 解析出发，用确定性算分晋级、分批并行 Gap 评估、99 张卡片阈值 RAG 与多模型限流网关串起每日行动闭环。</p>
-          <div class="project-tags"><span>Next.js 16</span><span>TypeScript</span><span>Threshold RAG</span><span>Multi-Model Gateway</span></div>
-        </div>
-        <span class="project-arrow" aria-hidden="true">↗</span>
+      <a class="project-card" data-category="product" href="career-os/">
+        <div class="cover cover-shot"><img src="../assets/projects/career-os/02-live-home.png" alt="职引 Career OS 首页截图" loading="lazy" decoding="async"></div>
+        <div class="cap"><div><small>独立产品 · 2026.04–至今</small><h2>职引 Career OS</h2><p>帮 AI 产品经理转型者找差距、定计划的职业成长系统。</p></div><span class="arrow" aria-hidden="true">↗</span></div>
       </a>
+    </div>
 
-      <a class="project-row" data-category="experiment" href="friend-manual/">
-        <p class="project-index">03</p>
-        <div>
-          <h2>朋友说明书</h2>
-          <p class="project-meta">AI 人格洞察与个性化内容生成 · MVP<br>2026.05–2026.06</p>
-        </div>
-        <div class="project-detail">
-          <p class="project-copy">把开放式回答转化为身份卡、运行参数和关系说明书，探索轻量、可分享且不做心理诊断的 AI 社交表达。</p>
-          <div class="project-tags"><span>Next.js</span><span>AI Persona</span><span>Content System</span></div>
-        </div>
-        <span class="project-arrow" aria-hidden="true">↗</span>
+    <div class="project-grid is-small">
+      <a class="project-card" data-category="experiment" href="friend-manual/">
+        <div class="cover cover-phones cover-navy"><span><img src="../assets/home/friend-manual-a.webp" alt="" loading="lazy"></span><span><img src="../assets/home/friend-manual-b.webp" alt="" loading="lazy"></span></div>
+        <div class="cap"><div><small>小产品 · 2026.05–06</small><h2>朋友说明书</h2><p>把开放式回答变成可分享的身份卡和关系说明书。</p></div><span class="arrow" aria-hidden="true">↗</span></div>
       </a>
-
-      <a class="project-row" data-category="product" href="xinjian/">
-        <p class="project-index">04</p>
-        <div>
-          <h2>心笺 · AI 角色陪伴产品</h2>
-          <p class="project-meta">成年向连续剧情与长期记忆陪伴产品 · MVP<br>2026.11–2026.12</p>
-        </div>
-        <div class="project-detail">
-          <p class="project-copy">围绕「章节阅读推进 + 5 类透明可控记忆 + BYOK 安全网关」重构 AI 角色陪伴闭环，点击查看完整交互流程与产品架构拆解。</p>
-          <div class="project-tags"><span>AI COMPANION</span><span>STORY ENGINE</span><span>LONG-TERM MEMORY</span><span>NODE.JS</span></div>
-        </div>
-        <span class="project-arrow" aria-hidden="true">↗</span>
+      <a class="project-card" data-category="product" href="xinjian/">
+        <div class="cover cover-phones cover-peach"><span><img src="../assets/home/xinjian-a.webp" alt="" loading="lazy"></span><span><img src="../assets/home/xinjian-b.webp" alt="" loading="lazy"></span></div>
+        <div class="cap"><div><small>独立产品 · 2026.11–12</small><h2>心笺 · AI 角色陪伴</h2><p>有连续剧情、记忆可控的 AI 角色陪伴产品。</p></div><span class="arrow" aria-hidden="true">↗</span></div>
       </a>
-
-      <a class="project-row" data-category="experiment" href="quicklyseek/">
-        <p class="project-index">05</p>
-        <div>
-          <h2>quicklyseek · 行业研究与核查 Skill</h2>
-          <p class="project-meta">检索预算受控的防幻觉行业速调与求职协议 · v2.0 开源<br>2026.12</p>
-        </div>
-        <div class="project-detail">
-          <p class="project-copy">遵循 Agent Skills 开放标准，在固定检索预算内跑通「事实版图 → 多市场官方财报四态核对表 → 面试提纲与避坑清单」，点击查看协议设计与实测切片。</p>
-          <div class="project-tags"><span>AGENT SKILLS</span><span>SEARCH BUDGET</span><span>FILING AUDIT</span><span>OPEN SOURCE</span></div>
-        </div>
-        <span class="project-arrow" aria-hidden="true">↗</span>
+      <a class="project-card" data-category="experiment" href="quicklyseek/">
+        <div class="cover cover-check"><div class="check-card"><h3>数字核对清单</h3><div><span><i style="background:#1aa364"></i>已核对</span><b>12</b></div><div><span><i style="background:#e0a200"></i>未核对</span><b>4</b></div><div><span><i style="background:#e04848"></i>来源矛盾</span><b>1</b></div></div></div>
+        <div class="cap"><div><small>小产品 · 开源 · 2026.12</small><h2>quicklyseek</h2><p>让 AI 做行业研究时数字可核对、不胡编。</p></div><span class="arrow" aria-hidden="true">↗</span></div>
       </a>
     </div>
   </main>
@@ -111,6 +68,7 @@
     (() => {
       const buttons = document.querySelectorAll("[data-filter]");
       const cards = document.querySelectorAll("[data-category]");
+      const grids = document.querySelectorAll(".project-grid");
       const empty = document.querySelector("#emptyFilter");
       buttons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -122,6 +80,7 @@
             card.hidden = hide;
             if (!hide) visible += 1;
           });
+          grids.forEach((grid) => { grid.hidden = !grid.querySelector(".project-card:not([hidden])"); });
           if (empty) empty.hidden = visible !== 0;
         });
       });
