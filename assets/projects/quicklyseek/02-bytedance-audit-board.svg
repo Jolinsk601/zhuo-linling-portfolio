@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490" role="img" aria-label="quicklyseek 字节跳动 AIGC 商业化产品经理实测核对表切片展示">
+  <defs>
+    <style>
+      .bg { fill: #111218; }
+      .table-wrap { fill: #1b1d26; stroke: #34384a; stroke-width: 1.4; }
+      .kicker { font: 800 11px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.14em; fill: #c9ff3d; }
+      .h-main { font: 900 21px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #f8f8f4; }
+      .th { font: 800 11.5px 'Arial', 'PingFang SC', sans-serif; fill: #9fa4ba; letter-spacing: 0.06em; }
+      .td { font: 600 13px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #f8f8f4; }
+      .td-sub { font: 500 12px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #c8cbe0; }
+      .badge-ok { fill: #1c3b2f; stroke: #2f7d5b; }
+      .badge-warn { fill: #3d2a1d; stroke: #d97736; }
+      .badge-conf { fill: #3b1e28; stroke: #c94a6a; }
+      .badge-none { fill: #2b2e3b; stroke: #636982; }
+      .txt-ok { font: 800 11px 'PingFang SC', sans-serif; fill: #7ef2b8; }
+      .txt-warn { font: 800 11px 'PingFang SC', sans-serif; fill: #ffb878; }
+      .txt-conf { font: 800 11px 'PingFang SC', sans-serif; fill: #ff94ae; }
+      .txt-none { font: 800 11px 'PingFang SC', sans-serif; fill: #c8cbe0; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="490" rx="20"/>
+  <text class="kicker" x="44" y="46">REAL BENCHMARK SAMPLE · 字节跳动 AIGC 商业化 PM 实测节选</text>
+  <text class="h-main" x="44" y="80">不替脏数据“和稀泥”：把官方财报、媒体分歧与无出处传言拆进同一张核对表</text>
+
+  <rect class="table-wrap" x="44" y="108" width="1032" height="338" rx="14"/>
+
+  <!-- Table Header -->
+  <line x1="44" y1="154" x2="1076" y2="154" stroke="#34384a" stroke-width="1.2"/>
+  <text class="th" x="68" y="137">关键指标项</text>
+  <text class="th" x="296" y="137">披露 / 报道数值</text>
+  <text class="th" x="536" y="137">统计时期</text>
+  <text class="th" x="668" y="137">追溯出处说明</text>
+  <text class="th" x="936" y="137">核对状态</text>
+
+  <!-- Row 1 -->
+  <line x1="64" y1="224" x2="1056" y2="224" stroke="#2a2e3d" stroke-width="1"/>
+  <text class="td" x="68" y="186">腾讯营销服务收入</text>
+  <text class="td-sub" x="68" y="208">上市竞品基准</text>
+  <text class="td" x="296" y="196">430 亿元（同比 +19%）</text>
+  <text class="td-sub" x="536" y="196">2026 Q3</text>
+  <text class="td-sub" x="668" y="196">已打开腾讯官方业绩公告 PDF 核实</text>
+  <rect class="badge-ok" x="932" y="177" width="112" height="28" rx="14"/>
+  <text class="txt-ok" x="988" y="195" text-anchor="middle">✓ 已核对</text>
+
+  <!-- Row 2 -->
+  <line x1="64" y1="296" x2="1056" y2="296" stroke="#2a2e3d" stroke-width="1"/>
+  <text class="td" x="68" y="256">字节跳动年度总营收</text>
+  <text class="td-sub" x="68" y="278">非上市公司（无公开财报）</text>
+  <text class="td" x="296" y="256">约 1860 亿 vs. 约 2000 亿美元</text>
+  <text class="td-sub" x="296" y="278">拒绝取均值抹平，原样并列</text>
+  <text class="td-sub" x="536" y="266">2025 全年</text>
+  <text class="td-sub" x="668" y="266">Sacra 估算 vs. The Information 摘要</text>
+  <rect class="badge-conf" x="932" y="249" width="112" height="28" rx="14"/>
+  <text class="txt-conf" x="988" y="267" text-anchor="middle">⚡ 来源矛盾</text>
+
+  <!-- Row 3 -->
+  <line x1="64" y1="368" x2="1056" y2="368" stroke="#2a2e3d" stroke-width="1"/>
+  <text class="td" x="68" y="328">豆包大模型日均调用量</text>
+  <text class="td-sub" x="68" y="350">技术底座活跃度</text>
+  <text class="td" x="296" y="338">180 万亿 Tokens</text>
+  <text class="td-sub" x="536" y="338">2026-06</text>
+  <text class="td-sub" x="668" y="338">FORCE 大会官方口径，经财经媒体转述</text>
+  <rect class="badge-warn" x="932" y="321" width="112" height="28" rx="14"/>
+  <text class="txt-warn" x="988" y="339" text-anchor="middle">! 未核对原文</text>
+
+  <!-- Row 4 -->
+  <text class="td" x="68" y="400">行业 AIGC 营销渗透率</text>
+  <text class="td-sub" x="68" y="422">网传高频话术</text>
+  <text class="td" x="296" y="400">—（网传“超 90%”无一手出处）</text>
+  <text class="td-sub" x="296" y="422">直接进入面试避坑清单</text>
+  <text class="td-sub" x="536" y="410">—</text>
+  <text class="td-sub" x="668" y="410">未找到任何监管或权威机构原始报告</text>
+  <rect class="badge-none" x="932" y="393" width="112" height="28" rx="14"/>
+  <text class="txt-none" x="988" y="411" text-anchor="middle">⊘ 未披露·禁引</text>
+</svg>

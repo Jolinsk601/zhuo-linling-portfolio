@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="quicklyseek v2.0 检索预算受控与三步防幻觉核查工作流架构图">
+  <defs>
+    <style>
+      .bg { fill: #f6f3ee; }
+      .panel { fill: #ffffff; stroke: #111218; stroke-width: 1.5; }
+      .panel-soft { fill: #faf7f2; stroke: #d8cfc4; stroke-width: 1.25; }
+      .panel-dark { fill: #111218; }
+      .tag-violet { fill: #7564c6; }
+      .tag-ok { fill: #2f7d5b; }
+      .tag-accent { fill: #c4562b; }
+      .tag-lime { fill: #c9ff3d; }
+      .kicker { font: 800 11px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.14em; fill: #7564c6; }
+      .h-main { font: 900 21px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111218; }
+      .h-card { font: 800 15px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111218; }
+      .h-card-inv { font: 800 14px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #f8f8f4; }
+      .body { font: 500 12.2px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #5a5368; }
+      .body-inv { font: 500 12px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #c8cbe0; }
+      .badge-txt { font: 800 10.5px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.06em; fill: #ffffff; }
+      .badge-dark { font: 900 10.5px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.06em; fill: #111218; }
+      .arrow { stroke: #111218; stroke-width: 1.6; fill: none; marker-end: url(#arrowHead); }
+    </style>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#111218"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="640" rx="20"/>
+
+  <!-- Header -->
+  <text class="kicker" x="44" y="46">AGENT SKILL PROTOCOL · QUICKLYSEEK V2.0 (MIT)</text>
+  <text class="h-main" x="44" y="78">quicklyseek：在固定检索预算内完成「事实版图 → 官方披露核对 → 面试提纲」</text>
+  <line x1="44" y1="98" x2="1076" y2="98" stroke="#111218" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Top Pipeline -->
+  <rect class="panel-soft" x="44" y="118" width="1032" height="232" rx="16"/>
+  <rect class="tag-violet" x="64" y="134" width="176" height="24" rx="12"/>
+  <text class="badge-txt" x="152" y="150" text-anchor="middle">SEQUENTIAL PIPELINE · 顺序强约束</text>
+  <text class="body" x="254" y="150">先核实事实再写话术；按用户输入自动决定停笔边界，绝不脑补未提供的岗位与个人经历</text>
+
+  <!-- Step 0 -->
+  <rect class="panel" x="64" y="174" width="218" height="154" rx="14"/>
+  <text class="kicker" x="82" y="198">STEP 00 · PRE-PLAN</text>
+  <text class="h-card" x="82" y="222">输入对齐与优先级分流</text>
+  <text class="body" x="82" y="246">· 区分行业 / 公司 / 原始 JD 输入</text>
+  <text class="body" x="82" y="268">· 检索前拆解 P0 必查 / P1 应查</text>
+  <text class="body" x="82" y="290">· 锁定市场地区（中/港/新/美/欧）</text>
+  <text class="body" x="82" y="312">· 设定检索深度（12 / 25 / 40 次）</text>
+
+  <!-- Step 1 -->
+  <rect class="panel" x="316" y="174" width="224" height="154" rx="14"/>
+  <text class="kicker" x="334" y="198">STEP 01 · FACT MAP</text>
+  <text class="h-card" x="334" y="222">八维行业与公司事实版图</text>
+  <text class="body" x="334" y="246">· 行业定义、上下游供给与卡点</text>
+  <text class="body" x="334" y="268">· 核心玩家定位差异（拒绝堆名单）</text>
+  <text class="body" x="334" y="290">· 营收拆分（无披露严禁估精确值）</text>
+  <text class="body" x="334" y="312">· 客观事实与趋势观点强制分栏</text>
+
+  <!-- Step 2 -->
+  <rect class="panel" x="574" y="174" width="232" height="154" rx="14"/>
+  <text class="kicker" x="592" y="198">STEP 02 · AUDIT TABLE</text>
+  <text class="h-card" x="592" y="222">对一手公告 · 四态核对表</text>
+  <text class="body" x="592" y="246">· 回溯年报、披露易、EDGAR 等原文</text>
+  <text class="body" x="592" y="268">· 逐项标注：已核对 / 未核对</text>
+  <text class="body" x="592" y="290">· 数据打架标“来源矛盾”并列展示</text>
+  <text class="body" x="592" y="312">· 仅看行业时在此步结束并停笔</text>
+
+  <!-- Step 3 -->
+  <rect class="panel" x="840" y="174" width="216" height="154" rx="14"/>
+  <text class="kicker" x="858" y="198">STEP 03 · INTERVIEW</text>
+  <text class="h-card" x="858" y="222">面试提纲与“避坑清单”</text>
+  <text class="body" x="858" y="246">· 1 分钟讲清商业逻辑与近期重心</text>
+  <text class="body" x="858" y="268">· 结合原始 JD 的高频追问与证据</text>
+  <text class="body" x="858" y="290">· 单独输出“面试别说死”避坑清单</text>
+  <text class="body" x="858" y="312">· 海外岗附签证与薪资透明法规提示</text>
+
+  <line class="arrow" x1="282" y1="250" x2="312" y2="250"/>
+  <line class="arrow" x1="540" y1="250" x2="570" y2="250"/>
+  <line class="arrow" x1="806" y1="250" x2="836" y2="250"/>
+
+  <!-- Bottom Guardrails -->
+  <rect class="panel-dark" x="44" y="372" width="1032" height="232" rx="16"/>
+  <rect class="tag-lime" x="64" y="390" width="208" height="24" rx="12"/>
+  <text class="badge-dark" x="168" y="406" text-anchor="middle">V2.0 PROTOCOL GUARDRAILS · 核心纪律</text>
+  <text class="body-inv" x="286" y="406">兼容 Codex / Claude Code / Cursor / MiniMax Code：用几十行规则卡住失控发散与数字幻觉</text>
+
+  <rect x="64" y="430" width="318" height="154" rx="12" fill="#1b1d26" stroke="#34384a"/>
+  <rect class="tag-accent" x="82" y="446" width="118" height="20" rx="10"/>
+  <text class="badge-txt" x="141" y="460" text-anchor="middle">检索预算与熔断</text>
+  <text class="h-card-inv" x="82" y="488">防止 Agent 陷入无限检索黑洞</text>
+  <text class="body-inv" x="82" y="512">· Quick 12 / Standard 25 / Deep 40 硬上限</text>
+  <text class="body-inv" x="82" y="534">· 广度优先覆盖 P0；单事实最多重试 3 次</text>
+  <text class="body-inv" x="82" y="556">· 结尾透明汇报预算消耗（如 23 / 25 次）</text>
+
+  <rect x="401" y="430" width="318" height="154" rx="12" fill="#1b1d26" stroke="#34384a"/>
+  <rect class="tag-ok" x="419" y="446" width="126" height="20" rx="10"/>
+  <text class="badge-txt" x="482" y="460" text-anchor="middle">全球一手披露路由</text>
+  <text class="h-card-inv" x="419" y="488">按上市与注册地精准对齐监管源</text>
+  <text class="body-inv" x="419" y="512">· A 股：巨潮资讯网 / 交易所官网 / 公司 IR</text>
+  <text class="body-inv" x="419" y="534">· 港股与美股：HKEXnews 披露易 / SEC EDGAR</text>
+  <text class="body-inv" x="419" y="556">· 欧洲与海外：英国 FCA &amp; Companies House / KvK</text>
+
+  <rect x="738" y="430" width="318" height="154" rx="12" fill="#1b1d26" stroke="#34384a"/>
+  <rect class="tag-violet" x="756" y="446" width="118" height="20" rx="10"/>
+  <text class="badge-txt" x="815" y="460" text-anchor="middle">克制的产品形态</text>
+  <text class="h-card-inv" x="756" y="488">为什么写成 Skill 而不做独立 App</text>
+  <text class="body-inv" x="756" y="512">· 零额外部署与运维负担，直接嵌入高频工作流</text>
+  <text class="body-inv" x="756" y="534">· 遵循开放规范，跨多家主流 AI 编程代理即插即用</text>
+  <text class="body-inv" x="756" y="556">· 无联网环境自动降级并全量标为“未联网核实”</text>
+</svg>

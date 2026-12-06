@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="Career OS 阈值 RAG 检索链路与多模型风控网关示意图">
+  <defs>
+    <style>
+      .bg { fill: #f6f3ee; }
+      .panel { fill: #ffffff; stroke: #111218; stroke-width: 1.5; }
+      .panel-dark { fill: #111218; }
+      .kicker { font: 800 11px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.14em; fill: #7564c6; }
+      .kicker-lime { font: 800 11px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.14em; fill: #c9ff3d; }
+      .h-main { font: 900 21px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111218; }
+      .h-box { font: 800 15px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111218; }
+      .h-box-inv { font: 800 15px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #f8f8f4; }
+      .body { font: 500 12.2px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #5a5368; }
+      .body-inv { font: 500 12.2px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #c8cbe0; }
+      .pill-ok { fill: #2f7d5b; }
+      .pill-warn { fill: #c4562b; }
+      .pill-violet { fill: #7564c6; }
+      .pill-txt { font: 800 10.5px 'Arial', 'PingFang SC', sans-serif; fill: #ffffff; letter-spacing: 0.05em; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="500" rx="20"/>
+  <text class="kicker" x="44" y="46">RAG COACH &amp; AI GATEWAY · 知识边界与调用成本双控</text>
+  <text class="h-main" x="44" y="78">职业教练检索护栏（左） × 自建多供应商配额与安全网关（右）</text>
+  <line x1="44" y1="98" x2="1076" y2="98" stroke="#111218" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Left Half: RAG Guardrail -->
+  <rect class="panel" x="44" y="120" width="500" height="340" rx="16"/>
+  <rect class="pill-ok" x="66" y="140" width="136" height="22" rx="11"/>
+  <text class="pill-txt" x="134" y="155" text-anchor="middle">RAG 知识问答流水线</text>
+  <text class="h-box" x="66" y="188">99 张 AI 产品经理知识卡 · 拒绝无依据发散</text>
+
+  <rect x="66" y="208" width="456" height="62" rx="10" fill="#faf7f2" stroke="#d8cfc4"/>
+  <text class="h-box" x="82" y="232">01 · 同构向量索引与维度强校验</text>
+  <text class="body" x="82" y="254">阿里云百炼 text-embedding-v4（512 维）；建库与查询强制比对模型名与向量维度</text>
+
+  <rect x="66" y="282" width="456" height="72" rx="10" fill="#faf7f2" stroke="#d8cfc4"/>
+  <text class="h-box" x="82" y="306">02 · 余弦相似度 Top-K + 阈值硬截断</text>
+  <text class="body" x="82" y="328">≥ 阈值：注入上下文并强校验引用来源角标</text>
+  <text class="body" x="82" y="346">&lt; 阈值：直接丢弃低相关片段，明确提示“当前知识库未覆盖”</text>
+
+  <rect x="66" y="368" width="456" height="68" rx="10" fill="#eef6f2" stroke="#2f7d5b" stroke-width="1.2"/>
+  <text class="h-box" x="82" y="392">设计原则：宁可直说不知道，也不硬凑近似卡片</text>
+  <text class="body" x="82" y="416">防止求职者把模型自由发挥或错配的二手概念当成标准答案背进面试</text>
+
+  <!-- Right Half: Multi-model Security & Quota Gateway -->
+  <rect class="panel-dark" x="576" y="120" width="500" height="340" rx="16"/>
+  <text class="kicker-lime" x="600" y="155">CUSTOM AI GATEWAY · 多模型路由与限流风控</text>
+  <text class="h-box-inv" x="600" y="188">平台默认可用 + 多厂商加密 BYOK + 细粒度限流</text>
+
+  <rect x="600" y="208" width="452" height="72" rx="10" fill="#1b1d26" stroke="#34384a"/>
+  <text class="h-box-inv" x="618" y="232">多供应商灵活切换与密钥加密</text>
+  <text class="body-inv" x="618" y="254">· 开箱默认调用平台 DeepSeek，降低新用户首次体验门槛</text>
+  <text class="body-inv" x="618" y="272">· 支持自填 OpenAI / Gemini / 智谱 GLM / MiniMax / OpenRouter（加密落库）</text>
+
+  <rect x="600" y="294" width="452" height="72" rx="10" fill="#1b1d26" stroke="#34384a"/>
+  <text class="h-box-inv" x="618" y="318">游客 / 注册用户双轨配额与多接口限流</text>
+  <text class="body-inv" x="618" y="340">· 区分身份实施每日调用次数配额、Token 预算上限与用量统计</text>
+  <text class="body-inv" x="618" y="358">· 登录、注册、AI 推理、附件上传独立限流；游客额外叠加 IP 级限速</text>
+
+  <rect x="600" y="380" width="452" height="60" rx="10" fill="#1b1d26" stroke="#7564c6" stroke-width="1.2"/>
+  <text class="h-box-inv" x="618" y="404">文件与存储生命周期治理</text>
+  <text class="body-inv" x="618" y="424">游客禁传附件 · 附件格式/体积安全校验 · 180 天过期清理脚本与个人数据导出</text>
+</svg>

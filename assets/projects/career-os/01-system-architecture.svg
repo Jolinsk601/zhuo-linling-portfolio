@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="职引 Career OS 核心闭环与防幻觉工程底座架构图">
+  <defs>
+    <style>
+      .bg { fill: #f6f3ee; }
+      .panel { fill: #ffffff; stroke: #111218; stroke-width: 1.5; }
+      .panel-soft { fill: #faf7f2; stroke: #d8cfc4; stroke-width: 1.25; }
+      .panel-dark { fill: #111218; }
+      .tag-violet { fill: #7564c6; }
+      .tag-accent { fill: #c4562b; }
+      .tag-ok { fill: #2f7d5b; }
+      .tag-lime { fill: #c9ff3d; }
+      .kicker { font: 800 11px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.14em; fill: #7564c6; }
+      .h-main { font: 900 21px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111218; }
+      .h-card { font: 800 15px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #111218; }
+      .h-card-inv { font: 800 14px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #f8f8f4; }
+      .body { font: 500 12.2px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #5a5368; }
+      .body-inv { font: 500 12px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #c8cbe0; }
+      .badge-txt { font: 800 10.5px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.06em; fill: #ffffff; }
+      .badge-dark { font: 900 10.5px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.06em; fill: #111218; }
+      .arrow { stroke: #111218; stroke-width: 1.6; fill: none; marker-end: url(#arrowHead); }
+      .arrow-accent { stroke: #7564c6; stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; marker-end: url(#arrowViolet); }
+    </style>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#111218"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7564c6"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="680" rx="20"/>
+
+  <!-- Header -->
+  <text class="kicker" x="44" y="46">SYSTEM ARCHITECTURE · CAREER OS MVP</text>
+  <text class="h-main" x="44" y="78">职引 Career OS：从「个人简历与目标 JD」到「每日任务与阶段晋级」的可复现成长闭环</text>
+  <line x1="44" y1="98" x2="1076" y2="98" stroke="#111218" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Upper Layer: User Growth Closed Loop -->
+  <rect class="panel-soft" x="44" y="118" width="1032" height="240" rx="16"/>
+  <rect class="tag-violet" x="64" y="134" width="166" height="24" rx="12"/>
+  <text class="badge-txt" x="147" y="150" text-anchor="middle">LOOP 01 · 个性化成长主线</text>
+  <text class="body" x="244" y="150">首期聚焦 AI 产品经理岗位：告别“一刀切”课表，基于真实履历证据动态推进每日行动</text>
+
+  <!-- Step 1 -->
+  <rect class="panel" x="64" y="176" width="220" height="154" rx="14"/>
+  <text class="kicker" x="82" y="200">STEP 01</text>
+  <text class="h-card" x="82" y="224">简历 / JD 多格式解析</text>
+  <text class="body" x="82" y="248">· 支持 PDF / Word (.doc/.docx)</text>
+  <text class="body" x="82" y="270">· 支持简历图片 OCR 识别提取</text>
+  <text class="body" x="82" y="292">· 结合目标岗位 JD 分析方向匹配</text>
+
+  <!-- Step 2 -->
+  <rect class="panel" x="320" y="176" width="226" height="154" rx="14"/>
+  <text class="kicker" x="338" y="200">STEP 02</text>
+  <text class="h-card" x="338" y="224">分批并行能力差距评估</text>
+  <text class="body" x="338" y="248">· 对齐预定义岗位胜任力白名单</text>
+  <text class="body" x="338" y="270">· 每批 3–5 项按能力域并行评估</text>
+  <text class="body" x="338" y="292">· 逐项输出结构化证据与 Gap 说明</text>
+
+  <!-- Step 3 -->
+  <rect class="panel" x="582" y="176" width="224" height="154" rx="14"/>
+  <text class="kicker" x="600" y="200">STEP 03</text>
+  <text class="h-card" x="600" y="224">阶段路线与每日任务</text>
+  <text class="body" x="600" y="248">· 按当前差距规划阶段路径与周期</text>
+  <text class="body" x="600" y="270">· 拆解可落地的每日练习与产出任务</text>
+  <text class="body" x="600" y="292">· 支持上传任务产出附件留存证据</text>
+
+  <!-- Step 4 -->
+  <rect class="panel" x="842" y="176" width="214" height="154" rx="14"/>
+  <text class="kicker" x="860" y="200">STEP 04</text>
+  <text class="h-card" x="860" y="224">反馈复评与阶段晋级</text>
+  <text class="body" x="860" y="248">· 结合完成反馈评估能力成长增量</text>
+  <text class="body" x="860" y="270">· 确定性算法裁决是否满足阶段晋级</text>
+  <text class="body" x="860" y="292">· 融合 RAG 职业教练随时答疑陪练</text>
+
+  <line class="arrow" x1="284" y1="252" x2="316" y2="252"/>
+  <line class="arrow" x1="546" y1="252" x2="578" y2="252"/>
+  <line class="arrow" x1="806" y1="252" x2="838" y2="252"/>
+  <path class="arrow-accent" d="M 949 330 C 949 350, 694 350, 694 332"/>
+
+  <!-- Lower Layer: Engineering & Reliability Foundation -->
+  <rect class="panel-dark" x="44" y="382" width="1032" height="256" rx="16"/>
+  <rect class="tag-lime" x="64" y="400" width="204" height="24" rx="12"/>
+  <text class="badge-dark" x="166" y="416" text-anchor="middle">FOUNDATION · 可靠性与工程底座</text>
+  <text class="body-inv" x="282" y="416">把稳定性交给确定性规则，把解释与陪伴交给大模型：控幻觉、稳状态、管成本</text>
+
+  <!-- Pillar A -->
+  <rect x="64" y="442" width="318" height="174" rx="12" fill="#1b1d26" stroke="#34384a" stroke-width="1"/>
+  <rect class="tag-violet" x="82" y="458" width="118" height="20" rx="10"/>
+  <text class="badge-txt" x="141" y="472" text-anchor="middle">确定性与幻觉治理</text>
+  <text class="h-card-inv" x="82" y="500">算分晋级与模型生成严格解耦</text>
+  <text class="body-inv" x="82" y="524">· 能力打分、排序、晋级由确定性算法裁决</text>
+  <text class="body-inv" x="82" y="546">· 能力字典白名单锁定输出范围，防自造词</text>
+  <text class="body-inv" x="82" y="568">· “无法评估”仅凭结构化证据判定，不受措辞干扰</text>
+  <text class="body-inv" x="82" y="590">· JSON Schema 强校验 + 异常结构自动降级兜底</text>
+
+  <!-- Pillar B -->
+  <rect x="401" y="442" width="318" height="174" rx="12" fill="#1b1d26" stroke="#34384a" stroke-width="1"/>
+  <rect class="tag-ok" x="419" y="458" width="118" height="20" rx="10"/>
+  <text class="badge-txt" x="478" y="472" text-anchor="middle">克制型 RAG 教练</text>
+  <text class="h-card-inv" x="419" y="500">99 张知识卡片 + 阈值拒答保护</text>
+  <text class="body-inv" x="419" y="524">· 阿里云百炼 text-embedding-v4（512 维）向量化</text>
+  <text class="body-inv" x="419" y="546">· 余弦相似度 Top-K 检索，低于阈值直接丢弃</text>
+  <text class="body-inv" x="419" y="568">· 强校验引用来源，未命中时明确告知未覆盖</text>
+  <text class="body-inv" x="419" y="590">· 建库与查询强制校验同一 Embedding 模型与维度</text>
+
+  <!-- Pillar C -->
+  <rect x="738" y="442" width="318" height="174" rx="12" fill="#1b1d26" stroke="#34384a" stroke-width="1"/>
+  <rect class="tag-accent" x="756" y="458" width="118" height="20" rx="10"/>
+  <text class="badge-txt" x="815" y="472" text-anchor="middle">多模型网关与风控</text>
+  <text class="h-card-inv" x="756" y="500">自建配额网关 + 多供应商 BYOK</text>
+  <text class="body-inv" x="756" y="524">· 默认 DeepSeek，支持 OpenAI/Gemini/GLM 等自填 Key</text>
+  <text class="body-inv" x="756" y="546">· 游客/注册分层日配额、Token 预算与 IP 限流</text>
+  <text class="body-inv" x="756" y="568">· 游客禁传附件、自有 Key 加密存储、180 天清理</text>
+  <text class="body-inv" x="756" y="590">· SQLite / PostgreSQL 双存储支持与自动化单测</text>
+</svg>

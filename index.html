@@ -892,7 +892,7 @@
             <p class="project-number">01</p>
             <div>
               <h3 class="project-title">AIGC 虚拟内容生产平台</h3>
-              <p class="project-subtitle">真实商业项目 · 内容生产中台<br>2025.09–2026.04</p>
+              <p class="project-subtitle">真实商业项目 · 内容生产中台</p>
             </div>
             <div class="project-detail">
               <p class="project-copy">把分散的虚拟内容生产流程产品化，围绕短动画、长动画与虚拟外显建立标准化能力，点击查看脱敏流程与平台架构。</p>
@@ -905,11 +905,11 @@
             <p class="project-number">02</p>
             <div>
               <h3 class="project-title">职引 Career OS</h3>
-              <p class="project-subtitle">基于 LLM Agent 的职业成长系统 · MVP<br>2026.07–至今</p>
+              <p class="project-subtitle">确定性差距评估与阈值 RAG 职业成长系统 · MVP<br>2026.04–至今</p>
             </div>
             <div class="project-detail">
-              <p class="project-copy">将职业定位、能力 Gap、成长路线与执行反馈连接成可持续推进的 Agent 闭环，点击查看完整产品拆解。</p>
-              <div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>LLM Agent</span><span>DeepSeek API</span></div>
+              <p class="project-copy">聚焦 AI 产品经理转型：从多格式简历与 JD 解析出发，用确定性算分晋级、分批并行 Gap 评估、99 张卡片阈值 RAG 与多模型限流网关串起每日行动闭环。</p>
+              <div class="project-tags"><span>Next.js 16</span><span>TypeScript</span><span>Threshold RAG</span><span>Multi-Model Gateway</span></div>
             </div>
             <span class="project-arrow" aria-hidden="true">↗</span>
           </a>
@@ -918,7 +918,7 @@
             <p class="project-number">03</p>
             <div>
               <h3 class="project-title">朋友说明书</h3>
-              <p class="project-subtitle">AI 人格洞察与个性化内容生成 · MVP<br>2026.06–至今</p>
+              <p class="project-subtitle">AI 人格洞察与个性化内容生成 · MVP<br>2026.05–2026.06</p>
             </div>
             <div class="project-detail">
               <p class="project-copy">把开放式回答转化为身份卡、运行参数和关系说明书，探索轻量、可分享且不做心理诊断的 AI 社交表达。</p>
@@ -927,21 +927,8 @@
             <span class="project-arrow" aria-hidden="true">↗</span>
           </a>
 
-          <article class="project-card" data-category="product" data-reveal>
-            <div class="project-summary">
-              <p class="project-number">04</p>
-              <div>
-                <h3 class="project-title">法律 AI 案件材料整理助手</h3>
-                <p class="project-subtitle">法律行业 AI 产品探索</p>
-              </div>
-              <div class="project-detail">
-                <div class="project-tags"><span>LEGAL AI</span><span>DOCUMENT WORKFLOW</span></div>
-              </div>
-            </div>
-          </article>
-
           <a class="project-card project-link" data-category="product" data-reveal href="projects/xinjian/">
-            <p class="project-number">05</p>
+            <p class="project-number">04</p>
             <div>
               <h3 class="project-title">心笺 · AI 角色陪伴产品</h3>
               <p class="project-subtitle">成年向连续剧情与长期记忆陪伴产品 · MVP<br>2026.11–2026.12</p>
@@ -949,6 +936,19 @@
             <div class="project-detail">
               <p class="project-copy">围绕「章节阅读推进 + 5 类透明可控记忆 + BYOK 安全网关」重构 AI 角色陪伴闭环，点击查看完整交互流程与产品架构拆解。</p>
               <div class="project-tags"><span>AI COMPANION</span><span>STORY ENGINE</span><span>LONG-TERM MEMORY</span><span>NODE.JS</span></div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="project-card project-link" data-category="experiment" data-reveal href="projects/quicklyseek/">
+            <p class="project-number">05</p>
+            <div>
+              <h3 class="project-title">quicklyseek · 行业研究与核查 Skill</h3>
+              <p class="project-subtitle">检索预算受控的防幻觉行业速调与求职协议 · v2.0 开源<br>2026.12</p>
+            </div>
+            <div class="project-detail">
+              <p class="project-copy">遵循 Agent Skills 开放标准，在固定检索预算内跑通「事实版图 → 多市场官方财报四态核对表 → 面试提纲与避坑清单」，点击查看协议设计与实测切片。</p>
+              <div class="project-tags"><span>AGENT SKILLS</span><span>SEARCH BUDGET</span><span>FILING AUDIT</span><span>OPEN SOURCE</span></div>
             </div>
             <span class="project-arrow" aria-hidden="true">↗</span>
           </a>
@@ -1250,24 +1250,14 @@
     })();
   </script>
   <script type="module" src="js/home-articles.js"></script>
+  <!-- 智能机器人对话入口（暂隐藏，后续如需恢复取消注释即可）
   <script>
    window.difyChatbotConfig = {
     token: 'ugnlFTYipmsOsV0V',
     baseUrl: 'https://udify.app',
-    inputs: {
-      // You can define the inputs from the Start node here
-      // key is the variable name
-      // e.g.
-      // name: "NAME"
-    },
-    systemVariables: {
-      // user_id: 'YOU CAN DEFINE USER ID HERE',
-      // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
-    },
-    userVariables: {
-      // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
-      // name: 'YOU CAN DEFINE USER NAME HERE',
-    },
+    inputs: {},
+    systemVariables: {},
+    userVariables: {},
    }
   </script>
   <script
@@ -1286,5 +1276,6 @@
       height: 40rem !important;
     }
   </style>
+  -->
 </body>
 </html>

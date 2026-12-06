@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="Career OS 三项关键 AI 工程设计取舍对比图">
+  <defs>
+    <style>
+      .bg { fill: #111218; }
+      .card { fill: #1b1d26; stroke: #34384a; stroke-width: 1.4; }
+      .bad-box { fill: #261b22; stroke: #7a3e4f; stroke-width: 1.2; }
+      .good-box { fill: #182622; stroke: #2f7d5b; stroke-width: 1.4; }
+      .kicker { font: 800 11px 'Arial', 'PingFang SC', sans-serif; letter-spacing: 0.14em; fill: #c9ff3d; }
+      .h-main { font: 900 22px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #f8f8f4; }
+      .num { font: 900 11px 'Arial', sans-serif; letter-spacing: 0.1em; fill: #c8cbe0; }
+      .h-card { font: 800 16px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #ffffff; }
+      .label-bad { font: 800 10.5px 'Arial', 'PingFang SC', sans-serif; fill: #ff9aa8; letter-spacing: 0.06em; }
+      .label-good { font: 800 10.5px 'Arial', 'PingFang SC', sans-serif; fill: #7ef2b8; letter-spacing: 0.06em; }
+      .txt { font: 500 12.5px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #d8dbe8; }
+      .txt-muted { font: 500 12px 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #9fa4ba; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="560" rx="20"/>
+  <text class="kicker" x="44" y="48">KEY ENGINEERING DECISIONS · 实验与迭代驱动</text>
+  <text class="h-main" x="44" y="82">拒绝“把所有逻辑丢给一段大 Prompt”：开发过程中踩坑验证出的三项关键取舍</text>
+  <line x1="44" y1="104" x2="1076" y2="104" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Column 1 -->
+  <rect class="card" x="44" y="128" width="328" height="392" rx="16"/>
+  <text class="num" x="66" y="158">DECISION 01 · 评估稳定性</text>
+  <text class="h-card" x="66" y="186">确定性计算与模型生成分离</text>
+
+  <rect class="bad-box" x="66" y="208" width="284" height="112" rx="10"/>
+  <text class="label-bad" x="82" y="230">✕ 早期直觉方案</text>
+  <text class="txt" x="82" y="254">让 LLM 直接给每项能力打分、排优先级</text>
+  <text class="txt" x="82" y="276">并判断是否进入下一阶段。</text>
+  <text class="txt-muted" x="82" y="300">隐患：同一份简历重跑结论前后漂移。</text>
+
+  <rect class="good-box" x="66" y="338" width="284" height="158" rx="10"/>
+  <text class="label-good" x="82" y="360">✓ 演进落地机制</text>
+  <text class="txt" x="82" y="384">· 能力总分、差距排序、晋级门槛全部由</text>
+  <text class="txt" x="82" y="406">  确定性代码公式裁决，100% 可复现；</text>
+  <text class="txt" x="82" y="430">· LLM 仅在白名单内负责提取履历证据、</text>
+  <text class="txt" x="82" y="452">  撰写差距解读与生成每日练习文本。</text>
+
+  <!-- Column 2 -->
+  <rect class="card" x="396" y="128" width="328" height="392" rx="16"/>
+  <text class="num" x="418" y="158">DECISION 02 · 长列表退化治理</text>
+  <text class="h-card" x="418" y="186">按能力域分批（3–5 项）并行评估</text>
+
+  <rect class="bad-box" x="418" y="208" width="284" height="112" rx="10"/>
+  <text class="label-bad" x="434" y="230">✕ 早期直觉方案</text>
+  <text class="txt" x="434" y="254">单次请求把全部岗位胜任力项塞给模型</text>
+  <text class="txt" x="434" y="276">一次性输出完整评估表。</text>
+  <text class="txt-muted" x="434" y="300">实测：出现批量退化，大面积误判“无证据”。</text>
+
+  <rect class="good-box" x="418" y="338" width="284" height="158" rx="10"/>
+  <text class="label-good" x="434" y="360">✓ 对照实验后方案</text>
+  <text class="txt" x="434" y="384">· 按能力域拆分为每批 3–5 项并行请求；</text>
+  <text class="txt" x="434" y="408">· 是否“无法评估”仅由结构化证据字段裁决，</text>
+  <text class="txt" x="434" y="430">  不采信模型的模糊总结措辞；</text>
+  <text class="txt" x="434" y="454">· 兼顾单批注意力聚焦与整体响应耗时。</text>
+
+  <!-- Column 3 -->
+  <rect class="card" x="748" y="128" width="328" height="392" rx="16"/>
+  <text class="num" x="770" y="158">DECISION 03 · 知识问答可信度</text>
+  <text class="h-card" x="770" y="186">宁可直说未覆盖，也不硬凑引用</text>
+
+  <rect class="bad-box" x="770" y="208" width="284" height="112" rx="10"/>
+  <text class="label-bad" x="786" y="230">✕ 常见 RAG 陷阱</text>
+  <text class="txt" x="786" y="254">无论相关性高低一律取 Top-K 塞进上下文，</text>
+  <text class="txt" x="786" y="276">导致边缘问题强行拼凑擦边知识卡。</text>
+  <text class="txt-muted" x="786" y="300">隐患：看似带引用角标，实则张冠李戴。</text>
+
+  <rect class="good-box" x="770" y="338" width="284" height="158" rx="10"/>
+  <text class="label-good" x="786" y="360">✓ 演进落地机制</text>
+  <text class="txt" x="786" y="384">· 99 张 AI PM 知识卡经百炼 512 维向量化；</text>
+  <text class="txt" x="786" y="408">· 低于余弦相似度阈值的召回直接丢弃；</text>
+  <text class="txt" x="786" y="430">· 二次校验回答引用来源，未命中时明确</text>
+  <text class="txt" x="786" y="452">  告知“当前知识库未覆盖”，严守真实边界。</text>
+</svg>
