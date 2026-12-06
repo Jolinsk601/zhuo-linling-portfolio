@@ -299,468 +299,6 @@
       overflow: hidden;
     }
 
-    .section-head {
-      display: grid;
-      grid-template-columns: minmax(112px, 14vw) 1fr;
-      gap: clamp(24px, 4vw, 72px);
-      align-items: start;
-      padding-top: 18px;
-      border-top: 1px solid currentColor;
-    }
-
-    .section-index,
-    .section-kicker {
-      margin: 0;
-      font-size: 11px;
-      font-weight: 900;
-      line-height: 1.4;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .display-title {
-      margin: 0;
-      max-width: 9ch;
-      font: 900 clamp(48px, 8vw, 96px)/.9 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      letter-spacing: .018em;
-      text-transform: uppercase;
-      text-wrap: balance;
-    }
-
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 680ms cubic-bezier(.2,.72,.18,1), transform 680ms cubic-bezier(.2,.72,.18,1);
-    }
-    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
-
-    .section-label {
-      margin: 0;
-      font: 900 clamp(22px, 3vw, 40px)/.9 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-
-    .about-section {
-      color: var(--ink);
-      background: var(--paper);
-    }
-
-    .about-hero-block {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(180px, .55fr);
-      gap: 32px;
-      align-items: end;
-      margin-top: 32px;
-    }
-
-    .about-hero {
-      margin: 0;
-      color: var(--violet);
-      font-size: clamp(40px, 6vw, 84px);
-      font-weight: 900;
-      line-height: 1.02;
-      letter-spacing: -.045em;
-    }
-
-    .about-identity {
-      margin: 0;
-      color: rgba(17, 18, 24, .62);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.7;
-      letter-spacing: .04em;
-    }
-
-    .about-name {
-      display: block;
-      margin: 0 0 8px;
-      color: var(--ink);
-      font-size: clamp(24px, 2.4vw, 32px);
-      font-weight: 900;
-      letter-spacing: -.04em;
-    }
-
-    .about-lead {
-      margin: 24px 0 0;
-      max-width: 16em;
-      font-size: clamp(18px, 2vw, 28px);
-      font-weight: 800;
-      line-height: 1.4;
-      letter-spacing: -.03em;
-    }
-
-    .about-points {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
-      margin: 32px 0 0;
-      padding: 24px 0 0;
-      border-top: 1px solid rgba(17, 18, 24, .18);
-      list-style: none;
-    }
-
-    .about-point-index {
-      color: var(--violet);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .14em;
-    }
-
-    .about-points h3 {
-      margin: 8px 0;
-      font-size: 20px;
-      line-height: 1.2;
-      letter-spacing: -.03em;
-    }
-
-    .about-points p {
-      margin: 0;
-      max-width: 22em;
-      color: rgba(17, 18, 24, .64);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .education-section {
-      min-height: 100svh;
-      color: var(--paper);
-      background: #090a0d;
-    }
-    .education-section .section-index { color: #8b7cff; }
-    .education-panel {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(230px, .65fr);
-      column-gap: clamp(42px, 8vw, 120px);
-      row-gap: 28px;
-      margin-top: clamp(72px, 9vw, 132px);
-      padding: clamp(34px, 5vw, 72px);
-      border: 1px solid rgba(248, 248, 244, .26);
-      background: rgba(255, 255, 255, .015);
-    }
-    .education-panel::before {
-      content: "";
-      position: absolute;
-      inset: -1px auto -1px -1px;
-      width: 5px;
-      background: var(--violet);
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 720ms cubic-bezier(.2,.72,.18,1) 120ms;
-    }
-    .education-panel.is-visible::before { transform: scaleY(1); }
-    .education-placeholder { min-height: clamp(280px, 34vw, 500px); }
-    .education-school { margin: 0; font-size: clamp(30px, 3.8vw, 56px); font-weight: 900; line-height: 1.08; letter-spacing: -.045em; }
-    .education-major { margin: 24px 0 0; color: #9a8cff; font-size: clamp(17px, 2vw, 27px); font-weight: 800; letter-spacing: .06em; }
-    .education-copy { grid-column: 1 / -1; margin: 18px 0 0; max-width: 42em; color: rgba(248,248,244,.67); font-size: clamp(18px, 2.1vw, 30px); line-height: 1.8; }
-    .education-meta { align-self: start; text-align: right; }
-    .education-date { margin: 0; color: rgba(248,248,244,.48); font-size: clamp(15px, 1.6vw, 22px); font-weight: 800; letter-spacing: .11em; }
-    .education-degree { margin: 26px 0 0; color: rgba(248,248,244,.68); font-size: 14px; font-weight: 800; line-height: 1.8; }
-    .education-degree strong { color: #9a8cff; }
-
-    .experience-section {
-      color: var(--paper);
-      background: var(--ink);
-    }
-    .experience-section .section-index { color: var(--lime); }
-    .experience-placeholder {
-      min-height: clamp(520px, 58vw, 860px);
-      margin-top: clamp(56px, 7vw, 96px);
-      border-top: 1px solid rgba(248,248,244,.18);
-      border-bottom: 1px solid rgba(248,248,244,.18);
-    }
-
-    .role-summary {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 28px;
-      margin-top: 72px;
-      padding: 24px 0 30px;
-      border-top: 1px solid rgba(255,255,255,.24);
-      border-bottom: 1px solid rgba(255,255,255,.24);
-    }
-    .role-company { margin: 0 0 9px; font-size: clamp(22px, 2.5vw, 38px); font-weight: 900; }
-    .role-name, .role-date { margin: 0; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.6; }
-    .role-date { text-align: right; }
-
-    .metric-strip {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      border-bottom: 1px solid rgba(255,255,255,.24);
-    }
-    .metric {
-      min-height: 154px;
-      padding: 24px 18px 24px 0;
-      border-right: 1px solid rgba(255,255,255,.18);
-    }
-    .metric:not(:first-child) { padding-left: 18px; }
-    .metric:last-child { border-right: 0; }
-    .metric strong { display: block; color: var(--lime); font: 900 clamp(30px, 3.4vw, 52px)/1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; letter-spacing: .015em; }
-    .metric span { display: block; margin-top: 12px; color: rgba(255,255,255,.62); font-size: 11px; line-height: 1.45; }
-
-    .job-block { padding: clamp(70px, 8vw, 120px) 0 0; }
-    .job-heading {
-      display: grid;
-      grid-template-columns: 56px 1fr auto;
-      gap: 24px;
-      align-items: baseline;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,.5);
-    }
-    .job-number, .job-date { margin: 0; color: rgba(255,255,255,.5); font-size: 11px; font-weight: 900; letter-spacing: .1em; }
-    .job-heading h3 { margin: 0; font-size: clamp(24px, 3.2vw, 48px); line-height: 1.14; letter-spacing: -.03em; }
-    .job-content {
-      display: grid;
-      grid-template-columns: minmax(240px, .72fr) minmax(440px, 1.28fr);
-      gap: clamp(44px, 7vw, 112px);
-      margin-top: 40px;
-    }
-    .job-intro { margin: 0; color: rgba(255,255,255,.66); font-size: 14px; line-height: 1.8; }
-    .work-points { margin: 0; padding: 0; list-style: none; }
-    .work-points li { position: relative; padding: 16px 0 16px 24px; border-top: 1px solid rgba(255,255,255,.16); font-size: 14px; line-height: 1.7; }
-    .work-points li:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
-    .work-points li::before { content: "↳"; position: absolute; left: 0; color: var(--lime); font-weight: 900; }
-    .work-points strong { color: white; }
-
-    .projects-section {
-      color: var(--ink);
-      background: var(--periwinkle);
-    }
-    .projects-section .section-index { color: var(--violet); }
-    .projects-section .display-title { max-width: 12ch; }
-    .projects-title-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .section-more {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      margin-bottom: 4px;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: .04em;
-      border-bottom: 1px solid currentColor;
-      white-space: nowrap;
-    }
-    .section-more:hover { color: var(--violet); }
-    .section-more span { transition: transform 180ms ease; }
-    .section-more:hover span { transform: translate(2px, -2px); }
-
-    .projects-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1.22fr) minmax(280px, .78fr);
-      gap: 32px;
-      align-items: stretch;
-      margin-top: 32px;
-    }
-    .featured-card-lead { grid-column: 1; grid-row: 1; }
-    .project-side { grid-column: 2; grid-row: 1; }
-    .featured-card-second {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(240px, .7fr);
-      gap: 24px;
-      align-items: center;
-    }
-    .featured-card { display: grid; gap: 16px; color: inherit; }
-    .featured-visual {
-      position: relative;
-      overflow: hidden;
-      border-radius: 16px;
-      background: var(--ink);
-    }
-    .featured-card-lead .featured-visual { aspect-ratio: 4 / 3; }
-    .featured-card-second .featured-visual { aspect-ratio: 16 / 10; background: #e7e4f2; }
-    .featured-shot {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 280ms ease;
-    }
-    .featured-card:hover .featured-shot { transform: scale(1.03); }
-    .featured-poster {
-      position: relative;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 24px 24px 32px;
-      color: var(--paper);
-      background: var(--ink);
-    }
-    .featured-poster::before {
-      content: "";
-      position: absolute;
-      left: 16px;
-      top: 24px;
-      bottom: 24px;
-      width: 4px;
-      background: var(--lime);
-    }
-    .featured-poster-kicker {
-      margin: 0;
-      color: var(--lime);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .14em;
-    }
-    .featured-poster-mark {
-      margin: 16px 0 0;
-      font: 900 clamp(72px, 8vw, 128px)/.8 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      letter-spacing: .02em;
-    }
-    .featured-poster-sub {
-      margin: 16px 0 0;
-      max-width: 16em;
-      color: rgba(248,248,244,.78);
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-    .featured-kicker {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0;
-      color: var(--violet);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .12em;
-    }
-    .featured-arrow { font-size: 18px; transition: transform 180ms ease; }
-    .featured-card:hover .featured-arrow { transform: translate(2px, -2px); }
-    .featured-card h3 {
-      margin: 8px 0;
-      font-size: clamp(26px, 2.6vw, 40px);
-      line-height: 1.08;
-      letter-spacing: -.04em;
-    }
-    .featured-card-second h3 { font-size: clamp(22px, 2.2vw, 32px); }
-    .featured-card:hover h3 { color: var(--violet); }
-    .featured-copy {
-      margin: 0 0 12px;
-      max-width: 38em;
-      color: rgba(17,18,24,.7);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .project-tags span {
-      padding: 4px 8px;
-      border: 1px solid rgba(17,18,24,.4);
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .05em;
-    }
-
-    .project-side {
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-    }
-    .side-project {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      justify-content: center;
-      margin-inline: -12px;
-      padding: 24px 12px;
-      border-top: 1px solid rgba(17,18,24,.28);
-      color: inherit;
-      transition: background-color 180ms ease;
-    }
-    .side-project:last-child { border-bottom: 1px solid rgba(17,18,24,.28); }
-    .side-project:hover { background: rgba(248,248,244,.72); }
-    .side-project-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .side-index {
-      margin: 0 0 8px;
-      color: var(--violet);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .12em;
-    }
-    .side-project h3 {
-      margin: 0;
-      font-size: clamp(20px, 1.8vw, 26px);
-      line-height: 1.2;
-      letter-spacing: -.03em;
-    }
-    .side-project:hover h3 { color: var(--violet); }
-    .side-arrow { font-size: 18px; transition: transform 180ms ease; }
-    .side-project:hover .side-arrow { transform: translate(2px, -2px); }
-    .side-copy {
-      margin: 8px 0 12px;
-      color: rgba(17,18,24,.68);
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .playground-section { color: var(--ink); background: var(--paper); }
-    .hobby-bridge {
-      margin: 32px 0 0;
-      max-width: 22em;
-      font-size: clamp(18px, 1.8vw, 24px);
-      font-weight: 800;
-      line-height: 1.45;
-      letter-spacing: -.02em;
-    }
-    .hobby-board {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 32px;
-    }
-    .hobby-panel {
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 32px;
-      padding: 32px;
-      border-radius: 16px;
-    }
-    .hobby-panel:first-child { color: white; background: var(--violet); }
-    .hobby-panel:last-child { background: var(--lime); }
-    .hobby-label { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: .14em; }
-    .hobby-title { margin: 0; font: 900 clamp(58px, 7vw, 112px)/.82 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; letter-spacing: .015em; }
-    .hobby-title span { display: block; margin-top: .3em; font-size: .43em; line-height: 1; letter-spacing: .035em; }
-    .hobby-note { margin: 24px 0 0; max-width: 27em; font-size: 13px; font-weight: 700; line-height: 1.6; }
-    .hobby-note strong { display: inline-block; margin-bottom: 6px; font-size: 15px; }
-
-    .contact-section {
-      min-height: 86svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: var(--ink);
-      background: var(--lime);
-    }
-    .contact-topline { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid var(--ink); }
-    .contact-title { margin: 70px 0 90px; max-width: 14ch; font: 900 clamp(62px, 9.5vw, 152px)/.82 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; letter-spacing: .01em; }
-    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(50px, 10vw, 150px); }
-    .contact-copy { margin: 0; max-width: 29em; font-size: clamp(20px, 2.2vw, 32px); font-weight: 900; line-height: 1.35; }
-    .contact-list { margin: 0; }
-    .contact-row { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 15px 0; border-top: 1px solid rgba(17,18,24,.45); }
-    .contact-row:last-child { border-bottom: 1px solid rgba(17,18,24,.45); }
-    .contact-row dt { font-size: 10px; font-weight: 900; letter-spacing: .12em; }
-    .contact-row dd { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.45; }
-    .contact-row a { text-decoration: underline; text-underline-offset: 4px; }
-    .contact-row a:hover { text-decoration-thickness: 2px; }
-    .page-footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 92px; padding-top: 18px; border-top: 1px solid var(--ink); font-size: 10px; font-weight: 900; letter-spacing: .12em; }
 
     .nav-links { gap: clamp(14px, 1.8vw, 28px); }
     .nav-links a { white-space: nowrap; }
@@ -777,211 +315,130 @@
     .profile { top: 52%; }
     .profile-row { grid-template-columns: 72px 1fr; }
 
-    .about-records {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      margin-top: 32px;
-      border-top: 1px solid rgba(17,18,24,.16);
-      border-bottom: 1px solid rgba(17,18,24,.16);
-    }
-    .about-record { min-height: 0; padding: 24px 32px 24px 0; }
-    .about-record + .about-record { padding-left: 32px; border-left: 1px solid rgba(17,18,24,.12); }
-    .about-record-label { margin: 0 0 12px; color: rgba(117,100,198,.78); font-size: 10px; font-weight: 900; letter-spacing: .12em; }
-    .about-record h3 { margin: 0 0 8px; font-size: clamp(18px, 1.6vw, 24px); font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
-    .about-record p:last-child { margin: 0; color: rgba(17,18,24,.58); font-size: 13px; line-height: 1.7; }
+    /* ===== Homepage v2: one paper base, one heading pattern ===== */
+    [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 680ms cubic-bezier(.2,.72,.18,1), transform 680ms cubic-bezier(.2,.72,.18,1); }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    .portfolio { color: var(--ink); }
+    #methods { overflow: visible; }
+    .v2-head { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 32px; align-items: end; margin-bottom: 48px; }
+    .v2-kicker { margin: 0 0 16px; color: rgba(17,18,24,.5); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+    .v2-title { margin: 0; font-size: clamp(36px, 4.6vw, 68px); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
+    .v2-title span { color: rgba(17,18,24,.3); }
+    .v2-desc { margin: 0; max-width: 24em; color: rgba(17,18,24,.66); font-size: 15px; line-height: 1.75; }
+    .v2-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 24px; border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out; }
+    .v2-btn:hover, .v2-btn:focus-visible { color: #fff; background: var(--violet); border-color: var(--violet); }
+    .v2-btn.is-lime { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+    .v2-btn.is-lime:hover { color: var(--ink); background: #fff; border-color: #fff; }
+    .v2-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; }
 
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 9px; margin-top: clamp(60px, 7vw, 98px); }
-    .filter-button {
-      min-height: 40px;
-      padding: 0 16px;
-      border: 1px solid rgba(17,18,24,.48);
-      border-radius: 999px;
-      color: var(--ink);
-      background: transparent;
-      font: 900 11px/1 Arial, "PingFang SC", sans-serif;
-      letter-spacing: .05em;
-      cursor: pointer;
-    }
-    .filter-button:hover, .filter-button[aria-pressed="true"] { color: white; background: var(--violet); border-color: var(--violet); }
-    .project-card { border-top: 1px solid rgba(17,18,24,.52); }
-    .project-card:last-child { border-bottom: 1px solid rgba(17,18,24,.52); }
-    .project-card[hidden], .project-link[hidden] { display: none; }
-    .project-summary {
-      display: grid;
-      grid-template-columns: 62px minmax(250px,.8fr) minmax(360px,1.2fr) 48px;
-      gap: clamp(20px,4vw,64px);
-      align-items: start;
-      padding: 32px 0;
-      list-style: none;
-      cursor: pointer;
-      transition: background-color 180ms ease-out, transform 180ms ease-out;
-    }
-    details.project-card .project-summary:hover,
-    details.project-card .project-summary:focus-visible {
-      background: rgba(248,248,244,.34);
-      transform: translateY(-2px);
-    }
-    .project-summary::-webkit-details-marker { display: none; }
-    .project-card:not(details) .project-summary {
-      grid-template-columns: 62px minmax(250px,.8fr) minmax(360px,1.2fr);
-      cursor: default;
-    }
-    .project-summary .project-arrow { transition: transform 180ms ease; }
-    .project-card[open] .project-summary .project-arrow { transform: rotate(45deg); }
-    .project-case {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      margin-bottom: 32px;
-      border: 1px solid rgba(17,18,24,.32);
-      background: rgba(17,18,24,.22);
-    }
-    .project-case .case-block:only-child { grid-column: 1 / -1; min-height: auto; }
-    .case-block { min-height: 180px; padding: 24px; background: rgba(248,248,244,.78); }
-    .case-block h4 { margin: 0 0 20px; color: var(--violet); font-size: 10px; letter-spacing: .12em; }
-    .case-block p { margin: 0; font-size: 13px; line-height: 1.68; }
-    .case-actions { display: flex; gap: 10px; margin: 0 0 34px; }
-    .text-link { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-bottom: 1px solid currentColor; font-size: 12px; font-weight: 900; }
+    .v2-marquee { overflow: hidden; padding: 32px 0 0; color: rgba(17,18,24,.18); font-size: clamp(48px, 7vw, 104px); font-weight: 800; white-space: nowrap; }
+    .v2-marquee div { display: inline-block; animation: v2-marquee 36s linear infinite; }
+    @keyframes v2-marquee { to { transform: translateX(-50%); } }
 
-    .methods-section { color: var(--paper); background: var(--ink); }
-    .methods-section .section-index { color: var(--lime); }
-    .method-thesis {
-      margin: 32px 0 0;
-      max-width: 11em;
-      font-size: clamp(32px, 4.4vw, 60px);
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -.04em;
-    }
-    .method-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 32px;
-    }
-    .method-card { min-width: 0; }
-    .method-visual {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: flex-start;
-      aspect-ratio: 4 / 3;
-      margin: 0 0 16px;
-      padding: 16px;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .method-visual::before {
-      content: attr(data-index);
-      font: 900 clamp(72px, 8vw, 112px)/.8 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      letter-spacing: .02em;
-      opacity: .34;
-    }
-    .method-visual-lilac { background: var(--periwinkle); color: var(--ink); }
-    .method-visual-cream { background: var(--paper); color: var(--violet); }
-    .method-visual-lime { background: var(--lime); color: var(--ink); }
-    .method-visual-label {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: .12em;
-    }
-    .method-card h3 {
-      margin: 0 0 8px;
-      font-size: clamp(20px, 1.8vw, 26px);
-      line-height: 1.2;
-      letter-spacing: -.03em;
-    }
-    .method-card p:last-child {
-      margin: 0;
-      color: rgba(255,255,255,.7);
-      font-size: 14px;
-      line-height: 1.7;
-    }
+    .v2-rows { border-top: 1px solid var(--ink); }
+    .v2-row { display: grid; grid-template-columns: 200px 1fr 1.3fr; gap: 32px; align-items: baseline; padding: 32px 0; border-bottom: 1px solid rgba(17,18,24,.14); }
+    .v2-row time { color: rgba(17,18,24,.5); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+    .v2-row h3 { margin: 0; font-size: clamp(20px, 2vw, 26px); font-weight: 800; }
+    .v2-row p { margin: 0; color: rgba(17,18,24,.66); font-size: 15px; line-height: 1.75; }
 
-    .writing-section { color: var(--ink); background: var(--paper); }
-    .writing-section .section-index { color: var(--violet); }
-    .writing-section .display-title { max-width: 11ch; }
-    .writing-intro { margin: 32px 0 0; max-width: 16em; font-size: clamp(18px, 2vw, 28px); font-weight: 800; line-height: 1.4; letter-spacing: -.03em; }
-    .home-writing-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
-      gap: 16px;
-      margin-top: 32px;
+    .v2-featured { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .v2-small { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .v2-card { display: block; min-width: 0; color: inherit; }
+    .v2-cover { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 24px; }
+    .v2-small .v2-cover { aspect-ratio: 4 / 3.4; }
+    .v2-tags { position: absolute; left: 24px; bottom: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .v2-cap { display: flex; justify-content: space-between; gap: 16px; padding: 16px 4px 0; }
+    .v2-cap small { display: block; margin-bottom: 8px; color: var(--violet); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+    .v2-cap h3 { margin: 0; font-size: clamp(19px, 1.8vw, 24px); font-weight: 800; transition: color 150ms ease-out; }
+    .v2-cap h3 em { color: rgba(17,18,24,.5); font-style: normal; font-weight: 500; }
+    .v2-cap p { margin: 8px 0 0; color: rgba(17,18,24,.62); font-size: 14px; line-height: 1.65; }
+    .v2-arrow { font-size: 18px; transition: transform 150ms ease-out; }
+    .v2-card:hover h3, .v2-card:focus-visible h3 { color: var(--violet); }
+    .v2-card:hover .v2-arrow { transform: translate(2px,-2px); }
+    .v2-card img { transition: transform 400ms ease; }
+    .v2-card:hover .v2-cover img { transform: scale(1.03); }
+    .cover-aigc { display: flex; flex-direction: column; justify-content: space-between; padding: 32px; color: #fff; background: var(--ink); }
+    .cover-aigc b { font-size: clamp(64px, 8vw, 128px); line-height: 1; letter-spacing: -.03em; }
+    .cover-aigc .v2-tags { position: static; }
+    .v2-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+    .v2-flow i { padding: 8px 16px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; font-style: normal; }
+    .v2-flow i.on { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+    .cover-shot { display: grid; place-items: center; background: #e9e6f8; }
+    .cover-shot img { width: 86%; border-radius: 16px; }
+    .cover-phones { display: flex; justify-content: center; align-items: flex-end; gap: 16px; padding-top: 32px; }
+    .cover-phones span { overflow: hidden; width: 40%; height: 88%; border: 6px solid var(--ink); border-bottom: 0; border-radius: 24px 24px 0 0; background: #fff; }
+    .cover-phones img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .cover-navy { background: #1e2140; }
+    .cover-peach { background: #e9d3c4; }
+    .cover-check { display: grid; place-items: center; padding: 32px; background: #dff5e8; }
+    .check-card { width: 80%; padding: 24px; border-radius: 16px; background: #fff; font-size: 14px; }
+    .check-card h4 { margin: 0 0 12px; font-size: 14px; }
+    .check-card div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(17,18,24,.08); }
+    .check-card div:last-child { border-bottom: 0; }
+    .check-card i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; }
+
+    .v2-stack .v2-step { position: sticky; top: calc(var(--nav-h) + 16px); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; min-height: 420px; margin-bottom: 24px; border-radius: 24px; }
+    .v2-step-text { display: flex; flex-direction: column; justify-content: space-between; padding: 48px; }
+    .v2-step-text span { font-size: 14px; font-weight: 700; opacity: .6; }
+    .v2-step h3 { margin: 12px 0; font-size: clamp(32px, 3.4vw, 44px); font-weight: 800; }
+    .v2-step p { margin: 0; max-width: 26em; font-size: 15px; line-height: 1.75; opacity: .84; }
+    .v2-step img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+    .v2-step.is-ink { color: var(--paper); background: var(--ink); }
+    .v2-step.is-lilac { background: #cfc8f2; }
+    .v2-step.is-white { background: #fff; }
+
+    .v2-list { border-top: 1px solid var(--ink); }
+    .v2-article { display: grid; grid-template-columns: 140px 1fr 260px; gap: 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid rgba(17,18,24,.14); color: inherit; transition: background-color 150ms ease-out; }
+    .v2-article:hover, .v2-article:focus-visible { background: rgba(117,100,198,.06); }
+    .v2-article time { color: rgba(17,18,24,.5); font-size: 13px; line-height: 1.6; }
+    .v2-article h3 { margin: 0; font-size: clamp(18px, 1.9vw, 24px); font-weight: 800; line-height: 1.45; transition: color 150ms ease-out; }
+    .v2-article:hover h3 { color: var(--violet); }
+    .v2-thumb { overflow: hidden; aspect-ratio: 16 / 10; border-radius: 16px; background: #ece9f6; }
+    .v2-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .v2-thumb.is-empty { display: grid; place-items: center; color: var(--violet); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+    .article-note { margin: 16px 0 0; color: rgba(17,18,24,.58); font-size: 13px; line-height: 1.7; }
+    .article-note:empty, .article-note[hidden] { display: none; }
+
+    .v2-hobby { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .v2-hobby article { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-height: 440px; padding: 40px; border-radius: 24px; }
+    .v2-hobby article:first-child { color: #fff; background: var(--violet); }
+    .v2-hobby article:last-child { background: var(--lime); }
+    .v2-hobby .v2-pill { position: relative; align-self: flex-start; }
+    .v2-hobby h3 { margin: 0; font-size: clamp(36px, 3.6vw, 48px); font-weight: 800; line-height: 1.1; }
+    .v2-hobby p { margin: 16px 0 0; max-width: 24em; font-size: 15px; line-height: 1.75; }
+    .v2-hobby-pic { position: absolute; top: 0; right: 0; bottom: 0; width: 42%; background: center 25% / cover no-repeat; }
+    .v2-hobby article.has-pic h3, .v2-hobby article.has-pic p { max-width: 52%; }
+
+    .v2-contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end; padding: 72px 64px; border-radius: 32px; color: var(--paper); background: var(--ink); }
+    .v2-contact .v2-kicker { color: rgba(248,248,244,.5); }
+    .v2-contact h2 { margin: 0 0 32px; font-size: clamp(40px, 5.4vw, 80px); font-weight: 800; line-height: 1.05; }
+    .v2-contact dl { margin: 0; }
+    .v2-contact dl div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(248,248,244,.16); font-size: 15px; }
+    .v2-contact dt { color: rgba(248,248,244,.5); font-size: 12px; letter-spacing: .12em; }
+    .v2-contact dd { margin: 0; }
+    .v2-contact a { text-decoration: underline; text-underline-offset: 4px; }
+    .v2-wordmark { margin: 0; padding: 48px 0 8px; font: 900 clamp(56px, 12.5vw, 200px)/.9 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; letter-spacing: .01em; white-space: nowrap; }
+    .page-footer { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0 32px; color: rgba(17,18,24,.5); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+
+    @media (max-width: 1000px) {
+      .v2-featured, .v2-small { grid-template-columns: 1fr; }
+      .v2-small .v2-cover { aspect-ratio: 4 / 3; }
     }
-    .home-cover-card, .home-poster-card { color: inherit; min-width: 0; }
-    .home-cover-card.is-primary { grid-column: 1; grid-row: 1; }
-    .home-cover-card.is-secondary { grid-column: 2; grid-row: 1; }
-    .home-poster-card { grid-column: 1 / -1; }
-    .home-cover-media {
-      overflow: hidden;
-      aspect-ratio: 12 / 5;
-      border-radius: 16px;
-      background: var(--periwinkle);
+    @media (max-width: 720px) {
+      .v2-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+      .v2-head .v2-btn { justify-self: start; }
+      .v2-row, .v2-article { grid-template-columns: 1fr; gap: 8px; }
+      .v2-stack .v2-step { position: relative; top: 0; grid-template-columns: 1fr; min-height: 0; }
+      .v2-step-text { padding: 32px 24px; gap: 24px; }
+      .v2-step img { aspect-ratio: 4 / 3; }
+      .v2-hobby { grid-template-columns: 1fr; }
+      .v2-hobby article { min-height: 360px; padding: 24px; }
+      .v2-hobby article.has-pic { justify-content: flex-start; gap: 24px; padding-top: 280px; }
+      .v2-hobby-pic { top: 0; left: 0; right: 0; bottom: auto; width: auto; height: 256px; }
+      .v2-hobby article.has-pic h3, .v2-hobby article.has-pic p { max-width: none; }
+      .v2-contact { grid-template-columns: 1fr; padding: 40px 24px; }
+      .page-footer { flex-direction: column; gap: 8px; }
     }
-    .home-cover-media img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 280ms ease;
-    }
-    .home-cover-card:hover img, .home-cover-card:focus-visible img { transform: scale(1.03); }
-    .home-card-meta {
-      margin: 12px 0 8px;
-      color: var(--violet);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .1em;
-    }
-    .home-cover-card h3 {
-      margin: 0;
-      font-size: clamp(20px, 2vw, 30px);
-      line-height: 1.2;
-      letter-spacing: -.03em;
-    }
-    .home-cover-card.is-secondary h3 { font-size: clamp(18px, 1.6vw, 24px); }
-    .home-cover-card:hover h3, .home-cover-card:focus-visible h3 { color: var(--violet); }
-    .home-poster-card {
-      display: grid;
-      align-content: space-between;
-      gap: 16px;
-      min-height: 180px;
-      padding: 24px 32px;
-      border-radius: 16px;
-      color: var(--paper);
-      background: var(--violet);
-      transition: background-color 180ms ease;
-    }
-    .home-poster-card:hover, .home-poster-card:focus-visible { background: var(--ink); }
-    .home-poster-kicker {
-      margin: 0;
-      color: var(--lime);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .12em;
-    }
-    .home-poster-card h3 {
-      margin: 0;
-      max-width: 14em;
-      font-size: clamp(28px, 3.2vw, 48px);
-      line-height: 1.12;
-      letter-spacing: -.04em;
-    }
-    .home-poster-cue {
-      justify-self: end;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: .04em;
-    }
-    .article-note { margin: 16px 0 0; color: rgba(17,18,24,.58); font-size: 12px; line-height: 1.7; }
-    .article-note:empty { display: none; }
-    .writing-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 24px; padding: 0 16px; border: 1px solid rgba(17,18,24,.52); border-radius: 999px; font-size: 12px; font-weight: 900; transition-property: color, background-color, border-color, scale; transition-duration: 150ms; transition-timing-function: ease-out; }
-    .writing-cta:hover, .writing-cta:focus-visible { color: white; border-color: var(--violet); background: var(--violet); }
-    .writing-cta:active { scale: .96; }
-    .writing-cta-arrow { transition: transform 150ms ease-out; }
-    .writing-cta:hover .writing-cta-arrow, .writing-cta:focus-visible .writing-cta-arrow { transform: translate(2px,-2px); }
 
     @media (max-width: 1000px) {
       :root { --page-pad: 28px; }
@@ -993,19 +450,6 @@
       .character-stage { width: min(63vw, 620px); }
       .positioning { width: 270px; bottom: 138px; }
       .profile { top: 48%; grid-template-columns: 2px minmax(190px, 25vw); gap: 14px; }
-      .about-hero-block { gap: 24px; }
-      .projects-stage { grid-template-columns: 1fr; gap: 32px; }
-      .featured-card-lead,
-      .project-side,
-      .featured-card-second { grid-column: auto; grid-row: auto; }
-      .featured-card-lead { order: 1; }
-      .featured-card-second { order: 2; grid-template-columns: 1fr; }
-      .project-side { order: 3; }
-      .metric-strip { grid-template-columns: repeat(3, 1fr); }
-      .metric:nth-child(3) { border-right: 0; }
-      .metric:nth-child(n+4) { border-top: 1px solid rgba(255,255,255,.18); }
-      .job-content { grid-template-columns: .7fr 1.3fr; gap: 42px; }
-      .project-case { grid-template-columns: repeat(2,1fr); }
     }
 
     @media (max-width: 720px) {
@@ -1033,41 +477,6 @@
       .pill { min-height: 40px; padding: 0 13px; font-size: 10px; }
       .hero-footer { right: 18px; bottom: 26px; font-size: 8px; }
       .content-section { padding: 96px var(--page-pad); }
-      .section-head { grid-template-columns: 1fr; gap: 24px; }
-      .display-title { font-size: clamp(48px, 15vw, 72px); }
-      .about-hero-block { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
-      .about-hero { font-size: clamp(40px, 12vw, 56px); }
-      .about-points { grid-template-columns: 1fr; gap: 24px; }
-      .about-records { grid-template-columns: 1fr; margin-top: 32px; }
-      .about-record { min-height: auto; padding: 24px 0; }
-      .about-record + .about-record { padding-left: 0; border-left: 0; border-top: 1px solid rgba(17,18,24,.16); }
-      .about-record-label { margin-bottom: 12px; }
-      .education-panel { grid-template-columns: 1fr; gap: 28px; margin-top: 58px; padding: 34px 26px; }
-      .education-meta { text-align: left; }
-      .education-copy { grid-column: 1; margin-top: 6px; font-size: 17px; line-height: 1.72; }
-      .role-summary { grid-template-columns: 1fr; margin-top: 56px; }
-      .role-date { text-align: left; }
-      .metric-strip { grid-template-columns: repeat(2, 1fr); }
-      .metric, .metric:nth-child(3) { border-right: 1px solid rgba(255,255,255,.18); }
-      .metric:nth-child(even) { border-right: 0; }
-      .metric:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.18); }
-      .job-heading { grid-template-columns: 36px 1fr; }
-      .job-date { grid-column: 2; }
-      .job-content { grid-template-columns: 1fr; gap: 34px; }
-      .projects-title-row { flex-wrap: wrap; }
-      .featured-poster-mark { font-size: clamp(64px, 18vw, 96px); }
-      .method-grid { grid-template-columns: 1fr; }
-      .home-writing-stage { grid-template-columns: 1fr; }
-      .home-cover-card.is-primary,
-      .home-cover-card.is-secondary,
-      .home-poster-card { grid-column: auto; grid-row: auto; }
-      .home-poster-card { min-height: 0; padding: 24px; }
-      .hobby-board { grid-template-columns: 1fr; }
-      .hobby-panel { padding: 24px; }
-      .contact-title { margin-block: 58px 72px; font-size: 15.4vw; }
-      .contact-grid { grid-template-columns: 1fr; gap: 52px; }
-      .contact-row { grid-template-columns: 90px 1fr; }
-      .page-footer { flex-direction: column; gap: 9px; margin-top: 72px; }
     }
 
     @media (max-width: 430px) {
@@ -1142,204 +551,106 @@
     </section>
 
     <div class="portfolio">
-      <section class="content-section about-section" id="about" aria-labelledby="about-title">
-        <header class="section-head" data-reveal>
-          <p class="section-index">01 / 06<br>关于我</p>
-          <p class="section-label">CURIOUS BY NATURE.</p>
+      <div class="v2-marquee" aria-hidden="true"><div>AI ✦ PRODUCT ✦ BUSINESS ✦ LIFE ✦ AI ✦ PRODUCT ✦ BUSINESS ✦ LIFE ✦ AI ✦ PRODUCT ✦ BUSINESS ✦ LIFE ✦ AI ✦ PRODUCT ✦ BUSINESS ✦ LIFE ✦ </div></div>
+
+      <section class="content-section" id="about" aria-labelledby="about-title">
+        <header class="v2-head" data-reveal>
+          <div><p class="v2-kicker">01 · ABOUT</p><h2 class="v2-title" id="about-title">一个认真构建<br><span>自己人生的探索者</span></h2></div>
+          <p class="v2-desc">随机人生玩家，AI 产品经理。在探索、思考、创造中持续练习产品判断。</p>
+          <span></span>
         </header>
-
-        <div class="about-hero-block" data-reveal>
-          <h2 class="about-hero" id="about-title">永葆好奇，<br>永远探索。</h2>
-          <p class="about-identity"><span class="about-name">卓琳凌</span>随机人生玩家<br>AI PRODUCT MANAGER</p>
-        </div>
-
-        <p class="about-lead" data-reveal>一个始终在探索、思考、创造，并且认真构建自己人生的探索者。</p>
-
-        <ul class="about-points" data-reveal>
-          <li>
-            <span class="about-point-index">01</span>
-            <h3>探索</h3>
-            <p>持续探索 AI、产品、商业与自我。</p>
-          </li>
-          <li>
-            <span class="about-point-index">02</span>
-            <h3>思考</h3>
-            <p>将好奇心转化为思考。</p>
-          </li>
-          <li>
-            <span class="about-point-index">03</span>
-            <h3>创造</h3>
-            <p>将想法转化为真实的产品。</p>
-          </li>
-        </ul>
-
-        <div class="about-records" data-reveal aria-label="产品实践路径">
-          <article class="about-record">
-            <p class="about-record-label">2024.08 — 2026.04 / AI PRODUCT</p>
-            <h3>从业务问题到产品落地</h3>
-            <p>在商业化业务中持续练习需求梳理、流程设计、验收迭代与用户反馈闭环。</p>
-          </article>
-          <article class="about-record">
-            <p class="about-record-label">2026.07 — NOW / INDEPENDENT BUILDER</p>
-            <h3>从产品判断到独立构建</h3>
-            <p>用独立构建持续训练产品判断、AI Agent、内容系统与端到端实现能力。</p>
-          </article>
+        <div class="v2-rows" data-reveal>
+          <div class="v2-row"><time>2023.04 — 2024.06</time><h3>从零看懂商业运转</h3><p>在商业化营收产品实习中，从零理解互联网商业模式与功能背后的商业化思考。</p></div>
+          <div class="v2-row"><time>2024.06 — 2026.04</time><h3>从业务问题到产品落地</h3><p>在商业化业务中持续练习需求梳理、流程设计、验收迭代与用户反馈闭环。</p></div>
+          <div class="v2-row"><time>2026.04 — NOW</time><h3>从产品判断到独立构建</h3><p>用独立构建持续训练产品判断、AI Agent、内容系统与端到端实现能力。</p></div>
         </div>
       </section>
 
-      <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
-        <header class="section-head" data-reveal>
-          <p class="section-index">02 / 06<br>项目</p>
-          <div class="projects-title-row">
-            <h2 class="display-title" id="projects-title">BUILDING<br>THINGS.</h2>
-            <a class="section-more" href="projects/index.html">全部项目 <span aria-hidden="true">↗</span></a>
-          </div>
+      <section class="content-section" id="projects" aria-labelledby="projects-title">
+        <header class="v2-head" data-reveal>
+          <div><p class="v2-kicker">02 · PROJECTS</p><h2 class="v2-title" id="projects-title">做过的产品<br><span>和正在做的</span></h2></div>
+          <p class="v2-desc">一个真实商业项目、一个主力独立产品，以及三个小产品。</p>
+          <a class="v2-btn" href="projects/index.html">全部项目 <span aria-hidden="true">↗</span></a>
         </header>
-
-        <div class="projects-stage">
-            <a class="featured-card featured-card-lead" data-reveal href="projects/aigc-platform/">
-              <!-- 暂无产品截图：色块海报可整段替换为 <img class="featured-shot">，比例保持 4 / 3 -->
-              <div class="featured-visual" aria-hidden="true">
-                <div class="featured-poster">
-                  <p class="featured-poster-kicker">01 / 内容生产中台</p>
-                  <p class="featured-poster-mark">AIGC</p>
-                  <p class="featured-poster-sub">短动画 · 长动画 · 虚拟外显</p>
-                </div>
-              </div>
-              <div>
-                <p class="featured-kicker"><span>真实商业项目</span><span class="featured-arrow" aria-hidden="true">↗</span></p>
-                <h3>AIGC 虚拟内容生产平台</h3>
-                <p class="featured-copy">把分散的虚拟内容生产流程产品化，围绕短动画、长动画与虚拟外显建立标准化能力。</p>
-                <div class="project-tags"><span>AIGC</span><span>PLATFORM</span><span>WORKFLOW</span><span>B2B</span></div>
-              </div>
-            </a>
-
-            <a class="featured-card featured-card-second" data-reveal href="projects/career-os/">
-              <div class="featured-visual">
-                <img class="featured-shot" src="assets/projects/career-os/02-live-home.png" alt="" width="1120" height="698">
-              </div>
-              <div>
-                <p class="featured-kicker"><span>独立产品 · MVP · 2026.04–至今</span><span class="featured-arrow" aria-hidden="true">↗</span></p>
-                <h3>职引 Career OS</h3>
-                <p class="featured-copy">聚焦 AI 产品经理转型：从多格式简历与 JD 解析出发，用确定性算分晋级、分批并行 Gap 评估、99 张卡片阈值 RAG 与多模型限流网关串起每日行动闭环。</p>
-                <div class="project-tags"><span>Next.js 16</span><span>TypeScript</span><span>Threshold RAG</span><span>Multi-Model Gateway</span></div>
-              </div>
-            </a>
-
-          <div class="project-side" data-reveal>
-            <a class="side-project" href="projects/friend-manual/">
-              <p class="side-index">03</p>
-              <div class="side-project-top">
-                <h3>朋友说明书</h3>
-                <span class="side-arrow" aria-hidden="true">↗</span>
-              </div>
-              <p class="side-copy">把开放式回答转化为身份卡、运行参数和关系说明书，探索轻量、可分享且不做心理诊断的 AI 社交表达。</p>
-              <div class="project-tags"><span>Next.js</span><span>AI Persona</span><span>Content System</span></div>
-            </a>
-            <a class="side-project" href="projects/xinjian/">
-              <p class="side-index">04</p>
-              <div class="side-project-top">
-                <h3>心笺 · AI 角色陪伴产品</h3>
-                <span class="side-arrow" aria-hidden="true">↗</span>
-              </div>
-              <p class="side-copy">围绕「章节阅读推进 + 5 类透明可控记忆 + BYOK 安全网关」重构 AI 角色陪伴闭环。</p>
-              <div class="project-tags"><span>AI COMPANION</span><span>STORY ENGINE</span><span>LONG-TERM MEMORY</span><span>NODE.JS</span></div>
-            </a>
-            <a class="side-project" href="projects/quicklyseek/">
-              <p class="side-index">05</p>
-              <div class="side-project-top">
-                <h3>quicklyseek · 行业研究与核查 Skill</h3>
-                <span class="side-arrow" aria-hidden="true">↗</span>
-              </div>
-              <p class="side-copy">在固定检索预算内跑通「事实版图 → 多市场官方财报四态核对表 → 面试提纲与避坑清单」。</p>
-              <div class="project-tags"><span>AGENT SKILLS</span><span>SEARCH BUDGET</span><span>FILING AUDIT</span><span>OPEN SOURCE</span></div>
-            </a>
-          </div>
+        <div class="v2-featured" data-reveal>
+          <a class="v2-card" href="projects/aigc-platform/">
+            <div class="v2-cover cover-aigc">
+              <div class="v2-flow"><i>短动画</i>→<i>长动画</i>→<i class="on">虚拟外显</i></div>
+              <b>AIGC</b>
+              <div class="v2-tags"><span class="v2-pill">B2B</span><span class="v2-pill">PLATFORM</span><span class="v2-pill">WORKFLOW</span></div>
+            </div>
+            <div class="v2-cap"><div><small>真实商业项目</small><h3>AIGC 虚拟内容生产平台</h3><p>把分散的虚拟内容生产流程产品化，围绕短动画、长动画与虚拟外显建立标准化能力。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="v2-card" href="projects/career-os/">
+            <div class="v2-cover cover-shot">
+              <img src="assets/projects/career-os/02-live-home.png" alt="职引 Career OS 首页截图" loading="lazy" decoding="async">
+              <div class="v2-tags"><span class="v2-pill">Next.js 16</span><span class="v2-pill">Threshold RAG</span><span class="v2-pill">Multi-Model Gateway</span></div>
+            </div>
+            <div class="v2-cap"><div><small>独立产品 · MVP · 2026.04–至今</small><h3>职引 Career OS</h3><p>从多格式简历与 JD 解析出发，用确定性算分、Gap 评估、阈值 RAG 与多模型网关串起每日行动闭环。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </div>
+        <div class="v2-small" data-reveal>
+          <a class="v2-card" href="projects/friend-manual/">
+            <div class="v2-cover cover-phones cover-navy"><span><img src="assets/home/friend-manual-a.webp" alt="" loading="lazy"></span><span><img src="assets/home/friend-manual-b.webp" alt="" loading="lazy"></span></div>
+            <div class="v2-cap"><div><h3>朋友说明书</h3><p>把开放式回答转化为身份卡和关系说明书，探索可分享的 AI 社交表达。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="v2-card" href="projects/xinjian/">
+            <div class="v2-cover cover-phones cover-peach"><span><img src="assets/home/xinjian-a.webp" alt="" loading="lazy"></span><span><img src="assets/home/xinjian-b.webp" alt="" loading="lazy"></span></div>
+            <div class="v2-cap"><div><h3>心笺 <em>· AI 角色陪伴</em></h3><p>章节阅读推进 + 5 类透明可控记忆 + BYOK 安全网关。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="v2-card" href="projects/quicklyseek/">
+            <div class="v2-cover cover-check"><div class="check-card"><h4>数字核对清单</h4><div><span><i style="background:#1aa364"></i>已核对</span><b>12</b></div><div><span><i style="background:#e0a200"></i>未核对</span><b>4</b></div><div><span><i style="background:#e04848"></i>来源矛盾</span><b>1</b></div></div></div>
+            <div class="v2-cap"><div><h3>quicklyseek <em>· 研究核查 Skill</em></h3><p>事实版图 → 官方财报四态核对表 → 面试提纲与避坑清单。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+          </a>
         </div>
       </section>
 
-      <section class="content-section methods-section" id="methods" aria-labelledby="methods-title">
-        <header class="section-head" data-reveal>
-          <p class="section-index">03 / 06<br>工作思考</p>
-          <p class="section-label">HOW I BUILD.</p>
+      <section class="content-section" id="methods" aria-labelledby="methods-title">
+        <header class="v2-head" data-reveal>
+          <div><p class="v2-kicker">03 · HOW I BUILD</p><h2 class="v2-title" id="methods-title">先确认阻力，<br><span>再做成产品</span></h2></div>
+          <p class="v2-desc">三个我每次做产品都会走的步骤。</p>
+          <span></span>
         </header>
-        <h2 class="method-thesis" id="methods-title" data-reveal>先确认阻力在哪里，<br>再把能力做成可以持续使用的产品。</h2>
-        <div class="method-grid">
-          <article class="method-card" data-reveal>
-            <!-- 替换色块为同比例图片：<img> 放入 .method-visual，保持 4 / 3 -->
-            <div class="method-visual method-visual-lilac" data-index="01" aria-hidden="true"><span class="method-visual-label">01 / 配图</span></div>
-            <h3>从真实问题开始</h3>
-            <p>先确认谁在什么场景里遇到什么阻力，再决定 AI 是否真的能让流程更短、结果更好，而不是先寻找模型的使用理由。</p>
-          </article>
-          <article class="method-card" data-reveal>
-            <div class="method-visual method-visual-cream" data-index="02" aria-hidden="true"><span class="method-visual-label">02 / 配图</span></div>
-            <h3>把能力变成产品</h3>
-            <p>用模板、规范、参数与反馈机制把一次性的生成效果沉淀为稳定流程，让非技术用户也能理解并持续使用。</p>
-          </article>
-          <article class="method-card" data-reveal>
-            <div class="method-visual method-visual-lime" data-index="03" aria-hidden="true"><span class="method-visual-label">03 / 配图</span></div>
-            <h3>在验证中迭代</h3>
-            <p>把 MVP 当成问题探测器：观察真实使用、记录失败样本、收敛优先级，再逐步扩展功能和内容边界。</p>
-          </article>
+        <div class="v2-stack">
+          <article class="v2-step is-ink"><div class="v2-step-text"><span>01 / 03</span><div><h3>从真实问题开始</h3><p>先确认谁在什么场景里遇到什么阻力，再决定 AI 是否真的能让流程更短、结果更好，而不是先寻找模型的使用理由。</p></div></div><img src="assets/home/method-01.webp" alt="" loading="lazy"></article>
+          <article class="v2-step is-lilac"><div class="v2-step-text"><span>02 / 03</span><div><h3>把能力变成产品</h3><p>用模板、规范、参数与反馈机制把一次性的生成效果沉淀为稳定流程，让非技术用户也能理解并持续使用。</p></div></div><img src="assets/home/method-02.webp" alt="" loading="lazy"></article>
+          <article class="v2-step is-white"><div class="v2-step-text"><span>03 / 03</span><div><h3>在验证中迭代</h3><p>把 MVP 当成问题探测器：观察真实使用、记录失败样本、收敛优先级，再逐步扩展功能和内容边界。</p></div></div><img src="assets/home/method-03.webp" alt="" loading="lazy"></article>
         </div>
       </section>
 
-      <section class="content-section writing-section" id="writing" aria-labelledby="writing-title">
-        <header class="section-head" data-reveal>
-          <p class="section-index">04 / 06<br>文章</p>
-          <h2 class="display-title" id="writing-title">THOUGHTS<br>INTO WORDS.</h2>
+      <section class="content-section" id="writing" aria-labelledby="writing-title">
+        <header class="v2-head" data-reveal>
+          <div><p class="v2-kicker">04 · WRITING</p><h2 class="v2-title" id="writing-title">把思考<br><span>写成文字</span></h2></div>
+          <p class="v2-desc">记录 AI、产品、商业，以及持续变化中的个人判断。</p>
+          <a class="v2-btn" href="writing/index.html">全部文章 <span aria-hidden="true">↗</span></a>
         </header>
-        <p class="writing-intro" data-reveal>记录 AI、产品、商业，以及持续变化中的个人判断。</p>
-        <div class="home-writing-stage" id="homeArticleList" data-reveal aria-label="精选文章"></div>
+        <div class="v2-list" id="homeArticleList" data-reveal aria-label="最新文章"></div>
         <p class="article-note" id="homeArticleNote">正在加载文章……</p>
-        <a class="writing-cta" href="writing/index.html"><span>查看全部文章</span><span class="writing-cta-arrow" aria-hidden="true">↗</span></a>
       </section>
 
-      <section class="content-section playground-section" id="playground" aria-labelledby="playground-title">
-        <header class="section-head" data-reveal>
-          <p class="section-index">05 / 06<br>兴趣爱好</p>
-          <h2 class="display-title" id="playground-title">AFTER THE WORK</h2>
+      <section class="content-section" id="playground" aria-labelledby="playground-title">
+        <header class="v2-head" data-reveal>
+          <div><p class="v2-kicker">05 · AFTER WORK</p><h2 class="v2-title" id="playground-title">工作之外<br><span>舞蹈和甜点</span></h2></div>
+          <p class="v2-desc">两件我还愿意认真对待的事。</p>
+          <span></span>
         </header>
-        <p class="hobby-bridge" data-reveal>工作之外，舞台和甜食是我还愿意认真对待的两件事。</p>
-
-        <div class="hobby-board" data-reveal>
-          <article class="hobby-panel">
-            <p class="hobby-label">MOVE / RHYTHM / STAGE</p>
-            <div>
-              <h3 class="hobby-title">KPOP DANCE<br><span>&amp; BALLET</span></h3>
-              <p class="hobby-note">跟随节拍律动，拥抱鲜活张扬的舞台情绪；<br>踮起足尖，在日复一日的极致舒展中感受生命的沉静与从容。</p>
-            </div>
-          </article>
-          <article class="hobby-panel">
-            <p class="hobby-label">SUGAR / BUTTER / JOY</p>
-            <div>
-              <h3 class="hobby-title">DESSERT<br>QUEEN</h3>
-              <p class="hobby-note">甜点是生活里的高浓度小确幸。对好吃的标准很认真，对分享快乐这件事更认真。</p>
-            </div>
-          </article>
+        <div class="v2-hobby" data-reveal>
+          <article class="has-pic"><div class="v2-hobby-pic" style="background-image:url(assets/home/hobby-ballet.webp)" role="img" aria-label="芭蕾练习的水彩插画"></div><span class="v2-pill">MOVE / RHYTHM / STAGE</span><div><h3>爵士和芭蕾</h3><p>跟随节拍律动，拥抱鲜活张扬的舞台情绪；踮起足尖，在日复一日的极致舒展中感受生命的沉静与从容。</p></div></article>
+          <article class="has-pic"><div class="v2-hobby-pic" style="background-image:url(assets/home/hobby-dessert.webp);background-position:center" role="img" aria-label="芒果蛋糕的水彩插画"></div><span class="v2-pill">SUGAR / BUTTER / JOY</span><div><h3>甜点大王</h3><p>甜点是生活里的高浓度小确幸。对好吃的标准很认真，对分享快乐这件事更认真。</p></div></article>
         </div>
       </section>
 
-      <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
-        <div>
-          <div class="contact-topline" data-reveal>
-            <p class="section-kicker">06 / 06 · 联系我</p>
-            <p class="section-kicker">2026</p>
-          </div>
-          <h2 class="contact-title" id="contact-title" data-reveal>LET'S BE A<br>WHIMSICAL THINKER.</h2>
-          <div class="contact-grid" data-reveal>
-            <p class="contact-copy">谢谢观看，欢迎随时交流</p>
-            <dl class="contact-list">
-              <div class="contact-row"><dt>NAME</dt><dd>卓琳凌</dd></div>
-              <div class="contact-row"><dt>EMAIL</dt><dd><a href="mailto:1607601703@qq.com">1607601703@qq.com</a></dd></div>
-              <div class="contact-row"><dt>GITHUB</dt><dd><a href="https://github.com/Jolinsk601" target="_blank" rel="noopener noreferrer">Jolinsk601 ↗</a></dd></div>
-            </dl>
-          </div>
+      <section class="content-section" id="contact" aria-labelledby="contact-title">
+        <div class="v2-contact" data-reveal>
+          <div><p class="v2-kicker">06 · CONTACT</p><h2 id="contact-title">Let's be a<br>whimsical thinker.</h2><a class="v2-btn is-lime" href="mailto:1607601703@qq.com">发邮件给我 <span aria-hidden="true">↗</span></a></div>
+          <dl>
+            <div><dt>NAME</dt><dd>卓琳凌</dd></div>
+            <div><dt>EMAIL</dt><dd><a href="mailto:1607601703@qq.com">1607601703@qq.com</a></dd></div>
+            <div><dt>GITHUB</dt><dd><a href="https://github.com/Jolinsk601" target="_blank" rel="noopener noreferrer">Jolinsk601 ↗</a></dd></div>
+          </dl>
         </div>
-        <footer class="page-footer">
-          <span>DESIGNED &amp; BUILT WITH CURIOSITY</span>
-          <span>© 2026 ZHUO LINLING</span>
-        </footer>
+        <p class="v2-wordmark" aria-hidden="true">ZHUO LINLING</p>
+        <footer class="page-footer"><span>DESIGNED &amp; BUILT WITH CURIOSITY</span><span>© 2026 ZHUO LINLING</span></footer>
       </section>
     </div>
   </main>

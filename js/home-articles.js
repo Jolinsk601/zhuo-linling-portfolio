@@ -24,69 +24,42 @@ function articleHref(article) {
   return `writing/article.html?slug=${encodeURIComponent(article.slug)}`;
 }
 
-function pickEditorial(articles) {
-  const covers = articles.filter(hasCover).slice(0, 2);
-  const used = new Set(covers.map((article) => article.slug));
-  const poster = articles.find((article) => !hasCover(article) && !used.has(article.slug)) || null;
-  return { covers, poster };
-}
+function createArticleRow(article) {
+  const row = document.createElement("a");
+  row.className = "v2-article";
+  row.href = articleHref(article);
 
-function createCoverCard(article, role) {
-  const card = document.createElement("a");
-  card.className = `home-cover-card ${role}`;
-  card.href = articleHref(article);
-
-  const media = document.createElement("div");
-  media.className = "home-cover-media";
-  const image = document.createElement("img");
-  image.src = article.cover_url;
-  image.alt = "";
-  image.decoding = "async";
-  if (role !== "is-primary") image.loading = "lazy";
-  image.addEventListener("error", () => {
-    const poster = createPosterCard(article);
-    poster.className = "home-poster-card";
-    card.replaceWith(poster);
-  });
-  media.append(image);
-
-  const meta = document.createElement("p");
-  meta.className = "home-card-meta";
-  meta.textContent = `${article.category || "文章"} · ${formatDate(article.published_at)}`;
+  const time = document.createElement("time");
+  time.innerHTML = "";
+  time.append(formatDate(article.published_at), document.createElement("br"), article.category || "文章");
 
   const title = document.createElement("h3");
   title.textContent = article.title;
 
-  card.append(media, meta, title);
-  return card;
+  const thumb = document.createElement("div");
+  thumb.className = "v2-thumb";
+  const showEmpty = () => {
+    thumb.className = "v2-thumb is-empty";
+    thumb.replaceChildren("READ ↗");
+  };
+  if (hasCover(article)) {
+    const image = document.createElement("img");
+    image.src = article.cover_url;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", showEmpty);
+    thumb.append(image);
+  } else {
+    showEmpty();
+  }
+
+  row.append(time, title, thumb);
+  return row;
 }
 
-function createPosterCard(article) {
-  const card = document.createElement("a");
-  card.className = "home-poster-card";
-  card.href = articleHref(article);
-
-  const kicker = document.createElement("p");
-  kicker.className = "home-poster-kicker";
-  kicker.textContent = `${article.category || "文章"} · ${formatDate(article.published_at)}`;
-
-  const title = document.createElement("h3");
-  title.textContent = article.title;
-
-  const cue = document.createElement("span");
-  cue.className = "home-poster-cue";
-  cue.textContent = "阅读全文 ↗";
-
-  card.append(kicker, title, cue);
-  return card;
-}
-
-function renderEditorial(articles) {
-  const { covers, poster } = pickEditorial(articles);
-  const nodes = [];
-  if (covers[0]) nodes.push(createCoverCard(covers[0], "is-primary"));
-  if (covers[1]) nodes.push(createCoverCard(covers[1], "is-secondary"));
-  if (poster) nodes.push(createPosterCard(poster));
+function renderList(articles) {
+  const nodes = articles.slice(0, 3).map(createArticleRow);
   list.replaceChildren(...nodes);
   if (!nodes.length) {
     note.hidden = false;
@@ -107,7 +80,7 @@ async function load() {
 
   try {
     const articles = await listPublishedArticles(30);
-    renderEditorial(articles);
+    renderList(articles);
   } catch (error) {
     console.error("Failed to load articles", error);
     note.hidden = false;
