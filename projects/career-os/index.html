@@ -15,55 +15,38 @@
       <span>ZHUO LINLING</span>
     </a>
     <nav class="case-nav-actions" aria-label="案例页导航">
-      <a class="case-nav-link" href="../../index.html#projects">← 返回项目实践</a>
+      <a class="case-nav-link" href="../index.html">← 全部项目</a>
     </nav>
   </header>
 
   <section class="case-hero">
     <div class="case-hero-inner">
-      <div class="case-kicker-row">
-        <p class="case-kicker">PRODUCT CASE STUDY · 02 / BUILDING THINGS</p>
-        <p class="case-period">2026.04 – NOW · 70+ COMMITS FULL-STACK MVP</p>
-      </div>
+      <p class="case-kicker">独立产品 · 2026.04–至今</p>
       <h1 class="case-title">
         职引 Career OS
-        <span class="case-title-en">DETERMINISTIC GAP EVALUATION &amp; LLM GROWTH LOOP</span>
       </h1>
-      <p class="case-lead">
-        首期聚焦 <strong>AI 产品经理</strong> 转型的全栈职业成长系统——从多格式简历与目标 JD 解析出发，用「确定性算分晋级 + 分批并行差距评估 + 严苛阈值 RAG 教练 + 每日任务反馈闭环」，把“一刀切”的学习路线改造成按个人真实起点持续推进的行动系统。
-      </p>
+      <p class="case-lead">帮 AI 产品经理转型者看清差距、按天推进的职业成长系统。</p>
 
       <div class="case-meta-grid" aria-label="项目关键信息">
         <div class="case-meta-cell">
-          <span class="case-meta-label">MY ROLE</span>
+          <span class="case-meta-label">我的角色</span>
           <div class="case-meta-val">独立产品定义、胜任力与 RAG 设计、AI 辅助全栈落地</div>
         </div>
         <div class="case-meta-cell">
-          <span class="case-meta-label">TECH STACK</span>
+          <span class="case-meta-label">技术</span>
           <div class="case-meta-val">Next.js 16 · React 19 · TypeScript · SQLite / PostgreSQL · 百炼 Embedding</div>
         </div>
         <div class="case-meta-cell">
-          <span class="case-meta-label">STAGE &amp; SCOPE</span>
+          <span class="case-meta-label">阶段</span>
           <div class="case-meta-val">7 模块完整闭环 MVP · 99 张知识卡片 · 含自动化测试</div>
         </div>
-      </div>
-
-      <div class="case-hero-bar">
-        <div class="case-tags" aria-label="项目标签">
-          <span>CAREER GROWTH</span>
-          <span>COMPETENCY GAP</span>
-          <span>THRESHOLD RAG</span>
-          <span>HALLUCINATION GUARD</span>
-          <span>MULTI-MODEL GATEWAY</span>
-        </div>
-        <span class="case-cta-note">独立全栈项目 · 当前暂不对外开放公网体验与源码入口，本页完整呈现核心机制与工程决策</span>
       </div>
     </div>
   </section>
 
   <main class="case-shell">
     <aside class="case-toc" aria-label="文章目录">
-      <p class="case-toc-label">CONTENTS</p>
+      <p class="case-toc-label">目录</p>
       <ol class="case-toc-list" id="tocList">
         <li><a href="#sec-01" class="is-active"><span>01</span><span>真实转型痛点</span></a></li>
         <li><a href="#sec-02"><span>02</span><span>7 模块产品闭环</span></a></li>
@@ -76,60 +59,47 @@
 
     <article class="case-prose">
       <section class="highlights-card" aria-label="核心成果摘要">
-        <p class="highlights-kicker">KEY HIGHLIGHTS · 核心设计摘要</p>
+        <p class="highlights-kicker">核心亮点</p>
         <ol class="highlights-list">
           <li>
             <span class="highlights-num">01</span>
-            <div><strong>从简历与目标 JD 到每日行动的完整闭环：</strong>打通 PDF / Word / 图片 OCR 简历与 JD 解析、目标定位、能力 Gap 评估、分阶段路线、每日任务（含产出附件提交）及反馈晋级。</div>
+            <div><strong>从简历与目标 JD 到每日行动的完整闭环</strong></div>
           </li>
           <li>
             <span class="highlights-num">02</span>
-            <div><strong>确定性计算与模型生成严格分离：</strong>打分、排序与阶段晋级完全交由确定性算法保证可复现；针对长列表评估“批量退化”问题，通过对照实验改为每批 3–5 项按能力域并行评估，辅以白名单与结构化证据三层防幻觉。</div>
+            <div><strong>确定性计算与模型生成严格分离</strong></div>
           </li>
           <li>
             <span class="highlights-num">03</span>
-            <div><strong>宁可拒答也不硬凑的 RAG 与生产级配额网关：</strong>基于 99 张 AI PM 知识卡与百炼 512 维向量构建带余弦阈值硬截断的职业教练；自建网关支持默认 DeepSeek 与多厂商加密 BYOK、游客/注册双轨配额及 IP 限流。</div>
+            <div><strong>宁可拒答也不硬凑的 RAG 与生产级配额网关</strong></div>
           </li>
         </ol>
       </section>
 
       <section class="case-section" id="sec-01">
-        <p class="sec-index">01 / PROBLEM DEFINITION</p>
+        <p class="sec-index">01</p>
         <h2>转型学 AI 产品经理时，最缺的不是资料清单，而是“基于我现有背景还差多远”</h2>
-        <p>
-          这个项目直接源于我自己转向 AI 产品经理过程中的真实困扰：市面上的转型教程和技能树大多是“一刀切”的标准课表——不管你原本做过三年传统业务 PM、运营还是应届生，拿到的都是同一张从 Python 读到微调的庞大书单。真正在准备求职的人，每天卡住的其实是三个更具体的问题：
-        </p>
-
+        <p>这个项目直接源于我自己转向 AI 产品经理过程中的真实困扰：市面上的转型教程和技能树大多是“一刀切”的标准课表——不管你原本做过三年传统业务 PM、运营还是应届生，拿到的都是同一张从 Python 读到微调的庞大书单。</p>
         <div class="insight-grid">
           <div class="insight-card">
             <span>PAIN 01</span>
             <h4>不知道该学到什么深度</h4>
-            <p>知识模块庞杂，缺少目标岗位 JD 与个人既有经验的逐项对照，分不清哪些能力已有迁移基础、哪些才是致命短板。</p>
           </div>
           <div class="insight-card">
             <span>PAIN 02</span>
             <h4>不知道还要准备多久</h4>
-            <p>只有静态路线图而没有阶段周期与晋级标尺，学了两周很容易陷入“好像看了很多文章，但不知道离能投简历还有多远”的焦虑。</p>
           </div>
           <div class="insight-card">
             <span>PAIN 03</span>
             <h4>一次性问答无法沉淀进度</h4>
-            <p>把简历丢给通用聊天框问完建议就断了上下文，今天做完的练习产出无法回流更新能力账本，也推不出明天的下一步动作。</p>
           </div>
         </div>
-
-        <p>
-          因此，我将「职引 Career OS」首期场景严格收敛在自己最熟悉的 <strong>AI 产品经理岗位</strong>：不做泛泛而谈的通用鸡汤助手，而是以用户的真实简历和目标 JD 为输入起点，构建一套能算清差距、拆出每日任务、并随产出反馈持续推进的职业成长系统。
-        </p>
       </section>
 
       <section class="case-section" id="sec-02">
-        <p class="sec-index">02 / PRODUCT CLOSED LOOP</p>
+        <p class="sec-index">02</p>
         <h2>7 大模块咬合运转：让每一次任务产出都能推动阶段晋级</h2>
-        <p>
-          围绕“看清差距 → 拆解路径 → 每日推进 → 反馈晋级”的主线，当前 MVP 已在全栈层面完整跑通 7 个核心业务模块：支持上传 <code>.pdf</code>、<code>.doc/.docx</code> 及图片（<code>tesseract.js</code> OCR）格式的个人简历并解析目标岗位 JD，依次完成<strong>职业目标分析</strong>、<strong>胜任力差距分析</strong>与<strong>分阶段成长路线规划</strong>；进入执行期后，系统生成<strong>每日可执行任务</strong>（注册用户可上传任务产出附件留存证据），根据完成反馈复评能力成长并裁决是否进入下一阶段，全程辅以融合知识库的<strong>职业教练</strong>与灵活的<strong>多模型设置</strong>。
-        </p>
-
+        <p>围绕“看清差距 → 拆解路径 → 每日推进 → 反馈晋级”的主线，当前 MVP 已在全栈层面完整跑通 7 个核心业务模块：支持上传 <code>.pdf</code>、<code>.doc/.docx</code> 及图片（<code>tesseract.js</code> OCR）格式的个人简历并解析目标岗位 JD，依次完成<strong>职业目标分析</strong>、<strong>胜任力差距分析</strong>与<strong>分阶段成长路线规划</strong>；进入执行期后，系统生成<strong>每日可执行任务</strong>（注册用户可上传任务产出附件留存证据），根据完成反馈复评能力成长并裁决是否进入下一阶段，全程辅以融合知识库的<strong>职业教练</strong>与灵活的<strong>多模型设置</strong>。</p>
         <figure class="case-figure">
           <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/01-system-architecture.svg" data-zoom-cap="图 1｜职引 Career OS 系统架构：上层个性化成长闭环与下层确定性评估、RAG 及风控底座">
             <img src="../../assets/projects/career-os/01-system-architecture.svg" alt="职引 Career OS 系统双层架构图" loading="lazy">
@@ -139,7 +109,6 @@
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
         </figure>
-
         <figure class="case-figure">
           <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/02-live-home.png" data-zoom-cap="图 2｜Career OS 线上入口：清晰的四阶段成长主线与个人成长档案保存">
             <img src="../../assets/projects/career-os/02-live-home.png" alt="Career OS 线上入口界面截图" loading="lazy">
@@ -152,17 +121,14 @@
       </section>
 
       <section class="case-section" id="sec-03">
-        <p class="sec-index">03 / EVALUATION &amp; HALLUCINATION GOVERNANCE</p>
+        <p class="sec-index">03</p>
         <h2>关键工程决策：为什么不能把能力评估直接丢给一段大 Prompt？</h2>
-        <p>
-          在真实开发过程中，如果把“读简历、打分、排优先级、判晋级”一股脑交给大模型自由生成，系统很快就会暴露评分前后漂移、长列表漏判与自造能力名词三大顽疾。为此，我在迭代中落下了三项核心工程约束：
-        </p>
+        <p>在真实开发过程中，如果把“读简历、打分、排优先级、判晋级”一股脑交给大模型自由生成，系统很快就会暴露评分前后漂移、长列表漏判与自造能力名词三大顽疾。</p>
         <ul class="case-points">
-          <li><strong>确定性计算与模型生成严格分离：</strong>能力分值计算、短板优先级排序、阶段晋级门槛判定全部由确定性算法完成，保证同一份输入在任何时候重跑结论稳定可复现；LLM 仅负责提取解释性文本与生成具体练习任务。</li>
-          <li><strong>对照实验驱动的分批并行评估：</strong>早期尝试单次请求评估全部胜任力项时，模型出现了明显的<strong>批量退化</strong>（将原本简历中有迹可循的经历大面积误判为“无证据”）。经对照实验验证后，重构为按能力域每批 3–5 项并行评估，显著恢复了单批证据提取的准确度。</li>
-          <li><strong>三层幻觉治理防线：</strong>① <strong>能力字典白名单</strong>锁定模型输出边界，严禁自造评估维度；② <strong>结构化证据裁决</strong>——某项能力是否标记为“无法评估”仅依据结构化证据字段裁决，不受模型总结陈词的模糊语气干扰；③ <strong>JSON 结构强校验</strong>与异常降级兜底，防止格式崩坏阻断主流程。</li>
+          <li><strong>确定性计算与模型生成严格分离</strong></li>
+          <li><strong>对照实验驱动的分批并行评估</strong></li>
+          <li><strong>三层幻觉治理防线</strong></li>
         </ul>
-
         <figure class="case-figure">
           <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/03-engineering-decisions.svg" data-zoom-cap="图 3｜开发实测中演进出的三项关键工程取舍：确定性分离、分批防退化与拒答保护">
             <img src="../../assets/projects/career-os/03-engineering-decisions.svg" alt="Career OS 三项关键 AI 工程设计取舍对比图" loading="lazy">
@@ -175,30 +141,25 @@
       </section>
 
       <section class="case-section" id="sec-04">
-        <p class="sec-index">04 / RESTRAINED RAG COACH</p>
+        <p class="sec-index">04</p>
         <h2>融合 RAG 的职业教练：宁可直说“知识库未覆盖”，也不编造面试概念</h2>
-        <p>
-          针对转型者在做每日任务时随时冒出的概念追问，系统内置了多轮对话职业教练。但求职准备场景容错率极低——一旦 AI 把似是而非的二手概念硬凑成标准答案，用户就可能把错误认知直接带进面试现场。因此在 RAG 链路设计上，我把“克制与诚实”放在了覆盖率前面：
-        </p>
+        <p>针对转型者在做每日任务时随时冒出的概念追问，系统内置了多轮对话职业教练。</p>
         <ul class="case-points">
-          <li><strong>99 张精选知识卡片向量化：</strong>围绕 AI 产品经理核心知识域沉淀 99 张结构化知识卡片，采用阿里云百炼 <code>text-embedding-v4</code>（512 维）构建向量索引，并在建库与查询两端强制校验同一 Embedding 模型与维度，杜绝索引错配。</li>
-          <li><strong>余弦相似度阈值硬截断：</strong>Top-K 召回后增加严格的相似度下限过滤——低于阈值的候选片段直接丢弃，绝不为了“显得有依据”而把弱相关卡片强塞进上下文。</li>
-          <li><strong>引用来源强校验与显式拒答：</strong>生成回答仅允许基于有效命中片段并校验引用归属；当问题超出 99 张卡片范围未命中时，直接向用户明确提示当前知识库尚未覆盖该主题。</li>
+          <li><strong>99 张精选知识卡片向量化</strong></li>
+          <li><strong>余弦相似度阈值硬截断</strong></li>
+          <li><strong>引用来源强校验与显式拒答</strong></li>
         </ul>
       </section>
 
       <section class="case-section" id="sec-05">
-        <p class="sec-index">05 / MULTI-MODEL GATEWAY &amp; COST GUARDRAILS</p>
+        <p class="sec-index">05</p>
         <h2>自建多模型网关：平衡零门槛体验、BYOK 自由度与公网防刷风控</h2>
-        <p>
-          为了让访客打开网页就能直接跑通主流程，同时避免公网暴露导致 API 账单与存储失控，后端围绕模型调用、身份权限与附件生命周期做了完整的生产级加固：
-        </p>
+        <p>为了让访客打开网页就能直接跑通主流程，同时避免公网暴露导致 API 账单与存储失控，后端围绕模型调用、身份权限与附件生命周期做了完整的生产级加固：</p>
         <ul class="case-points">
-          <li><strong>默认 DeepSeek + 多厂商加密 BYOK：</strong>开箱默认走平台配置的 DeepSeek 接口；重度使用或偏好特定模型的用户，可在设置中自填 OpenAI、Gemini、智谱 GLM、MiniMax、OpenRouter 等供应商 API Key（服务端加密存储）。</li>
-          <li><strong>游客 / 注册双轨配额与分层限流：</strong>自建 AI 网关统一托管每日调用配额、Token 预算与用量统计；对登录、注册、AI 推理、附件上传分别设置独立限流策略，并对未登录游客叠加 IP 级限速与禁传附件限制。</li>
-          <li><strong>双存储兼容与数据主权：</strong>底层采用 SQLite（<code>better-sqlite3</code>）轻量起步并支持平滑切换至 PostgreSQL（含迁移脚本），配套 180 天过期附件自动清理脚本、个人成长数据导出及核心路线规划自动化单测（<code>node --test</code>）。</li>
+          <li><strong>默认 DeepSeek + 多厂商加密 BYOK</strong></li>
+          <li><strong>游客 / 注册双轨配额与分层限流</strong></li>
+          <li><strong>双存储兼容与数据主权</strong></li>
         </ul>
-
         <figure class="case-figure">
           <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/04-rag-and-gateway.svg" data-zoom-cap="图 4｜99 张知识卡片阈值 RAG 检索护栏（左）与自建多模型配额安全网关（右）">
             <img src="../../assets/projects/career-os/04-rag-and-gateway.svg" alt="Career OS RAG 护栏与多模型网关示意图" loading="lazy">
@@ -211,27 +172,20 @@
       </section>
 
       <section class="case-section" id="sec-06">
-        <p class="sec-index">06 / BOUNDARY &amp; ROADMAP</p>
+        <p class="sec-index">06</p>
         <h2>诚实交代当前边界：先把确定性闭环做扎实，再走向自主 Agent</h2>
-        <p>
-          复盘整个构建过程，我刻意没有在一开始就追求炫技式的“全自动多 Agent 编排”——在胜任力标尺、证据判定与评估稳定性还没立住之前，盲目引入过多自主规划只会放大幻觉与成本。当前版本先用<strong>确定性状态机 + 受控 LLM 生成 + 阈值 RAG</strong>把 AI 产品经理单一岗位的成长闭环做稳，再按验证节奏逐步向外演进：
-        </p>
-
+        <p>复盘整个构建过程，我刻意没有在一开始就追求炫技式的“全自动多 Agent 编排”——在胜任力标尺、证据判定与评估稳定性还没立住之前，盲目引入过多自主规划只会放大幻觉与成本。</p>
         <div class="roadmap-grid">
           <div class="roadmap-item">
             <strong>01 · 跨周期长期学习记忆</strong>
-            <p>在当前结构化任务反馈基础上引入长期记忆层，持续沉淀用户的思维卡点、高频错题与阶段性认知变化轨迹。</p>
           </div>
           <div class="roadmap-item">
             <strong>02 · 动态自主任务规划（Agent 化）</strong>
-            <p>当基础评估与数据闭环足够扎实后，让系统能根据用户连续几天的完成质量自主重排复习节奏与实战拆解难度。</p>
           </div>
           <div class="roadmap-item">
             <strong>03 · 多目标岗位胜任力扩展</strong>
-            <p>复用“胜任力白名单 + 分批评估 + 领域知识卡”底座，从 AI 产品经理横向拓展至更多垂类产品与复合业务岗位。</p>
           </div>
         </div>
-
         <div class="case-bottom-nav">
           <a class="case-bottom-back" href="../../index.html#projects">← 返回全部项目 · BUILDING THINGS</a>
         </div>

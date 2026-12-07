@@ -719,3 +719,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
     display: none;
   }
 }
+
+/* ===== Simplified case layout (matches homepage v2) ===== */
+.case-hero { background: var(--paper, #f8f8f4); border-bottom: 0; }
+.case-hero-inner { padding-top: clamp(48px, 6vw, 88px); padding-bottom: 32px; border-top: 0; }
+.case-kicker { margin: 0 0 16px; color: #7564c6; font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+.case-title { margin: 0; font-size: clamp(36px, 4.6vw, 64px); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
+.case-lead { margin: 16px 0 0; max-width: 32em; color: rgba(17,18,24,.66); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.7; }
+.case-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; padding: 24px 0; border: 0; border-top: 1px solid #111218; border-bottom: 1px solid rgba(17,18,24,.14); background: transparent; }
+.case-meta-cell { padding: 0; border: 0; background: transparent; }
+.case-meta-label { margin-bottom: 8px; color: rgba(17,18,24,.5); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.case-meta-val { color: #111218; font-size: 14px; font-weight: 500; line-height: 1.6; }
+.case-hero-bar { margin-top: 24px; }
+.case-toc-label { letter-spacing: .06em; }
+.highlights-card { padding: 0; color: #111218; background: transparent; border: 0; box-shadow: none; }
+.highlights-kicker { margin: 0 0 16px; color: rgba(17,18,24,.5); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.highlights-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; }
+.highlights-list li { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 0; border-radius: 16px; background: #ece9f6; }
+.highlights-num { color: #7564c6; }
+.highlights-list strong { color: #111218; font-size: 16px; font-weight: 700; line-height: 1.5; }
+.sec-index { color: #7564c6; letter-spacing: .06em; }
+@media (max-width: 860px) {
+  .case-meta-grid, .highlights-list { grid-template-columns: 1fr; gap: 16px; }
+}
+.case-shell { padding-top: 32px; }

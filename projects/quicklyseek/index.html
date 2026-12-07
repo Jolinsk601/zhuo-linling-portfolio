@@ -15,48 +15,35 @@
       <span>ZHUO LINLING</span>
     </a>
     <nav class="case-nav-actions" aria-label="案例页导航">
-      <a class="case-nav-link" href="../../index.html#projects">← 返回项目实践</a>
+      <a class="case-nav-link" href="../index.html">← 全部项目</a>
       <a class="case-nav-pill" href="https://github.com/Jolinsk601/quicklyseek" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 ↗</a>
     </nav>
   </header>
 
   <section class="case-hero">
     <div class="case-hero-inner">
-      <div class="case-kicker-row">
-        <p class="case-kicker">OPEN-SOURCE SKILL · 05 / BUILDING THINGS</p>
-        <p class="case-period">2026.12 · V2.0 MIT OPEN SOURCE</p>
-      </div>
+      <p class="case-kicker">小产品 · 开源 · 2026.12</p>
       <h1 class="case-title">
         quicklyseek
-        <span class="case-title-en">BUDGETED INDUSTRY RESEARCH &amp; FILING VERIFICATION SKILL</span>
       </h1>
-      <p class="case-lead">
-        一个遵循 <strong>Agent Skills 开放标准</strong> 的轻量级行业研究与求职核查协议——不堆砌重型网页外壳，只用一套「P0/P1 检索预算熔断 + 多市场一手财报四态核对表 + 后置面试提纲与避坑清单」规则，治好大模型研究陌生行业时张口胡编精确数字与无限发散的通病。
-      </p>
+      <p class="case-lead">让 AI 做行业研究时，每个数字都能核对来源、不再胡编。</p>
 
       <div class="case-meta-grid" aria-label="项目关键信息">
         <div class="case-meta-cell">
-          <span class="case-meta-label">MY ROLE</span>
+          <span class="case-meta-label">我的角色</span>
           <div class="case-meta-val">独立规则设计、检索预算机制与多地区披露路由迭代</div>
         </div>
         <div class="case-meta-cell">
-          <span class="case-meta-label">PROTOCOL &amp; COMPATIBILITY</span>
+          <span class="case-meta-label">协议与兼容</span>
           <div class="case-meta-val">Agent Skills 开放规范 · 兼容 Codex / Claude Code / Cursor</div>
         </div>
         <div class="case-meta-cell">
-          <span class="case-meta-label">STAGE &amp; SCOPE</span>
+          <span class="case-meta-label">阶段</span>
           <div class="case-meta-val">v2.0 双语开源（MIT） · 覆盖中/港/新/美/欧披露源</div>
         </div>
       </div>
 
       <div class="case-hero-bar">
-        <div class="case-tags" aria-label="项目标签">
-          <span>AGENT SKILLS</span>
-          <span>FACT VERIFICATION</span>
-          <span>SEARCH BUDGET</span>
-          <span>GLOBAL FILINGS</span>
-          <span>OPEN SOURCE</span>
-        </div>
         <div class="case-cta-group">
           <a class="case-btn-primary" href="https://github.com/Jolinsk601/quicklyseek" target="_blank" rel="noopener noreferrer">
             <span>查看 GitHub 源码与实测样例</span>
@@ -70,7 +57,7 @@
 
   <main class="case-shell">
     <aside class="case-toc" aria-label="文章目录">
-      <p class="case-toc-label">CONTENTS</p>
+      <p class="case-toc-label">目录</p>
       <ol class="case-toc-list" id="tocList">
         <li><a href="#sec-01" class="is-active"><span>01</span><span>问题与形态判断</span></a></li>
         <li><a href="#sec-02"><span>02</span><span>三步受控协议</span></a></li>
@@ -82,65 +69,52 @@
 
     <article class="case-prose">
       <section class="highlights-card" aria-label="核心成果摘要">
-        <p class="highlights-kicker">KEY HIGHLIGHTS · 核心设计摘要</p>
+        <p class="highlights-kicker">核心亮点</p>
         <ol class="highlights-list">
           <li>
             <span class="highlights-num">01</span>
-            <div><strong>先有核实清单，再准开口写话术：</strong>强制将“对公告核数字”独立为第二步，所有关键数字必须标注统计时期并打上<code>已核对 / 未核对 / 来源矛盾 / 未披露</code>四态标签，杜绝把错误估算带进面试。</div>
+            <div><strong>先有核实清单，再准开口写话术</strong></div>
           </li>
           <li>
             <span class="highlights-num">02</span>
-            <div><strong>P0–P2 分级与硬性检索预算（v2.0）：</strong>检索前先排定信息优先级，内置快速（12 次）、标准（25 次）、深度（40 次）三档硬上限与单事实 3 次熔断机制，防止代理陷入无限搜索黑洞。</div>
+            <div><strong>P0–P2 分级与硬性检索预算（v2.0）</strong></div>
           </li>
           <li>
             <span class="highlights-num">03</span>
-            <div><strong>刻意不做成重型 App 的克制选择：</strong>采用遵循开放标准的纯 Markdown 协议包（含全球主要资本市场披露源路由），零部署成本直接嵌入日常高频使用的 AI 工具链。</div>
+            <div><strong>刻意不做成重型 App 的克制选择</strong></div>
           </li>
         </ol>
       </section>
 
       <section class="case-section" id="sec-01">
-        <p class="sec-index">01 / PROBLEM &amp; FORM FACTOR</p>
+        <p class="sec-index">01</p>
         <h2>大模型最擅长“把二手估算写成精确小数”，而求职调研恰恰最怕这件事</h2>
-        <p>
-          跨行业看机会或快速摸底陌生赛道时，直接向通用大模型提问往往会踩中三个隐蔽的坑：一是营收占比张口就来（把第三方模糊猜测写成精确到小数点后一位的百分比）；二是官方财报与自媒体口径混为一谈且无从回溯；三是不管用户只问行业还是准备面试，模型总想讨好式地脑补岗位画像甚至硬塞一套“职业规划”。
-        </p>
-
+        <p>跨行业看机会或快速摸底陌生赛道时，直接向通用大模型提问往往会踩中三个隐蔽的坑：一是营收占比张口就来（把第三方模糊猜测写成精确到小数点后一位的百分比）；二是官方财报与自媒体口径混为一谈且无从回溯；三是不管用户只问行业还是准备面试，模型总想讨好式地脑补岗位画像甚至硬塞一套“职业规划”。</p>
         <div class="insight-grid">
           <div class="insight-card">
             <span>PAIN 01</span>
             <h4>伪精确数字幻觉</h4>
-            <p>未披露的业务分部被模型自信估算成精确百分比，一旦在业务面引用极易当场露怯。</p>
           </div>
           <div class="insight-card">
             <span>PAIN 02</span>
             <h4>深度研究无限发散</h4>
-            <p>缺少检索预算约束时，Agent 容易在外围八卦或失效 PDF 上空耗大量轮次却漏掉核心财报。</p>
           </div>
           <div class="insight-card">
             <span>PAIN 03</span>
             <h4>重工具外壳反成负担</h4>
-            <p>为了固定一套核查纪律专门搭一套前后端网页，最终往往变成连自己都懒得打开的低频孤岛。</p>
           </div>
         </div>
-
-        <p>
-          这也是为什么在有了全栈项目「职引 Career OS」之后，面对行业速调这个高频切口，我做出了完全相反的产品形态判断：<strong>克制住“再做一个独立网站”的冲动，把它收敛为一个即插即用的开源 Agent Skill。</strong>
-        </p>
       </section>
 
       <section class="case-section" id="sec-02">
-        <p class="sec-index">02 / SEQUENTIAL PROTOCOL</p>
+        <p class="sec-index">02</p>
         <h2>把“要求诚实”改造成“强制填表与按输入停笔”</h2>
-        <p>
-          在提示词里反复叮嘱“请确保数据真实”几乎无效；真正管用的是改写信息生产的先后工序与输出契约。<code>quicklyseek</code> 将整个调研锁死为不可跳步的三段式流水线，并根据用户给出的输入条件自动决定停在哪一步：
-        </p>
+        <p>在提示词里反复叮嘱“请确保数据真实”几乎无效；真正管用的是改写信息生产的先后工序与输出契约。</p>
         <ul class="case-points">
-          <li><strong>按输入精准停笔：</strong>若用户只提供行业名称，跑完「第一步：八维事实版图」与「第二步：关键数字核对表」立即收尾，绝不画蛇添足硬凑面试提纲；若未提供个人经历，则自动跳过“经历连接”模块，严禁替用户编造履历。</li>
-          <li><strong>数据打架不和稀泥：</strong>当不同媒体对非上市公司的估算存在分歧，或媒体转述与招股书原文出现量级冲突时，规则严禁自行取平均值抹平，必须并列摆进表格交由人来判断。</li>
-          <li><strong>独立输出“避坑清单”：</strong>第三步面试提纲必须与客观事实版图分离输出，并专门单列一节「面试里不要说死的点」，把宣传口径与未核实预测提前标红。</li>
+          <li><strong>按输入精准停笔</strong></li>
+          <li><strong>数据打架不和稀泥</strong></li>
+          <li><strong>独立输出“避坑清单”</strong></li>
         </ul>
-
         <figure class="case-figure">
           <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/quicklyseek/01-skill-architecture.svg" data-zoom-cap="图 1｜quicklyseek v2.0 协议架构：顺序强约束三步流水线与检索预算、全球披露路由底座">
             <img src="../../assets/projects/quicklyseek/01-skill-architecture.svg" alt="quicklyseek v2.0 工作流与核心约束架构图" loading="lazy">
@@ -153,24 +127,19 @@
       </section>
 
       <section class="case-section" id="sec-03">
-        <p class="sec-index">03 / V2.0 SEARCH BUDGET &amp; GLOBAL ROUTING</p>
+        <p class="sec-index">03</p>
         <h2>v2.0 迭代：引入硬性检索预算与跨市场官方披露源路由</h2>
-        <p>
-          在首版跑通国内公司案例后，我将指令底层重构为中英双语兼容的 <strong>v2.0 版本</strong>，重点补齐了 Agent 实际运行时的资源失控与跨国信源差异两大短板：
-        </p>
+        <p>在首版跑通国内公司案例后，我将指令底层重构为中英双语兼容的 <strong>v2.0 版本</strong>，重点补齐了 Agent 实际运行时的资源失控与跨国信源差异两大短板：</p>
         <ul class="case-points">
-          <li><strong>检索前 P0 / P1 / P2 分级与三档预算硬上限：</strong>要求代理在发起第一次搜索前先列研究计划（公司怎么赚钱、最新营收与竞品归入 P0 必查，传闻八卦直接 Skip）；默认标准模式总预算锁死 <strong>25 次检索/抓取</strong>（快速 12 次 / 深度 40 次，失败抓取同样计费），单个事实最多尝试 3 次未果即标“未找到来源”，并在文末如实汇报预算消耗（如 <code>23 / 25</code>）。</li>
-          <li><strong>分地区一手监管披露路由（<code>references/regions.md</code>）：</strong>针对不同上市与求职地区匹配对应的一手权威渠道——中国内地查巨潮资讯网与交易所公告，中国香港查披露易（HKEXnews），美国查 SEC EDGAR（10-K / 10-Q / 20-F），欧洲查英国 FCA、Companies House 及荷兰 KvK 等官方注册处；海外岗位另附当地面试风格、签证与薪资透明法规提示。</li>
+          <li><strong>检索前 P0 / P1 / P2 分级与三档预算硬上限</strong></li>
+          <li><strong>分地区一手监管披露路由（<code>references/regions.md</code>）</strong></li>
         </ul>
       </section>
 
       <section class="case-section" id="sec-04">
-        <p class="sec-index">04 / REAL VERIFICATION SAMPLE</p>
+        <p class="sec-index">04</p>
         <h2>实测切片：当目标是非上市巨头时，核对表如何守住事实边界？</h2>
-        <p>
-          在开源仓库随附的「字节跳动 · AIGC 智能产品经理（商业化）」完整实测输出中，面对“目标公司未上市无财报、而外围竞品均已上市”的典型复杂场景，<code>quicklyseek</code> 自动将腾讯、百度、快手、阿里的季度营销收入回溯至官方业绩新闻稿（标为<code>已核对</code>），将字节自身的媒体估算分歧并列标为<code>来源矛盾</code>，并将网传无出处的“AIGC 营销渗透率超 90%”直接拦截在<code>未披露（不要引用）</code>一栏：
-        </p>
-
+        <p>在开源仓库随附的「字节跳动 · AIGC 智能产品经理（商业化）」完整实测输出中，面对“目标公司未上市无财报、而外围竞品均已上市”的典型复杂场景，<code>quicklyseek</code> 自动将腾讯、百度、快手、阿里的季度营销收入回溯至官方业绩新闻稿（标为<code>已核对</code>），将字节自身的媒体估算分歧并列标为<code>来源矛盾</code>，并将网传无出处的“AIGC 营销渗透率超 90%”直接拦截在<code>未披露（不要引用）</code>一栏：</p>
         <figure class="case-figure">
           <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/quicklyseek/02-bytedance-audit-board.svg" data-zoom-cap="图 2｜开源仓库实测样例节选：上市竞品财报核实、非上市估算分歧并列与无出处话术拦截">
             <img src="../../assets/projects/quicklyseek/02-bytedance-audit-board.svg" alt="quicklyseek 字节跳动 AIGC 岗位实测核对表切片" loading="lazy">
@@ -183,13 +152,12 @@
       </section>
 
       <section class="case-section" id="sec-05">
-        <p class="sec-index">05 / RETROSPECTIVE</p>
+        <p class="sec-index">05</p>
         <h2>产品复盘：用最轻的规则协议，固化最关键的人机分工</h2>
         <ul class="case-points">
-          <li><strong>清楚不知道什么，比显得无所不知更重要：</strong>在求职与商业研究场景里，帮用户标出“哪句话没有一手依据、面试千万别说死”，往往比多生成两千字漂亮话更有实战价值。</li>
-          <li><strong>工具负责守纪律，人负责做最终判断：</strong>遇到反爬拦截的招股书 PDF、口径悬殊的机构研报或仅有二手报道的私募公司时，Skill 的职责是把证据成色摊在明面上，把最终采信权稳稳交还给人。</li>
+          <li><strong>清楚不知道什么，比显得无所不知更重要</strong></li>
+          <li><strong>工具负责守纪律，人负责做最终判断</strong></li>
         </ul>
-
         <div class="case-bottom-nav">
           <a class="case-bottom-back" href="../../index.html#projects">← 返回全部项目 · BUILDING THINGS</a>
           <a class="case-btn-primary" href="https://github.com/Jolinsk601/quicklyseek" target="_blank" rel="noopener noreferrer">
