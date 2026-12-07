@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-
 .listing-kicker { margin: 0 0 16px; color: rgba(17,18,24,.5); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
 .listing-title { margin: 0; font-size: clamp(36px, 4.6vw, 68px); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
 .listing-title span { color: rgba(17,18,24,.3); }
-.listing-desc { margin: 0; max-width: 24em; color: rgba(17,18,24,.66); font-size: 15px; line-height: 1.75; }
+.listing-desc { margin: 0; max-width: 30em; text-wrap: pretty; color: rgba(17,18,24,.66); font-size: 15px; line-height: 1.75; }
 .listing-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 24px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out; }
 .listing-back:hover { color: #fff; background: var(--violet); border-color: var(--violet); }
 
