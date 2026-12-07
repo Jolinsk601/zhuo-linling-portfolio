@@ -66,7 +66,12 @@ async function renderArticle(article) {
   header.append(meta, title);
   if (article.excerpt) header.append(excerpt);
 
-  const nodes = [header];
+  const back = document.createElement("a");
+  back.className = "article-back";
+  back.href = "./";
+  back.textContent = "← 返回文章列表";
+
+  const nodes = [back, header];
   if (article.cover_url) {
     const coverRegion = document.createElement("div");
     coverRegion.className = "article-cover-region";
@@ -85,6 +90,12 @@ async function renderArticle(article) {
   body.innerHTML = await sanitizeHtml(article.body_html);
   bodyRegion.append(body);
   nodes.push(bodyRegion);
+
+  const footerBack = document.createElement("a");
+  footerBack.className = "article-back-bottom";
+  footerBack.href = "./";
+  footerBack.textContent = "← 返回全部文章";
+  nodes.push(footerBack);
   detail.replaceChildren(...nodes);
 }
 

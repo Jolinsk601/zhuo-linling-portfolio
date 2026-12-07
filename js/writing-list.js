@@ -125,7 +125,7 @@ function createArticleCard(article, index = 0) {
   readBtn.textContent = "阅读全文";
   footer.append(readBtn);
 
-  if (tagItems.length) {
+  if (false && tagItems.length) {
     const tagsWrap = document.createElement("div");
     tagsWrap.className = "feed-tags";
     tagItems.forEach((t) => {
