@@ -807,3 +807,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .writing-hero { max-width: none; margin: 0 0 32px; }
 .article-back, .article-back-bottom { width: fit-content; }
 .article-detail > .article-back, .article-detail > .article-back-bottom { display: flex; margin-left: max(0px, calc((100% - 780px) / 2)); }
+
+/* Admin: published / draft tabs */
+.admin-tabs { display: flex; gap: 24px; margin-top: 24px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.admin-tab { position: relative; padding: 0 0 12px; border: 0; color: rgba(255,255,255,.54); background: transparent; font-size: 14px; font-weight: 700; cursor: pointer; transition: color 150ms ease-out; }
+.admin-tab em { margin-left: 4px; font-style: normal; font-size: 12px; opacity: .7; }
+.admin-tab:hover { color: rgba(255,255,255,.86); }
+.admin-tab.is-active { color: #fff; }
+.admin-tab.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #c9ff3d; }
+.admin-tabs + .admin-article-list { margin-top: 0; }
+.admin-tabs + .admin-article-list .admin-article-item:first-child { border-top: 0; }
+.admin-list-empty { margin: 0; padding: 24px 0; color: rgba(255,255,255,.54); font-size: 13px; }

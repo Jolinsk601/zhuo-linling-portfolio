@@ -50,6 +50,10 @@
     <section class="admin-layout hidden" id="dashboard">
       <aside class="admin-panel article-manager">
         <div class="manager-head"><h2>文章</h2><button class="admin-button" id="newArticleButton" type="button">新建</button></div>
+        <div class="admin-tabs" role="tablist" aria-label="文章状态">
+          <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-tab="published">已发布 <em id="publishedCount">0</em></button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" data-tab="draft">草稿箱 <em id="draftCount">0</em></button>
+        </div>
         <div class="admin-article-list" id="adminArticleList"></div>
       </aside>
 
@@ -105,6 +109,6 @@
       </section>
     </section>
   </main>
-  <script type="module" src="../js/admin.js?v=20261206"></script>
+  <script type="module" src="../js/admin.js?v=20261207b"></script>
 </body>
 </html>

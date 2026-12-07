@@ -169,23 +169,61 @@ function loadEditor(article) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+let activeTab = "published";
+
+function sortTime(article, key) {
+  const t = new Date(article[key] || article.created_at || 0).getTime();
+  return Number.isNaN(t) ? 0 : t;
+}
+
 function renderArticleList() {
-  const nodes = articles.map((article) => {
+  const published = articles
+    .filter((a) => a.status === "published")
+    .sort((a, b) => sortTime(b, "published_at") - sortTime(a, "published_at"));
+  const drafts = articles
+    .filter((a) => a.status !== "published")
+    .sort((a, b) => sortTime(b, "created_at") - sortTime(a, "created_at"));
+  const publishedCount = document.querySelector("#publishedCount");
+  const draftCount = document.querySelector("#draftCount");
+  if (publishedCount) publishedCount.textContent = published.length;
+  if (draftCount) draftCount.textContent = drafts.length;
+  const list = activeTab === "published" ? published : drafts;
+  const nodes = list.map((article) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "admin-article-item";
     const title = document.createElement("strong");
     title.textContent = article.title;
     const meta = document.createElement("span");
-    meta.textContent = `${article.status === "published" ? "已发布" : "草稿"} · ${formatDate(article.published_at)}`;
+    meta.textContent = article.status === "published"
+      ? `发布于 ${formatDate(article.published_at)}`
+      : `添加于 ${formatDate(article.created_at)}`;
     button.append(title, meta);
     button.addEventListener("click", () => {
       if (confirmDiscardChanges()) loadEditor(article);
     });
     return button;
   });
+  if (!nodes.length) {
+    const empty = document.createElement("p");
+    empty.className = "admin-list-empty";
+    empty.textContent = activeTab === "published" ? "还没有已发布的文章。" : "草稿箱是空的。";
+    nodes.push(empty);
+  }
   elements.articleList.replaceChildren(...nodes);
 }
+
+document.querySelectorAll(".admin-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    activeTab = tab.dataset.tab;
+    document.querySelectorAll(".admin-tab").forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    renderArticleList();
+  });
+});
 
 async function refreshArticles() {
   articles = await listAdminArticles();
