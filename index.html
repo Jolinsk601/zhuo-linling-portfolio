@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#C8CBE0">
   <meta name="description" content="卓琳凌的个人网站：探索 AI、产品、商业与自我，把好奇心转化为真实的产品。">
   <title>卓琳凌 · The Explorer</title>
+  <link rel="preload" href="assets/hero-character-still.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/hero-character-v2.mp4" as="video" type="video/mp4" media="(min-width: 900px) and (pointer: fine)">
   <style>
     :root {
       --periwinkle: #c8cbe0;
@@ -180,8 +182,8 @@
 
     .character-stage canvas { opacity: 0; transition: opacity 300ms ease; }
     .character-stage.is-ready canvas { opacity: 1; }
+    .character-fallback { opacity: 1; transition: opacity 300ms ease; }
     .character-stage.is-ready .character-fallback { opacity: 0; }
-    .character-fallback { opacity: 0.12; mix-blend-mode: multiply; transition: opacity 200ms ease; }
     .source-video { position: fixed; width: 2px; height: 2px; left: -10px; bottom: -10px; opacity: 0; pointer-events: none; }
 
     .positioning {
@@ -523,9 +525,9 @@
       <h1 class="wordmark" id="hero-title">ZHUO LINLING</h1>
 
       <div class="character-stage" id="characterStage" aria-label="动态 3D 潮玩女孩形象">
-        <img class="character-fallback" src="assets/hero-character-22533-poster.png" alt="" aria-hidden="true">
+        <img class="character-fallback" src="assets/hero-character-still.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
         <canvas id="characterCanvas" aria-hidden="true"></canvas>
-        <video class="source-video" id="characterVideo" src="assets/hero-character-22533.mp4" poster="assets/hero-character-22533-poster.png" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <video class="source-video" id="characterVideo" src="assets/hero-character-v2.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       </div>
 
       <div class="positioning">
@@ -662,6 +664,20 @@
       const canvas = document.getElementById('characterCanvas');
       const stage = document.getElementById('characterStage');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      // Phones and Safari: keep the clean still image, skip the video entirely.
+      const ua = navigator.userAgent;
+      const isPhone = /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || (window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 900);
+      const isAppleWebKit = /AppleWebKit/.test(ua) && !/Chrome|CriOS|Chromium|Edg|Android/.test(ua);
+      if (isPhone || isAppleWebKit) {
+        video.removeAttribute('src');
+        video.removeAttribute('autoplay');
+        video.preload = 'none';
+        video.load();
+        video.remove();
+        canvas.remove();
+        return;
+      }
+
       const gl = canvas.getContext('webgl', {
         alpha: true,
         antialias: true,
@@ -780,7 +796,7 @@
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
-        if (!hasPainted) {
+        if (!hasPainted && (!video.paused || reduceMotion.matches)) {
           hasPainted = true;
           stage.classList.add('is-ready');
         }
@@ -795,7 +811,16 @@
         requestAnimationFrame(draw);
       }
 
-      video.addEventListener('loadeddata', start, { once: true });
+      video.muted = true;
+      if (video.readyState >= 2) start();
+      else video.addEventListener('loadeddata', start, { once: true });
+      const retry = () => {
+        if (video.paused && !reduceMotion.matches) {
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      };
+      ['touchstart', 'pointerdown', 'scroll'].forEach((type) => window.addEventListener(type, retry, { once: true, passive: true }));
       window.addEventListener('resize', resize, { passive: true });
       document.addEventListener('visibilitychange', () => {
         active = !document.hidden;
