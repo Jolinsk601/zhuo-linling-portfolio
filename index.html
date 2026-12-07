@@ -526,7 +526,7 @@
       <div class="character-stage" id="characterStage" aria-label="动态 3D 潮玩女孩形象">
         <img class="character-fallback" src="assets/hero-character-still.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
         <canvas id="characterCanvas" aria-hidden="true"></canvas>
-        <video class="source-video" id="characterVideo" src="assets/hero-character-v2.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <video class="source-video" id="characterVideo" data-src="assets/hero-character-v2.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       </div>
 
       <div class="positioning">
@@ -676,6 +676,10 @@
         canvas.remove();
         return;
       }
+
+      video.src = video.dataset.src;
+      video.preload = 'auto';
+      video.autoplay = true;
 
       const gl = canvas.getContext('webgl', {
         alpha: true,
