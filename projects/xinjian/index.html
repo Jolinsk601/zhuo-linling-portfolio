@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c8cbe0">
-  <meta name="description" content="心笺 · AI 角色剧场产品案例拆解：面向成年用户的连续章节推进、透明可控长期记忆与 BYOK 安全陪伴 MVP。">
+  <meta name="description" content="心笺 · AI 角色剧场产品案例拆解：面向成年用户的连续章节推进、透明可控的长期记忆与平台托管 AI 对话。">
   <title>心笺 · AI 角色陪伴产品 | 卓琳凌 JOLIN</title>
   <link rel="stylesheet" href="../../styles/project-case.css">
 </head>
@@ -39,7 +39,7 @@
         </div>
         <div class="case-meta-cell">
           <span class="case-meta-label">阶段</span>
-          <div class="case-meta-val">7 天受邀封闭内测版 · 32 项自动化回归验证通过</div>
+          <div class="case-meta-val">封闭内测版 · 会员与应援为模拟体验</div>
         </div>
       </div>
 
@@ -81,7 +81,7 @@
           </li>
           <li>
             <span class="highlights-num">03</span>
-            <div><strong>零隐私落盘的商业与安全验证底座</strong></div>
+            <div><strong>以脱敏事件验证体验，不记录聊天原文</strong></div>
           </li>
         </ol>
       </section>
@@ -109,13 +109,13 @@
       <section class="case-section" id="sec-02">
         <p class="sec-index">02</p>
         <h2>核心双循环：主线剧情陪伴闭环 × 供给与安全验证底座</h2>
-        <p>为了在单人全栈周期内跑通完整假设，「心笺」在架构上拆分为上下咬合的双循环：上层面向读者构建「入戏阅读 → 目标对话 → 记忆沉淀 → 追更解锁」的情感递进闭环；下层通过轻量无外部依赖的 Node.js 薄网关，统一承载 BYOK 模型转发、创作者分成核算、双端危机护栏与脱敏事件流采集。</p>
+        <p>为了在单人全栈周期内跑通完整假设，「心笺」在架构上拆分为上下咬合的双循环：上层面向读者构建「入戏阅读 → 目标对话 → 记忆沉淀 → 追更解锁」的情感递进闭环；下层通过轻量无外部依赖的 Node.js 薄网关，统一承载 平台托管的 AI 对话、用量控制、模拟创作者分成、双端危机护栏与脱敏事件采集。</p>
         <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/01-architecture.svg" data-zoom-cap="图 1｜心笺产品核心双循环架构：主线剧情陪伴闭环与底层推理、安全及验证底座">
-            <img src="../../assets/projects/xinjian/01-architecture.svg" alt="心笺产品核心双循环与安全验证架构图" loading="lazy">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/01-architecture.svg" data-zoom-cap="图 1｜早期架构图：主线剧情与验证框架；模型接入以当前正文为准">
+            <img src="../../assets/projects/xinjian/01-architecture.svg" alt="早期双循环架构图，模型接入方式已更新" loading="lazy">
           </button>
           <figcaption>
-            <span>图 1｜心笺产品核心双循环架构：主线剧情陪伴闭环与底层推理、安全及验证底座</span>
+            <span>图 1｜早期架构图：主线剧情与验证框架；模型接入以当前正文为准</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
         </figure>
@@ -137,21 +137,22 @@
         </figure>
         <h3>2. 透明边界告知与沉浸式有效阅读</h3>
         <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/03-immersive-reading.png" data-zoom-cap="图 3｜首屏 18+ 合规边界透明告知（左）与扩写后的沉浸式章节有效阅读计时（右）">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/03-immersive-reading.png" data-zoom-cap="图 3｜早期截图：18+ 使用须知（左）与章节阅读计时（右）">
             <img src="../../assets/projects/xinjian/03-immersive-reading.png" alt="首屏合规须知与沉浸式阅读体验截图" loading="lazy">
           </button>
           <figcaption>
-            <span>图 3｜首屏 18+ 合规边界透明告知（左）与扩写后的沉浸式章节有效阅读计时（右）</span>
+            <span>图 3｜早期截图：18+ 使用须知（左）与章节阅读计时（右）</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
         </figure>
-        <h3>3. 跨章前置守卫拦截 vs. 达标后一键丝滑衔接</h3>
+        <h3>3. 达标后解锁下一章</h3>
+        <p>阅读满 5 秒，并满足「完成章节目标」或「进行 3 轮有效对话」中的任一条件，即可解锁下一章。</p>
         <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/04-progression-loop.png" data-zoom-cap="图 4｜未达标跳章前置拦截弹窗（左）与对话命中目标后顶栏即时浮现「解锁下一章 →」（右）">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/04-progression-loop.png" data-zoom-cap="图 4｜早期截图：未达标时拦截（左），达标后提示解锁下一章（右）">
             <img src="../../assets/projects/xinjian/04-progression-loop.png" alt="章节前置守卫拦截与达标无缝解锁对比图" loading="lazy">
           </button>
           <figcaption>
-            <span>图 4｜未达标跳章前置拦截弹窗（左）与对话命中目标后顶栏即时浮现「解锁下一章 →」（右）</span>
+            <span>图 4｜早期截图：未达标时拦截（左），达标后提示解锁下一章（右）</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
         </figure>
@@ -160,7 +161,7 @@
       <section class="case-section" id="sec-04">
         <p class="sec-index">04</p>
         <h2>透明可控的长期记忆：让「被记住」成为可编辑的用户资产</h2>
-        <p>在长期陪伴场景中，“记得住关键小事”是情绪价值的来源，“允许用户随时修正或抹除记忆”则是信任感的前提。</p>
+        <p>在长期陪伴场景中，“记得住关键小事”是情绪价值的来源，用户可以编辑服务端保存的结构化记忆，也可以将其软删除，使其不再被后续对话调用。软删除不代表物理擦除。</p>
         <ul class="case-points">
           <li><strong>单句多事实抽取与 5 类归档</strong></li>
           <li><strong>免费与会员分层容量</strong></li>
@@ -179,19 +180,19 @@
 
       <section class="case-section" id="sec-05">
         <p class="sec-index">05</p>
-        <h2>BYOK 防误扣保护、创作者目标配置与双端危机护栏</h2>
-        <p>独立 MVP 最容易踩的两个坑，一是早期免费开放公用大模型接口导致 Token 账单失控，二是忽视情感陪伴类产品的心理危机边界。</p>
+        <h2>平台托管 AI、用量控制与安全护栏</h2>
+        <p>新版取消了用户自行配置 API Key 的步骤。普通用户和会员按档获得每日额度，平台另设全站每日调用上限。真实模型暂不可用时，会明确标注并切换为演示回复。会员订阅、充值和应援均为模拟，不会真实扣款。</p>
         <ul class="case-points">
-          <li><strong>5 轮演示体验 + 解锁前 BYOK 防误扣提醒</strong></li>
+          <li><strong>按档提供每日额度，并设全站调用上限</strong></li>
           <li><strong>创作者工作台支持自定义章末目标</strong></li>
           <li><strong>12356 危机词双端短路护栏</strong></li>
         </ul>
         <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/06-monetization-and-safety.png" data-zoom-cap="图 6｜演示耗尽解锁前防误扣提醒（左）、创作者自定义章末目标（中）与 12356 危机安全短路卡片（右）">
-            <img src="../../assets/projects/xinjian/06-monetization-and-safety.png" alt="BYOK防误扣提醒、创作者目标配置与危机安全短路截图" loading="lazy">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/06-monetization-and-safety.png" data-zoom-cap="图 6｜早期界面：旧版接入提醒（左）、章末目标设置（中）与安全提示（右）">
+            <img src="../../assets/projects/xinjian/06-monetization-and-safety.png" alt="早期接入提醒、章末目标配置与安全提示截图" loading="lazy">
           </button>
           <figcaption>
-            <span>图 6｜演示耗尽解锁前防误扣提醒（左）、创作者自定义章末目标（中）与 12356 危机安全短路卡片（右）</span>
+            <span>图 6｜早期界面：旧版接入提醒（左）、章末目标设置（中）与安全提示（右）</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
         </figure>
@@ -199,14 +200,14 @@
 
       <section class="case-section" id="sec-06">
         <p class="sec-index">06</p>
-        <h2>封闭内测门禁、14 项脱敏漏斗闭环与下一步演进</h2>
-        <p>为了让 7 天小范围受邀内测具备扎实的数据决策依据，同时严守隐私承诺，服务端采用<strong>原子文件写入 + JSONL 追加日志 + 损坏自动备份恢复</strong>机制，在不落盘任何用户 API Key 与聊天原文的前提下，仅根据脱敏行为事件实时复算 14 项核心指标（覆盖访问 → 角色页 → 45 秒有效阅读 → 目标达成 → 有效章节完成 → 下一章有效模拟解锁全链路，以及 API Key 配置率、演示转 BYOK 转化率、跨天回访率与记忆编辑互动率）。</p>
+        <h2>内测漏斗、模型成本与下一步演进</h2>
+        <p>内测看板用脱敏行为事件追踪从访问角色页到解锁下一章的漏斗，并观察跨天回访、额度耗尽及预估模型成本。模拟会员转化单独展示，不计作营收。事件日志不记录完整聊天原文；可编辑的结构化记忆另行保存。</p>
         <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/07-beta-gate-and-funnel.png" data-zoom-cap="图 7｜HMAC HttpOnly 受邀内测门禁（左）与 14 项核心验证指标全局实时复算看板（右）">
-            <img src="../../assets/projects/xinjian/07-beta-gate-and-funnel.png" alt="封闭内测口令门禁与14项漏斗管理看板截图" loading="lazy">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/07-beta-gate-and-funnel.png" data-zoom-cap="图 7｜早期内测门禁与漏斗看板；当前指标以正文为准">
+            <img src="../../assets/projects/xinjian/07-beta-gate-and-funnel.png" alt="早期封闭内测门禁与漏斗看板截图" loading="lazy">
           </button>
           <figcaption>
-            <span>图 7｜HMAC HttpOnly 受邀内测门禁（左）与 14 项核心验证指标全局实时复算看板（右）</span>
+            <span>图 7｜早期内测门禁与漏斗看板；当前指标以正文为准</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
         </figure>
