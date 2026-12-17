@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f9f7f1;color:#202939;font:16px/1.8 -apple-system,"PingFang SC",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:#b84922}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:650;padding:24px 0}
+main,header{width:min(90%,1160px);margin:auto}
+header b{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:8px;background:#c9ff3d;border-radius:50%;font:italic bold 22px Georgia}
+section{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:clamp(48px,6vw,96px) 0}
+small{color:#a34324;letter-spacing:.08em;font-weight:650}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.25;margin-top:16px;text-wrap:balance}
+h1{font-size:clamp(72px,8vw,116px)}
+h2{font-size:clamp(28px,3vw,44px)}
+.intro h2{font-size:clamp(22px,2.1vw,32px)}
+p{color:#535865;margin-top:16px;max-width:34em}
+.intro img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:48% 48% 16px 16px}
+.action{display:inline-block;background:#202939;color:white;padding:12px 24px;border-radius:32px}
+.intro .action{margin-top:32px}
+.action:hover,.steps [aria-pressed=true]{background:#ac4423;color:white}
+#tour{background:#e8edf0;border-radius:24px;padding:48px 6%;grid-template-columns:1.25fr 1fr;gap:4%}
+button{cursor:pointer;font:inherit;background:none;border:0;padding:0;color:inherit}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px}
+.steps button{font-size:14px;border-radius:24px;padding:8px 16px;background:#fff}
+.steps button:hover{outline:1px solid #ac4423}
+article{min-height:184px}
+figure{text-align:center}
+#zoom{display:block;margin:auto;width:min(100%,276px);border:6px solid #202939;border-radius:32px;overflow:hidden;cursor:zoom-in}
+img{display:block;width:100%}
+figcaption{font-size:13px;color:#505a68;margin-top:12px}
+.notes{align-items:start;grid-template-columns: .8fr 1.2fr}
+.notes+.notes,footer{border-top:1px solid #cdcac4}
+p+h3{margin-top:32px}
+dialog{border:0;padding:0;width:min(94vw,520px);max-height:92dvh}
+dialog::backdrop{background:#121825cc}
+dialog button{position:fixed;top:12px;right:12px;border-radius:50%;background:#202939;color:white;width:44px;height:44px;font-size:28px}
+@media(max-width:800px){
+  section,#tour,.notes{grid-template-columns:1fr;gap:32px}
+  #tour{padding:32px 16px;gap:16px}
+  .intro img{aspect-ratio:4/3;object-position:50% 35%}
+  .steps{display:grid;grid-template-columns:1fr 1fr;margin:16px 0}
+  .steps button{padding:8px}
+  article{min-height:0}
+  header,footer{font-size:12px}
+  footer .action{padding:12px}
+  .notes br{display:none}
+}
+.first{margin:0 0 24px}
+details{border-top:1px solid #cdcac4}
+details:last-of-type{border-bottom:1px solid #cdcac4}
+summary{cursor:pointer;padding:16px 0;font-weight:650}
+summary:hover,summary::marker,.epilogue a{color:#a34324}
+details p{margin:0 0 24px}
+.status{font-size:14px}
+.epilogue{padding:clamp(32px,6vw,80px) 6%;background:#f0e7da;border-radius:24px;margin-bottom:48px;text-align:center}
+.epilogue p{margin:24px auto}
+blockquote{font:600 clamp(20px,2.5vw,32px)/1.65 "Songti SC",serif;margin:24px auto;text-wrap:balance}
+.epilogue a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.epilogue{text-align:left}blockquote br{display:none}}

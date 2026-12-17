@@ -534,6 +534,9 @@
       * { scrollbar-color: auto; }
       .site-nav, .hero, .content-section { forced-color-adjust: auto; }
     }
+    .writing-more { display: flex; justify-content: center; margin-top: 32px; }
+    #after-work .v2-head { display: block; }
+    @media (min-width: 721px) { #writing .v2-head { grid-template-columns: 1.2fr 1fr; } }
   </style>
   <link rel="stylesheet" href="styles/showcase.css">
 </head>
@@ -689,17 +692,17 @@
         <header class="v2-head" data-reveal>
           <div><p class="v2-kicker">04 · WRITING</p><h2 class="v2-title" id="writing-title">把思考<br><span>写成文字</span></h2></div>
           <p class="v2-desc">记录 AI、产品、商业，以及持续变化中的个人判断。</p>
-          <a class="v2-btn" href="writing/index.html">全部文章 <span aria-hidden="true">↗</span></a>
         </header>
         <div class="v2-list" id="homeArticleList" data-reveal aria-label="最新文章"></div>
         <p class="article-note" id="homeArticleNote">正在加载文章……</p>
+        <div class="writing-more">
+          <a class="v2-btn" href="writing/index.html">全部文章 <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
-      <section class="content-section" id="playground" aria-labelledby="playground-title">
+      <section class="content-section" id="after-work" aria-labelledby="playground-title">
         <header class="v2-head" data-reveal>
           <div><p class="v2-kicker">05 · AFTER WORK</p><h2 class="v2-title" id="playground-title">工作之外<br><span>舞蹈和甜点</span></h2></div>
-          <p class="v2-desc">两件我还愿意认真对待的事。</p>
-          <span></span>
         </header>
         <div class="v2-hobby" data-reveal>
           <article class="has-pic"><div class="v2-hobby-pic" style="background-image:url(assets/home/hobby-ballet.webp)" role="img" aria-label="芭蕾练习的水彩插画"></div><span class="v2-pill">MOVE / RHYTHM / STAGE</span><div><h3>爵士和芭蕾</h3><p>跟随节拍律动，拥抱鲜活张扬的舞台情绪；踮起足尖，在日复一日的极致舒展中感受生命的沉静与从容。</p></div></article>

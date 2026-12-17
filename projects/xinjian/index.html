@@ -1,306 +1,110 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c8cbe0">
-  <meta name="description" content="心笺 · AI 角色剧场产品案例拆解：面向成年用户的连续章节推进、透明可控的长期记忆与平台托管 AI 对话。">
-  <title>心笺 · AI 角色陪伴产品 | 卓琳凌 JOLIN</title>
-  <link rel="stylesheet" href="../../styles/project-case.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>心笺 · AI 角色剧场 | 卓琳凌</title>
+  <meta name="description" content="以《雨夜的第一杯》为例，看心笺如何让读者参与剧情、继续对话，决定角色记住什么。">
+  <link rel="stylesheet" href="../../styles/xinjian.css">
 </head>
 <body>
-  <header class="case-nav">
-    <a class="case-brand" href="../../index.html#home" aria-label="返回卓琳凌个人主页">
-      <span class="case-brand-mark">Z</span>
-      <span>ZHUO LINLING</span>
-    </a>
-    <nav class="case-nav-actions" aria-label="案例页导航">
-      <a class="case-nav-link" href="../index.html">← 全部项目</a>
-      <a class="case-nav-pill" href="https://github.com/Jolinsk601/xinjian-ai-companion" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
-    </nav>
-  </header>
-
-  <section class="case-hero">
-    <div class="case-hero-inner">
-      <p class="case-kicker">独立产品 · 2026.11–2026.12 · 封闭内测</p>
-      <h1 class="case-title">
-        心笺 · AI 角色剧场
-      </h1>
-      <p class="case-lead">有主线剧情、记忆由用户掌控的 AI 角色陪伴产品。</p>
-
-      <div class="case-meta-grid" aria-label="项目关键信息">
-        <div class="case-meta-cell">
-          <span class="case-meta-label">我的角色</span>
-          <div class="case-meta-val">独立产品定义、交互机制设计与全栈落地</div>
+  <header><a href="../../index.html"><b>Z</b> ZHUO LINLING</a><a href="../index.html">← 全部项目</a></header>
+  <main>
+    <section class="intro">
+      <div>
+        <small>独立产品　 /　 AI 角色剧场　 /　 封闭内测</small>
+        <h1>心笺</h1>
+        <h2>故事读到一半，轮到你开口。</h2>
+        <p>雨夜十一点，你走进一家还亮着灯的咖啡馆。店长林晏问你想喝点什么。读到这里，你可以合上这一章，直接回他一句。</p>
+        <p>我独立设计并开发了心笺，一款面向成年读者的互动故事 Web 原型。我想试试，给对话一个具体的开场，再让角色记住读者愿意留下的细节，能不能让人想回来读下一章。</p>
+        <a class="action" href="#tour">走进第一章 ↓</a>
+      </div>
+      <img src="../../assets/projects/xinjian/char-lin.jpg" alt="林晏的咖啡馆，雨窗旁亮着暖灯">
+    </section>
+    <section id="tour">
+      <div>
+        <small>01　 /　 产品实录</small>
+        <h2>从选故事，到被记住</h2>
+        <p>点击下方步骤，查看心笺的实际界面。</p>
+        <div class="steps">
+          <button aria-pressed="true" data-shot="discover">01　发现</button>
+          <button aria-pressed="false" data-shot="story">02　选章</button>
+          <button aria-pressed="false" data-shot="read">03　入戏</button>
+          <button aria-pressed="false" data-shot="memory">04　记忆</button>
         </div>
-        <div class="case-meta-cell">
-          <span class="case-meta-label">技术</span>
-          <div class="case-meta-val">Vanilla ES6 SPA · Node.js 薄网关 · OpenAI 兼容流</div>
-        </div>
-        <div class="case-meta-cell">
-          <span class="case-meta-label">阶段</span>
-          <div class="case-meta-val">封闭内测版 · 会员与应援为模拟体验</div>
+        <div aria-live="polite">
+          <article><h3>先让读者选一种心情</h3><p>有人想听一段温柔的都市故事，有人更想查一桩悬案。「发现」把角色、场景和故事类型放在一起。点开林晏，就能走进他的深夜咖啡馆。</p></article>
+          <article hidden><h3>把下一次见面写进目录</h3><p>第一章《雨夜的第一杯》免费。读者一开始就能看见后面的《熟客的名字》和《打烊之后》，也可以绕过主线，直接和林晏聊天。</p></article>
+          <article hidden><h3>用一杯咖啡接住第一句话</h3><p>创作者写好雨夜的开场，也给这一幕留了一个小目标。你可以点一杯拿铁，也可以告诉林晏今天有点累。进入对话时，角色已经知道你们在哪里。</p></article>
+          <article hidden><h3>让读者改掉过时的印象</h3><p>如果你现在更喜欢喝茶，可以在「林晏记得的事」里改掉拿铁偏好，也可以删除它。删除后，后续对话不再调用这条记忆。图中用的是示例偏好。</p></article>
         </div>
       </div>
-
-      <div class="case-hero-bar">
-        <div class="case-cta-group">
-          <a class="case-btn-primary" href="https://github.com/Jolinsk601/xinjian-ai-companion" target="_blank" rel="noopener noreferrer">
-            <span>GitHub 源码仓库</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+      <figure><button id="zoom" aria-label="放大当前界面"><img id="screen" src="../../assets/projects/xinjian/discover.jpg" alt="心笺发现页"></button><figcaption>点击放大 · 产品截图</figcaption></figure>
+    </section>
+    <section class="notes">
+      <div><small>02　 /　 交互取舍</small><h2>什么时候可以<br>翻到下一章？</h2></div>
+      <div>
+        <h3>给想自由聊的人留一条路</h3>
+        <p>如果只有点单才算过关，想聊工作的人就得打断自己的话题。于是我给主线留了两种走法。有效阅读满 5 秒后，完成本章目标，或进行 3 轮有效互动，都能获得下一章的解锁资格。后续章节再用体验币解锁。</p>
+        <h3>规则能判断进度，也会误读语气</h3>
+        <p>当前版本按关键词判断目标。比如「我今天不想喝咖啡」也会命中「咖啡」。这句话确实回应了店长，却不能说明读者喜欢咖啡。章节进度和长期偏好需要分开处理。</p>
+        <p>所以，我把角色记住的内容单独列出来。身份、偏好、生活、重要日期和手动备注都能逐条查看、修改或删除。</p>
       </div>
-    </div>
-  </section>
-
-  <main class="case-shell">
-    <aside class="case-toc" aria-label="文章目录">
-      <p class="case-toc-label">目录</p>
-      <ol class="case-toc-list" id="tocList">
-        <li><a href="#sec-01" class="is-active"><span>01</span><span>背景与问题定义</span></a></li>
-        <li><a href="#sec-02"><span>02</span><span>核心双循环机制</span></a></li>
-        <li><a href="#sec-03"><span>03</span><span>主线体验拆解</span></a></li>
-        <li><a href="#sec-04"><span>04</span><span>可控长期记忆</span></a></li>
-        <li><a href="#sec-05"><span>05</span><span>商业假设与安全护栏</span></a></li>
-        <li><a href="#sec-06"><span>06</span><span>数据闭环与产品复盘</span></a></li>
-      </ol>
+    </section>
+    <section class="notes">
+      <div><small>03　 /　 内测计划</small><h2>第二天，读者<br>还会回来吗？</h2></div>
+      <div>
+        <h3>回来找林晏，还是回来追故事？</h3>
+        <p>假设第一晚，你跟林晏聊起加班，另一位读者却对咖啡馆的来历起了好奇心。第二天再打开心笺，你们可能想做两件很不同的事。</p>
+        <p>我计划跟踪第一天读过首章、进入过对话的读者，看看第二天有多少人重新打开同一角色的对话，有多少人开始读第二章。两种行为可以同时发生。</p>
+        <p>打开对话只能说明读者点进去了。要了解他们当时的期待，我会请读者回想点开对话的那一刻。他们希望林晏先说什么？</p>
+        <p>内测时还要区分真实的模型回复和演示回复。心笺通过 Node.js 网关调用模型，服务不可用时会标出演示回复。我会把这两类体验分开看。</p>
+      </div>
+    </section>
+    <section class="notes">
+      <div><small>04　 /　 下一版</small><h2>让读者选，<br>从哪里继续</h2></div>
+      <div>
+        <p class="first">我会先测试一个小改动。在「消息」里，把上次的对话和下一章放在一起，让读者自己选。下面是设想中的两个入口，点开可以看各自要解决的问题。</p>
+        <details>
+          <summary>接着聊　·　昨晚的加班</summary>
+          <p>如果不少人回到对话，却想不起上次聊到了哪儿，我会先试着显示最后一句话，点开就回到原来的聊天位置。再观察读者能否顺利发出下一句。</p>
+        </details>
+        <details>
+          <summary>继续读　·　《熟客的名字》</summary>
+          <p>如果读者想追更，却反复回到角色主页找目录，我会把下一章的标题和解锁条件提前展示。再看他们能否从「消息」直接找到下一章，读完后愿不愿意继续对话。</p>
+        </details>
+        <p class="status">心笺仍在封闭内测。以上是待验证的设计假设，会员和应援也只做意愿测试，不产生真实扣款。</p>
+      </div>
+    </section>
+    <aside class="epilogue" aria-label="故事尾声">
+      <small>心笺　 /　 第二章《熟客的名字》节选</small>
+      <p>门铃刚响，吧台后的人甚至没有抬头，就已经顺手拿起了你惯用的那只浅灰陶杯。</p>
+      <blockquote>“我猜你今晚大概又会这个点过来。<br>外面的风比前几天硬了，坐老位置？”</blockquote>
+      <p>这只陶杯，是我做心笺时最想留下的细节。上一次来，你还要告诉林晏想喝什么。这一次，推门的那一刻，你已经是熟客了。</p>
+      <a href="#tour" id="revisit">回看林晏记得的事 ↑</a>
     </aside>
-
-    <article class="case-prose">
-      <section class="highlights-card" aria-label="核心成果摘要">
-        <p class="highlights-kicker">核心亮点</p>
-        <ol class="highlights-list">
-          <li>
-            <span class="highlights-num">01</span>
-            <div><strong>用「可推进章节」替代空转陪聊</strong></div>
-          </li>
-          <li>
-            <span class="highlights-num">02</span>
-            <div><strong>用户主权级长期记忆账本</strong></div>
-          </li>
-          <li>
-            <span class="highlights-num">03</span>
-            <div><strong>以脱敏事件验证体验，不记录聊天原文</strong></div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="case-section" id="sec-01">
-        <p class="sec-index">01</p>
-        <h2>为什么多数 AI 角色陪聊会在新鲜感退潮后迅速流失？</h2>
-        <p>在通用大模型能力趋同的背景下，市面上大量 AI 角色产品的首日点开率很高，但次周留存极易断崖下跌。</p>
-        <div class="insight-grid">
-          <div class="insight-card">
-            <span>PAIN 01</span>
-            <h4>空白输入框失语症</h4>
-          </div>
-          <div class="insight-card">
-            <span>PAIN 02</span>
-            <h4>黑盒失忆与人设漂移</h4>
-          </div>
-          <div class="insight-card">
-            <span>PAIN 03</span>
-            <h4>氪金买好感破坏叙事</h4>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section" id="sec-02">
-        <p class="sec-index">02</p>
-        <h2>核心双循环：主线剧情陪伴闭环 × 供给与安全验证底座</h2>
-        <p>为了在单人全栈周期内跑通完整假设，「心笺」在架构上拆分为上下咬合的双循环：上层面向读者构建「入戏阅读 → 目标对话 → 记忆沉淀 → 追更解锁」的情感递进闭环；下层通过轻量无外部依赖的 Node.js 薄网关，统一承载 平台托管的 AI 对话、用量控制、模拟创作者分成、双端危机护栏与脱敏事件采集。</p>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/01-architecture.svg" data-zoom-cap="图 1｜早期架构图：主线剧情与验证框架；模型接入以当前正文为准">
-            <img src="../../assets/projects/xinjian/01-architecture.svg" alt="早期双循环架构图，模型接入方式已更新" loading="lazy">
-          </button>
-          <figcaption>
-            <span>图 1｜早期架构图：主线剧情与验证框架；模型接入以当前正文为准</span>
-            <span class="zoom-hint">点击放大 ↗</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-section" id="sec-03">
-        <p class="sec-index">03</p>
-        <h2>主线体验拆解：从入戏阅读到服务端权威推进守卫</h2>
-        <h3>1. 角色发现与首章低门槛入戏</h3>
-        <p>进入产品后，角色广场首发提供三类差异化叙事切口——都市治愈系的深夜咖啡馆店长「林晏」、古风悬疑向的大理寺少卿「沈临渊」、以及职场轻喜剧风格的隔壁工位同事「夏棠」。</p>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/02-square-and-profile.png" data-zoom-cap="图 2｜角色广场与角色主页：多题材情绪标签筛选，首章免费入戏且应援不买好感度">
-            <img src="../../assets/projects/xinjian/02-square-and-profile.png" alt="心笺角色广场与角色主页截图" loading="lazy">
-          </button>
-          <figcaption>
-            <span>图 2｜角色广场与角色主页：多题材情绪标签筛选，首章免费入戏且应援不买好感度</span>
-            <span class="zoom-hint">点击放大 ↗</span>
-          </figcaption>
-        </figure>
-        <h3>2. 透明边界告知与沉浸式有效阅读</h3>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/03-immersive-reading.png" data-zoom-cap="图 3｜早期截图：18+ 使用须知（左）与章节阅读计时（右）">
-            <img src="../../assets/projects/xinjian/03-immersive-reading.png" alt="首屏合规须知与沉浸式阅读体验截图" loading="lazy">
-          </button>
-          <figcaption>
-            <span>图 3｜早期截图：18+ 使用须知（左）与章节阅读计时（右）</span>
-            <span class="zoom-hint">点击放大 ↗</span>
-          </figcaption>
-        </figure>
-        <h3>3. 达标后解锁下一章</h3>
-        <p>阅读满 5 秒，并满足「完成章节目标」或「进行 3 轮有效对话」中的任一条件，即可解锁下一章。</p>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/04-progression-loop.png" data-zoom-cap="图 4｜早期截图：未达标时拦截（左），达标后提示解锁下一章（右）">
-            <img src="../../assets/projects/xinjian/04-progression-loop.png" alt="章节前置守卫拦截与达标无缝解锁对比图" loading="lazy">
-          </button>
-          <figcaption>
-            <span>图 4｜早期截图：未达标时拦截（左），达标后提示解锁下一章（右）</span>
-            <span class="zoom-hint">点击放大 ↗</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-section" id="sec-04">
-        <p class="sec-index">04</p>
-        <h2>透明可控的长期记忆：让「被记住」成为可编辑的用户资产</h2>
-        <p>在长期陪伴场景中，“记得住关键小事”是情绪价值的来源，用户可以编辑服务端保存的结构化记忆，也可以将其软删除，使其不再被后续对话调用。软删除不代表物理擦除。</p>
-        <ul class="case-points">
-          <li><strong>单句多事实抽取与 5 类归档</strong></li>
-          <li><strong>免费与会员分层容量</strong></li>
-          <li><strong>即时改写与网关级软删除隔离</strong></li>
-        </ul>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/05-controllable-memory.png" data-zoom-cap="图 5｜5 类结构化记忆账本与「已编辑」状态展示（左），以及分类与正文即时编辑弹窗（右）">
-            <img src="../../assets/projects/xinjian/05-controllable-memory.png" alt="心笺5类结构化长期记忆管理界面截图" loading="lazy">
-          </button>
-          <figcaption>
-            <span>图 5｜5 类结构化记忆账本与「已编辑」状态展示（左），以及分类与正文即时编辑弹窗（右）</span>
-            <span class="zoom-hint">点击放大 ↗</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-section" id="sec-05">
-        <p class="sec-index">05</p>
-        <h2>平台托管 AI、用量控制与安全护栏</h2>
-        <p>新版取消了用户自行配置 API Key 的步骤。普通用户和会员按档获得每日额度，平台另设全站每日调用上限。真实模型暂不可用时，会明确标注并切换为演示回复。会员订阅、充值和应援均为模拟，不会真实扣款。</p>
-        <ul class="case-points">
-          <li><strong>按档提供每日额度，并设全站调用上限</strong></li>
-          <li><strong>创作者工作台支持自定义章末目标</strong></li>
-          <li><strong>12356 危机词双端短路护栏</strong></li>
-        </ul>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/06-monetization-and-safety.png" data-zoom-cap="图 6｜早期界面：旧版接入提醒（左）、章末目标设置（中）与安全提示（右）">
-            <img src="../../assets/projects/xinjian/06-monetization-and-safety.png" alt="早期接入提醒、章末目标配置与安全提示截图" loading="lazy">
-          </button>
-          <figcaption>
-            <span>图 6｜早期界面：旧版接入提醒（左）、章末目标设置（中）与安全提示（右）</span>
-            <span class="zoom-hint">点击放大 ↗</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-section" id="sec-06">
-        <p class="sec-index">06</p>
-        <h2>内测漏斗、模型成本与下一步演进</h2>
-        <p>内测看板用脱敏行为事件追踪从访问角色页到解锁下一章的漏斗，并观察跨天回访、额度耗尽及预估模型成本。模拟会员转化单独展示，不计作营收。事件日志不记录完整聊天原文；可编辑的结构化记忆另行保存。</p>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/xinjian/07-beta-gate-and-funnel.png" data-zoom-cap="图 7｜早期内测门禁与漏斗看板；当前指标以正文为准">
-            <img src="../../assets/projects/xinjian/07-beta-gate-and-funnel.png" alt="早期封闭内测门禁与漏斗看板截图" loading="lazy">
-          </button>
-          <figcaption>
-            <span>图 7｜早期内测门禁与漏斗看板；当前指标以正文为准</span>
-            <span class="zoom-hint">点击放大 ↗</span>
-          </figcaption>
-        </figure>
-        <h3>产品复盘与下一阶段演进方向</h3>
-        <div class="roadmap-grid">
-          <div class="roadmap-item">
-            <strong>01 · 多分支剧情节点</strong>
-          </div>
-          <div class="roadmap-item">
-            <strong>02 · 语义级记忆检索与冲突合并</strong>
-          </div>
-          <div class="roadmap-item">
-            <strong>03 · 创作者审核流与多端同步</strong>
-          </div>
-        </div>
-        <div class="case-bottom-nav">
-          <a class="case-bottom-back" href="../../index.html#projects">← 返回全部项目 · BUILDING THINGS</a>
-          <a class="case-btn-primary" href="https://github.com/Jolinsk601/xinjian-ai-companion" target="_blank" rel="noopener noreferrer">
-            <span>查看 GitHub 源码仓库</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-    </article>
+    <footer><a href="../../index.html#playground">← 返回独立实验室</a><a class="action" href="https://github.com/Jolinsk601/xinjian-ai-companion" target="_blank" rel="noopener">查看 GitHub 源码 ↗</a></footer>
   </main>
-
-  <footer class="case-footer">
-    <span>© 2026 卓琳凌 ZHUO LINLING</span>
-    <span>CASE STUDY 04 · XINJIAN AI COMPANION</span>
-  </footer>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden>
-    <button type="button" class="lightbox-close" id="lightboxClose">关闭 ESC ✕</button>
-    <img class="lightbox-img" id="lightboxImg" src="" alt="">
-    <p class="lightbox-cap" id="lightboxCap"></p>
-  </div>
-
+  <dialog aria-label="放大查看心笺界面"><button aria-label="关闭大图">×</button><img alt=""></dialog>
   <script>
-    (() => {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const lightboxCap = document.getElementById('lightboxCap');
-      const closeBtn = document.getElementById('lightboxClose');
-
-      function closeLightbox() {
-        lightbox.hidden = true;
-        lightboxImg.removeAttribute('src');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('[data-zoom-src]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const src = btn.getAttribute('data-zoom-src');
-          const cap = btn.getAttribute('data-zoom-cap') || '';
-          lightboxImg.src = src;
-          lightboxImg.alt = cap;
-          lightboxCap.textContent = cap;
-          lightbox.hidden = false;
-          document.body.style.overflow = 'hidden';
-          closeBtn.focus();
-        });
-      });
-
-      closeBtn.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
-      });
-
-      // Scroll-spy for left TOC
-      const tocLinks = [...document.querySelectorAll('#tocList a')];
-      const sections = tocLinks
-        .map((link) => document.querySelector(link.getAttribute('href')))
-        .filter(Boolean);
-
-      if ('IntersectionObserver' in window && sections.length) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              const id = '#' + entry.target.id;
-              tocLinks.forEach((link) => {
-                link.classList.toggle('is-active', link.getAttribute('href') === id);
-              });
-            });
-          },
-          { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
-        );
-        sections.forEach((sec) => observer.observe(sec));
-      }
-    })();
+    const screenImage = document.querySelector('#screen');
+    const steps = document.querySelectorAll('.steps button');
+    const panels = document.querySelectorAll('#tour article');
+    steps.forEach((button, index) => button.onclick = () => {
+      steps.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      panels.forEach((panel, i) => panel.hidden = i !== index);
+      screenImage.src = '../../assets/projects/xinjian/' + button.dataset.shot + '.jpg';
+      screenImage.alt = '心笺' + button.textContent.slice(3) + '界面';
+    });
+    document.querySelector('#revisit').onclick = () => steps[3].click();
+    const modal = document.querySelector('dialog');
+    document.querySelector('#zoom').onclick = () => {
+      const image = modal.querySelector('img');
+      image.src = screenImage.src;
+      image.alt = screenImage.alt;
+      modal.showModal();
+    };
+    modal.onclick = () => modal.close();
   </script>
 </body>
 </html>
