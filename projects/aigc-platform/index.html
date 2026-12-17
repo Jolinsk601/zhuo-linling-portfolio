@@ -7,6 +7,7 @@
   <meta name="description" content="AIGC 虚拟内容生产平台案例：从多角色协作痛点到生成规范、标准化生产与反馈闭环的脱敏产品拆解。">
   <title>AIGC 虚拟内容生产平台 | 卓琳凌 JOLIN</title>
   <link rel="stylesheet" href="../../styles/project-case.css">
+  <link rel="stylesheet" href="../../styles/gift-demo.css">
 </head>
 <body>
   <header class="case-nav">
@@ -25,6 +26,212 @@
       </div>
     </div>
   </section>
+<div class="v2-cover aigc-stage">
+          <div class="aigc-stage-bar">
+            <div class="ctrl-group">
+              <button type="button" class="step-jump" data-jump="1">1.结构化提需</button>
+              <button type="button" class="step-jump" data-jump="2">2.自动拼装与编排</button>
+              <button type="button" class="step-jump" data-jump="3">3.成片与入库</button>
+              <button type="button" class="step-jump" data-jump="4">4.落位礼物库</button>
+            </div>
+          </div>
+          <div class="stage" id="stage" data-act="1">
+
+      <div class="stage-grid"></div>
+
+      <div class="stage-topbar">
+        <span class="status-pill"><span class="status-dot"></span><span id="phaseLabel">1/4 · 运营结构化提需表单</span></span>
+        <span style="font-family:monospace;">AIGC WORKBENCH</span>
+      </div>
+
+      <!-- ACT 1: STRUCTURED FORM (PRD 4.1) -->
+      <div class="act-form">
+        <div class="form-card">
+          <div class="f-row">
+            <div class="f-label">① 价格档位 <em>(必选 · 自动决定路由管线)</em></div>
+            <div class="tier-grid">
+              <div class="tier-opt">低价<small>100元以下</small></div>
+              <div class="tier-opt">中价<small>100~500元</small></div>
+              <div class="tier-opt" id="tierL3">中高价<small>501~999元</small></div>
+              <div class="tier-opt">高价<small>1000元以上</small></div>
+            </div>
+          </div>
+
+          <div class="inputs-2col">
+            <div class="f-row">
+              <div class="f-label">② 画面主元素 <em>(必填)</em></div>
+              <div class="f-input" id="boxMain"><span id="txtMain"></span><span class="f-cursor hidden" id="curMain"></span></div>
+            </div>
+            <div class="f-row">
+              <div class="f-label">③ 次元素 / 氛围 <em>(必填)</em></div>
+              <div class="f-input" id="boxSub"><span id="txtSub"></span><span class="f-cursor hidden" id="curSub"></span></div>
+            </div>
+          </div>
+
+          <div class="f-row">
+            <div class="f-label">④ 风格 / 模板 <em>(选填 · 可不选走默认)</em></div>
+            <div class="style-row">
+              <div class="style-chips">
+                <span class="st-chip">默认不选</span>
+                <span class="st-chip" id="styleGold">国风鎏金</span>
+                <span class="st-chip">甜宠治愈</span>
+                <span class="st-chip">赛博霓虹</span>
+              </div>
+              <span class="gen-btn" id="genBtn">开始生成 ✦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 2: AUTO-ASSEMBLED PROMPT + V2 PIPELINE -->
+      <div class="act-pipeline">
+        <div class="assembled-box">
+          <div class="assembled-head">
+            <span>✦ 中台自动拼装标准化 Prompt</span>
+            <span>自动注入防截断留白 &amp; Alpha 通道约束</span>
+          </div>
+          <div class="assembled-text">
+            帮我生成一个价值 <span class="hl">520 元</span> 的 <span class="hl-v">中高价全屏 · 古风七夕</span> 礼物，主元素为 <span class="hl">牛郎织女</span>，次元素为 <span class="hl">鹊桥、星河、喜鹊</span>，视觉风格采用 <span class="hl-v">国风鎏金</span>，输出 10s 三幕全屏动效。
+          </div>
+        </div>
+
+        <div class="pipeline-wrap">
+          <div class="track-line-bg"><div class="track-line-fill" id="trackFill"></div></div>
+          <div class="nodes-grid">
+            <div class="node" id="node0">
+              <div class="node-orb">01</div>
+              <div class="node-card">
+                <div class="node-title">路由 V2 · 分镜</div>
+                <div class="node-detail">命中中高价 V2 管线<br>拆解三幕分镜 (10s)</div>
+              </div>
+            </div>
+            <div class="node" id="node1">
+              <div class="node-orb">02</div>
+              <div class="node-card">
+                <div class="node-title">关键帧锁定</div>
+                <div class="node-detail">F0–F3 锚点静帧<br>设计师把关锁定 ✓</div>
+              </div>
+            </div>
+            <div class="node" id="node2">
+              <div class="node-orb">03</div>
+              <div class="node-card">
+                <div class="node-title">首尾帧串联</div>
+                <div class="node-detail">无缝生成 .vap 全屏包<br>3.8MB / ≤5MB 合规</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 3: QIXI FINALE + PRD APPROVAL ORDER -->
+      <div class="act-preview">
+        <img class="qixi-cg" src="../../assets/home/gift-qixi.webp" alt="古风七夕虚拟礼物动效成片">
+        <div class="qixi-vignette"></div>
+        <canvas id="qixiCanvas"></canvas>
+        <div class="qixi-title-wrap">
+          <div class="qixi-title">七夕快乐</div>
+        </div>
+        <div class="approve-dock" id="approveDock">
+          <span class="ap-step" id="ap1"><span class="chk">✓</span> 派生全规格 (面板/横幅/.vap)</span>
+          <span class="ap-sep">→</span>
+          <span class="ap-step" id="ap2"><span class="chk">✓</span> 审核入库（携带语义标签）</span>
+        </div>
+      </div>
+
+      <!-- ACT 4: LIVE GIFT LIBRARY -->
+      <div class="act-library">
+        <div class="lib-header">
+          <div class="lib-title">
+            直播间礼物库
+            <span class="sort-badge">按创建时间倒序 ↓</span>
+          </div>
+          <div class="tax-bar">
+            <span>全库固定 5 套语义标签：</span>
+            <span class="tax-chip hi">浪漫国风</span>
+            <span class="tax-chip">甜宠治愈</span>
+            <span class="tax-chip">赛博炫酷</span>
+            <span class="tax-chip">荣耀尊享</span>
+            <span class="tax-chip hi">节日限定</span>
+          </div>
+        </div>
+
+        <div class="lib-grid">
+          <div class="g-item is-new">
+            <div class="g-thumb">
+              <img src="../../assets/home/gift-qixi.webp" alt="鹊桥星河">
+              <span class="new-pill">刚刚入库</span>
+              <span class="time-pill">今天 11:55</span>
+            </div>
+            <div class="g-info">
+              <div class="g-name-row">
+                <span class="g-name">鹊桥星河</span>
+                <span class="g-price">520 元</span>
+              </div>
+              <div class="g-scene">适用：七夕全屏大礼 · 中高价</div>
+              <div class="g-tags">
+                <span class="sem-tag">浪漫国风</span>
+                <span class="sem-tag">节日限定</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-item">
+            <div class="g-thumb">
+              <img src="../../assets/home/gift-crown.webp" alt="星曜皇冠">
+              <span class="time-pill">2小时前</span>
+            </div>
+            <div class="g-info">
+              <div class="g-name-row">
+                <span class="g-name">星曜皇冠</span>
+                <span class="g-price">188 元</span>
+              </div>
+              <div class="g-scene">适用：周星打榜冠名 · 中价</div>
+              <div class="g-tags">
+                <span class="sem-tag">荣耀尊享</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-item">
+            <div class="g-thumb">
+              <img src="../../assets/home/gift-cat.webp" alt="奶糖招财猫">
+              <span class="time-pill">昨天</span>
+            </div>
+            <div class="g-info">
+              <div class="g-name-row">
+                <span class="g-name">奶糖招财猫</span>
+                <span class="g-price">6 元</span>
+              </div>
+              <div class="g-scene">适用：日常破冰连击 · 低价</div>
+              <div class="g-tags">
+                <span class="sem-tag">甜宠治愈</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-item">
+            <div class="g-thumb">
+              <img src="../../assets/home/gift-car.webp" alt="量子超跑">
+              <span class="time-pill">3天前</span>
+            </div>
+            <div class="g-info">
+              <div class="g-name-row">
+                <span class="g-name">量子超跑</span>
+                <span class="g-price">1314 元</span>
+              </div>
+              <div class="g-scene">适用：高价全屏进场 · 高价</div>
+              <div class="g-tags">
+                <span class="sem-tag">赛博炫酷</span>
+                <span class="sem-tag">荣耀尊享</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-rail"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+            </div>
   <main class="case-shell">
     <aside class="case-toc" aria-label="文章目录"><p class="case-toc-label">目录</p><ol class="case-toc-list" id="tocList">
       <li><a href="#sec-01" class="is-active"><span>01</span><span>背景与问题定义</span></a></li><li><a href="#sec-02"><span>02</span><span>平台架构</span></a></li><li><a href="#sec-03"><span>03</span><span>标准化生产</span></a></li><li><a href="#sec-04"><span>04</span><span>能力矩阵</span></a></li><li><a href="#sec-05"><span>05</span><span>推广与反馈</span></a></li><li><a href="#sec-06"><span>06</span><span>复盘与演进</span></a></li>
@@ -46,5 +253,6 @@
   <footer class="case-footer"><span>© 2026 卓琳凌 ZHUO LINLING</span><span>CASE STUDY 01 · AIGC PLATFORM</span></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden><button type="button" class="lightbox-close" id="lightboxClose">关闭 ESC ✕</button><img class="lightbox-img" id="lightboxImg" src="" alt=""><p class="lightbox-cap" id="lightboxCap"></p></div>
   <script src="../../js/project-case.js"></script>
+  <script src="../../js/aigc-stage.js"></script>
 </body>
 </html>

@@ -25,6 +25,8 @@
       let drag = null;
       let startedAt = 0;
       let running = false;
+      let dropOffset = 0;
+      let awakeUntil = 0;
       let last = 0;
 
       function measure(b) {
@@ -46,11 +48,13 @@
         b.el.classList.remove("is-grabbed");
       }
 
-      function dropOne(b) {
+      function dropOne(b, i) {
         const width = world.clientWidth || 320;
         measure(b);
         b.released = true;
-        b.x = b.w / 2 + 12 + Math.random() * Math.max(8, width - b.w - 24);
+        // Spread successive drops across the tray, with a fresh origin on reset.
+        const fraction = (dropOffset + i * 0.618034 + Math.random() * 0.045) % 1;
+        b.x = b.w / 2 + 8 + fraction * (width - b.w - 16);
         b.y = -b.h * 0.35;
         b.vx = (Math.random() - 0.5) * 110;
         b.vy = 60 + Math.random() * 140;
@@ -60,7 +64,7 @@
 
       function paint(b) {
         b.el.style.transform = `translate3d(${b.x - b.w / 2}px, ${b.y - b.h / 2}px, 0) rotate(${b.a}rad)`;
-        b.el.style.zIndex = b.grabbed ? "9" : String(100 + Math.round(b.y));
+        b.el.style.zIndex = b.grabbed ? "2000" : String(100 + Math.round(b.y));
       }
 
       function project(b, ax, ay) {
@@ -73,6 +77,8 @@
 
       function solvePair(a, b) {
         if (!a.released || !b.released) return;
+        if (Math.abs(a.x-b.x) > (a.w+b.w+a.h+b.h)/2 ||
+            Math.abs(a.y-b.y) > (a.h+b.h+0.34*(a.w+b.w))/2) return;
         const dirs = [
           [Math.cos(a.a), Math.sin(a.a)],
           [-Math.sin(a.a), Math.cos(a.a)],
@@ -162,14 +168,16 @@
         for (let s = 0; s < slices; s += 1) {
           const now = performance.now();
           bodies.forEach((b, i) => {
-            if (!b.released && startedAt && now - startedAt > i * 95) dropOne(b);
+            if (!b.released && startedAt && now - startedAt > i * 95) dropOne(b, i);
             if (!b.released || b.grabbed) return;
             b.vy += 2600 * h;
             b.vx *= 1 - Math.min(0.4, 0.55 * h);
             b.va *= 1 - Math.min(0.5, 1.4 * h);
             b.x += b.vx * h;
             b.y += b.vy * h;
-            b.a += b.va * h;
+            // Keep the labels readable, including after a fast throw.
+            b.a = Math.max(-0.34, Math.min(0.34, b.a + b.va * h));
+            if (Math.abs(b.a) >= 0.34) b.va *= -0.15;
             const speed = Math.hypot(b.vx, b.vy);
             if (speed > 1600) {
               b.vx = b.vx / speed * 1600;
@@ -187,22 +195,32 @@
       }
 
       function frame(now) {
-        requestAnimationFrame(frame);
-        if (!running) {
-          last = now;
+        if (!drag && now > awakeUntil) {
+          running = false;
           return;
         }
+        requestAnimationFrame(frame);
         const dt = Math.min(0.033, Math.max(0.001, (now - last) / 1000));
         last = now;
         step(dt);
       }
 
+      function wake() {
+        awakeUntil = performance.now() + 5000;
+        if (!running) {
+          running = true;
+          last = performance.now();
+          requestAnimationFrame(frame);
+        }
+      }
+
       function beginDrop() {
+        dropOffset = Math.random();
         bodies.forEach(park);
         bodies.forEach(paint);
         world.classList.add("is-live");
         startedAt = performance.now();
-        running = true;
+        wake();
       }
 
       function point(event) {
@@ -212,11 +230,12 @@
 
       world.addEventListener("pointerdown", (event) => {
         const chip = event.target.closest(".tool-chip");
-        if (!chip) return;
+        if (!chip || drag || event.button !== 0) return;
         const body = bodies.find((item) => item.el === chip);
         if (!body || !body.released) return;
         const p = point(event);
         drag = { body, id: event.pointerId, ox: p.x - body.x, oy: p.y - body.y, t: performance.now() };
+        wake();
         body.grabbed = true;
         body.vx = 0;
         body.vy = 0;
@@ -230,8 +249,8 @@
         const p = point(event);
         const now = performance.now();
         const dt = Math.max(0.016, (now - drag.t) / 1000);
-        const x = p.x - drag.ox;
-        const y = p.y - drag.oy;
+        const x = Math.max(drag.body.w/2, Math.min(world.clientWidth-drag.body.w/2, p.x-drag.ox));
+        const y = Math.max(drag.body.h/2, Math.min(world.clientHeight-drag.body.h/2, p.y-drag.oy));
         drag.body.vx = Math.max(-1600, Math.min(1600, (x - drag.body.x) / dt));
         drag.body.vy = Math.max(-1600, Math.min(1600, (y - drag.body.y) / dt));
         drag.body.va = drag.body.vx * 0.003;
@@ -243,6 +262,10 @@
 
       function release(event) {
         if (!drag || event.pointerId !== drag.id) return;
+        if (performance.now() - drag.t > 90 || event.type === "pointercancel") {
+          drag.body.vx = drag.body.vy = drag.body.va = 0;
+        }
+        wake();
         drag.body.grabbed = false;
         drag.body.el.classList.remove("is-grabbed");
         drag = null;
@@ -250,6 +273,7 @@
 
       world.addEventListener("pointerup", release);
       world.addEventListener("pointercancel", release);
+      world.addEventListener("lostpointercapture", release);
       reset.addEventListener("click", () => {
         drag = null;
         beginDrop();
@@ -258,7 +282,6 @@
       bodies.forEach(park);
       bodies.forEach(paint);
       world.classList.add("is-live");
-      requestAnimationFrame(frame);
 
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver((entries) => {
@@ -272,6 +295,7 @@
       }
 
       window.addEventListener("resize", () => {
+        if (startedAt) wake();
         bodies.forEach((b) => {
           measure(b);
           solveWalls(b);
@@ -281,4 +305,22 @@
     }
   }
 
+})();
+
+(() => {
+  const links = [...document.querySelectorAll(".project-index nav a")];
+  const targets = links.map(link => document.querySelector(link.hash));
+  function highlight() {
+    let current = 0;
+    targets.forEach((target, i) => {
+      if (target.getBoundingClientRect().top <= innerHeight * 0.42) current = i;
+    });
+    links.forEach((link,i) => {
+      if (current === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", highlight, {passive:true});
+  window.addEventListener("resize", highlight);
+  highlight();
 })();
