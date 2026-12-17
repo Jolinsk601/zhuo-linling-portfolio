@@ -359,7 +359,7 @@
     .v2-card:hover h3, .v2-card:focus-visible h3 { color: var(--violet); }
     .v2-card:hover .v2-arrow { transform: translate(2px,-2px); }
     .v2-card img { transition: transform 400ms ease; }
-    .v2-card:hover .v2-cover img { transform: scale(1.03); }
+    .v2-card:hover .v2-cover:not(.aigc-stage) img { transform: scale(1.03); }
     .cover-aigc { display: flex; flex-direction: column; justify-content: space-between; padding: 32px; color: #fff; background: var(--ink); }
     .cover-aigc b { font-size: clamp(64px, 8vw, 128px); line-height: 1; letter-spacing: -.03em; }
     .cover-aigc .v2-tags { position: static; }
@@ -468,155 +468,406 @@
     .tool-chip.is-ink .mark { background: #fff; }
     .toolbox-world:not(.is-live) .tool-chip { opacity: 0; }
 
-    .v2-cover.aigc-demo {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 12px;
-      height: auto;
-      min-height: 0;
-      padding: 16px;
+
+    .aigc-stage {
+      --gold: #f5d08a;
+      --ink-soft: #5a5d6e;
+      --green: #34d399;
+      --violet: #8b7bff;
+    }
+
+    .v2-cover.aigc-stage {
       aspect-ratio: auto;
-      color: var(--ink);
-      background: #e9e6f8;
+      display: block;
+      padding: 0;
+      background: transparent;
     }
-    .v2-cover.aigc-demo b {
-      font-size: inherit;
-      font-weight: 800;
-      line-height: inherit;
-      letter-spacing: 0;
-    }
-    .aigc-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .aigc-tabs button {
-      min-height: 32px;
-      padding: 0 8px;
-      border: 0;
-      border-radius: 999px;
-      background: #fff;
-      color: var(--ink);
-      font: 700 12px/1 inherit;
-      cursor: pointer;
-      transition: transform 120ms ease, background-color 150ms ease-out, color 150ms ease-out;
-    }
-    .aigc-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--lime); border-color: var(--ink); }
-    .aigc-tabs button:active { transform: scale(0.96); }
-    .aigc-viewport { position: relative; }
-    .aigc-act {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .aigc-demo[data-act="1"] .aigc-act[data-panel="1"],
-    .aigc-demo[data-act="2"] .aigc-act[data-panel="2"],
-    .aigc-demo[data-act="3"] .aigc-act[data-panel="3"],
-    .aigc-demo[data-act="4"] .aigc-act[data-panel="4"] { display: flex; }
-    .field, .style-row, .price-grid, .prompt, .pipe, .checks, .lib-head, .lib-tags, .lib-grid { flex: 0 0 auto; }
-    .aigc-kicker { margin: 0; color: rgba(17,18,24,.5); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
-    .price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .price-grid span, .style-pick, .gen {
+    .aigc-stage .aigc-stage-bar {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 32px;
-      padding: 4px 8px;
-      border: 0;
-      border-radius: 999px;
-      background: #fff;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
+      justify-content: flex-end;
+      margin-bottom: 12px;
     }
-    .price-grid .is-run { animation: aigc-pick .4s ease forwards; }
-    .field, .style-row { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 16px; background: #fff; font-size: 12px; font-weight: 700; }
-    .field span, .style-row > span { color: rgba(17,18,24,.5); font-weight: 700; }
-    .style-row em { color: rgba(17,18,24,.42); font-style: normal; font-size: 11px; font-weight: 700; }
-    .style-row { justify-content: flex-start; }
-    .style-pick { min-height: 26px; margin-left: auto; }
-    .style-pick.is-run { animation: aigc-pick .4s ease forwards; }
-    .type { display: inline-block; overflow: hidden; width: 0; color: var(--ink); white-space: nowrap; vertical-align: bottom; border-right: 1.5px solid var(--violet); }
-    .type::before { content: attr(data-text); }
-    .type.c4.is-run { animation: aigc-type4 .8s steps(4, end) forwards; }
-    .type.c8.is-run { animation: aigc-type8 1.15s steps(8, end) forwards; }
-    .gen { align-self: flex-start; min-width: 112px; margin-top: auto; color: rgba(17,18,24,.45); }
-    .gen.is-run { animation: aigc-gen .35s ease forwards; }
-    .prompt {
-      margin: 0;
-      padding: 12px 16px;
-      border-radius: 16px;
-      background: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.65;
-    }
-    .prompt mark { padding: 0 4px; border-radius: 4px; background: transparent; color: inherit; }
-    .prompt mark.is-run { animation: aigc-mark .35s ease forwards; }
-    .aigc-note { margin: 0; color: rgba(17,18,24,.55); font-size: 11px; font-weight: 700; }
-    .pipe { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .pipe li {
-      padding: 8px 12px;
-      border-radius: 16px;
-      background: #fff;
-      color: rgba(17,18,24,.45);
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-    .pipe li.is-run { animation: aigc-pipe .45s ease forwards; }
-    .film {
-      position: relative;
-      flex: 1;
-      min-height: 210px;
-      overflow: hidden;
-      border-radius: 16px;
-      background: var(--ink);
-    }
-    .film img, .shot img { width: 100%; height: 100%; object-fit: cover; }
-    .film strong {
-      position: absolute;
-      left: 0; right: 0; bottom: 18px;
-      color: var(--lime);
-      font-size: clamp(32px, 4vw, 48px);
-      font-weight: 800;
-      letter-spacing: -.02em;
-      text-align: center;
-    }
-    .dust { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #f8e7a8; opacity: 0; }
-    .dust.is-run { animation: aigc-dust 1.8s ease-in-out infinite; }
-    .checks { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
-    .checks li { opacity: 0; color: rgba(17,18,24,.35); font-size: 12px; font-weight: 800; transform: translateY(6px); }
-    .checks li.is-run { animation: aigc-check .35s ease forwards; }
-    .fly-row { display: flex; gap: 8px; height: 44px; }
-    .fly-row .shot { width: 44px; border-radius: 8px; transform: translate(80px, -20px) scale(.7); opacity: 0; }
-    .fly-row .shot.is-run { animation: aigc-fly .5s cubic-bezier(.2,.7,.2,1) forwards; }
-    .shot { position: relative; display: block; overflow: hidden; background: #ddd; }
-    .shot-qixi { background: linear-gradient(160deg, #1a1030, #6b3a1f 42%, #e7c36a); }
-    .shot-crown { background: linear-gradient(160deg, #2a2118, #c9a24a); }
-    .shot-cat { background: linear-gradient(160deg, #ffd6e8, #fff4ea); }
-    .shot-car { background: linear-gradient(160deg, #07111f, #1d4ed8 48%, #22d3ee); }
-    .lib-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 12px; font-weight: 800; }
-    .lib-head span { color: rgba(17,18,24,.5); font-size: 11px; }
-    .lib-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-    .lib-tags i { padding: 3px 8px; border: 1px solid rgba(17,18,24,.1); border-radius: 999px; background: #fff; font-style: normal; font-size: 10px; font-weight: 800; }
-    .lib-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-content: start; min-height: 0; }
-    .gift { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #fff; }
-    .gift .shot { aspect-ratio: 16 / 10; }
-    .gift .meta { display: flex; flex-direction: column; gap: 4px; padding: 8px; }
-    .gift b { font-size: 13px; line-height: 1.2; white-space: nowrap; }
-    .gift em { color: var(--violet); font-style: normal; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .gift p, .gift small, .gift .tag { margin: 0; color: rgba(17,18,24,.62); font-size: 10px; font-weight: 700; line-height: 1.35; }
-    .gift.is-landed { outline: 2px solid var(--lime); outline-offset: -2px; }
-    .gift.is-landed.is-run { animation: aigc-land .45s ease; }
-    @keyframes aigc-pick { to { background: var(--ink); color: var(--lime); border-color: var(--ink); } }
-    @keyframes aigc-type4 { to { width: 4.6em; border-color: transparent; } }
-    @keyframes aigc-type8 { to { width: 10.5em; border-color: transparent; } }
-    @keyframes aigc-gen { to { background: var(--lime); color: var(--ink); } }
-    @keyframes aigc-mark { to { background: var(--lime); color: var(--ink); } }
-    @keyframes aigc-pipe { to { background: var(--ink); color: var(--paper); } }
-    @keyframes aigc-check { to { opacity: 1; color: var(--ink); transform: none; } }
-    @keyframes aigc-fly { to { opacity: 1; transform: none; } }
-    @keyframes aigc-land { from { transform: translateY(-10px) scale(.96); } to { transform: none; } }
-    @keyframes aigc-dust { 0%, 100% { opacity: 0; transform: translateY(8px); } 50% { opacity: .9; transform: translateY(-16px); } }
+  .aigc-stage .ctrl-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .aigc-stage .step-jump {
+    border: 1px solid rgba(17, 18, 24, 0.12);
+    background: #fff;
+    color: var(--ink-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .aigc-stage .step-jump:hover, .aigc-stage .step-jump.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .aigc-stage .project-card {
+    background: #fff;
+    border: 1px solid rgba(17, 18, 24, 0.09);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 28px 64px -24px rgba(17, 18, 24, 0.16);
+  }
+
+  /* =============================================
+     STAGE (4-Act Continuous Visual Story)
+     ============================================= */
+  .aigc-stage .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9.8;
+    min-height: 420px;
+    background: radial-gradient(ellipse at 50% 0%, #191b2e 0%, #0b0c14 68%, #07080d 100%);
+    overflow: hidden;
+    color: #f6f6f2;
+    isolation: isolate;
+  }
+  .aigc-stage .stage-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 85%);
+    z-index: 1; pointer-events: none;
+  }
+
+  /* Top status pill */
+  .aigc-stage .stage-topbar {
+    position: absolute; top: 14px; left: 18px; right: 18px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; color: rgba(255,255,255,0.55);
+  }
+  .aigc-stage .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 999px;
+    background: rgba(12, 14, 22, 0.74);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    color: rgba(255,255,255,0.9); font-weight: 600;
+  }
+  .aigc-stage .status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 8px var(--gold);
+  }
+  .aigc-stage .stage[data-act="4"] .status-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  /* =============================================
+     ACT 1: STRUCTURED FORM (PRD 4.1)
+     ============================================= */
+  .aigc-stage .act-form {
+    position: absolute; inset: 0; z-index: 6;
+    display: flex; align-items: center; justify-content: center;
+    padding: 50px 28px 24px;
+    opacity: 0; transform: translateY(10px) scale(0.98);
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aigc-stage .stage[data-act="1"] .act-form {
+    opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+  }
+  .aigc-stage .form-card {
+    width: 100%; max-width: 600px;
+    background: rgba(18, 20, 32, 0.9);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.52);
+    display: flex; flex-direction: column; gap: 13px;
+  }
+  .aigc-stage .f-row { display: flex; flex-direction: column; gap: 6px; }
+  .aigc-stage .f-label {
+    font-size: 11px; color: rgba(255,255,255,0.55); font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .aigc-stage .f-label em { font-style: normal; font-size: 10px; color: rgba(255,255,255,0.35); }
+  .aigc-stage .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .aigc-stage .tier-opt {
+    padding: 8px 10px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.03);
+    font-size: 11.5px; color: rgba(255,255,255,0.55);
+    transition: all 0.28s ease;
+  }
+  .aigc-stage .tier-opt small { display: block; font-size: 10px; opacity: 0.65; margin-top: 2px; }
+  .aigc-stage .tier-opt.selected {
+    border-color: rgba(245, 208, 138, 0.8);
+    background: rgba(245, 208, 138, 0.12);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(245, 208, 138, 0.16);
+  }
+  .aigc-stage .tier-opt.selected small { color: var(--gold); opacity: 1; }
+
+  .aigc-stage .inputs-2col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; }
+  .aigc-stage .f-input {
+    height: 36px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(10, 12, 20, 0.72);
+    padding: 0 12px; display: flex; align-items: center;
+    font-size: 12.5px; color: #fff; font-weight: 500;
+    transition: border-color 0.25s ease;
+  }
+  .aigc-stage .f-input.typing { border-color: rgba(245, 208, 138, 0.6); }
+  .aigc-stage .f-cursor {
+    display: inline-block; width: 1.5px; height: 13px; background: var(--gold);
+    margin-left: 2px; animation: blink 0.8s step-end infinite;
+  }
+  .aigc-stage .f-cursor.hidden { display: none; }@keyframes blink { 50% { opacity: 0; } }
+  
+
+  .aigc-stage .style-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-top: 2px;
+  }
+  .aigc-stage .style-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .aigc-stage .st-chip {
+    padding: 5px 10px; border-radius: 999px; font-size: 11px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    color: rgba(255,255,255,0.52);
+    transition: all 0.25s ease;
+  }
+  .aigc-stage .st-chip.selected {
+    border-color: rgba(139, 123, 255, 0.75);
+    background: rgba(139, 123, 255, 0.2);
+    color: #fff; font-weight: 600;
+  }
+  .aigc-stage .gen-btn {
+    padding: 8px 18px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.45);
+    transition: all 0.25s ease;
+  }
+  .aigc-stage .gen-btn.lit {
+    background: linear-gradient(135deg, #f5d08a, #d89d47);
+    color: #14110b;
+    box-shadow: 0 0 22px rgba(245, 208, 138, 0.45);
+    transform: scale(0.97);
+  }
+
+  /* =============================================
+     ACT 2: AUTO-ASSEMBLED PROMPT + V2 PIPELINE
+     ============================================= */
+  .aigc-stage .act-pipeline {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 48px 28px 28px; gap: 22px;
+    opacity: 0; transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  }
+  .aigc-stage .stage[data-act="2"] .act-pipeline {
+    opacity: 1; transform: translateY(0); pointer-events: auto;
+  }
+  .aigc-stage .stage[data-act="3"] .act-pipeline,
+  .aigc-stage .stage[data-act="4"] .act-pipeline {
+    opacity: 0; transform: scale(0.95) translateY(-10px); filter: blur(6px);
+  }
+
+  .aigc-stage .assembled-box {
+    width: 100%; max-width: 630px;
+    background: rgba(20, 22, 36, 0.9);
+    border: 1px solid rgba(245, 208, 138, 0.42);
+    border-radius: 15px;
+    padding: 12px 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(245, 208, 138, 0.08);
+  }
+  .aigc-stage .assembled-head {
+    font-size: 10.5px; color: var(--gold); font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px; letter-spacing: 0.03em;
+  }
+  .aigc-stage .assembled-head span:last-child { color: rgba(255,255,255,0.45); font-weight: 500; }
+  .aigc-stage .assembled-text {
+    font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.92);
+  }
+  .aigc-stage .hl {
+    color: var(--gold); font-weight: 700;
+    background: rgba(245, 208, 138, 0.12);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .aigc-stage .hl-v {
+    color: #c5bcff; font-weight: 600;
+    background: rgba(139, 123, 255, 0.18);
+    padding: 1px 5px; border-radius: 4px;
+  }
+
+  .aigc-stage .pipeline-wrap { width: 100%; max-width: 630px; position: relative; }
+  .aigc-stage .track-line-bg {
+    position: absolute; top: 22px; left: 68px; right: 68px; height: 2px;
+    background: rgba(255,255,255,0.08); z-index: 1; border-radius: 2px; overflow: hidden;
+  }
+  .aigc-stage .track-line-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #8b7bff, #f5d08a, #fff3d1);
+    box-shadow: 0 0 12px rgba(245, 208, 138, 0.8);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aigc-stage .nodes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; z-index: 2; }
+  .aigc-stage .node { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9px; }
+  .aigc-stage .node-orb {
+    width: 44px; height: 44px; border-radius: 13px;
+    background: #131521; border: 1px solid rgba(255,255,255,0.1);
+    display: grid; place-items: center; font-size: 13px; font-weight: 700;
+    color: rgba(255,255,255,0.35); transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aigc-stage .node.active .node-orb {
+    border-color: rgba(245, 208, 138, 0.85); color: var(--gold);
+    background: linear-gradient(145deg, #252236, #181624);
+    box-shadow: 0 0 22px rgba(245, 208, 138, 0.32); transform: translateY(-3px) scale(1.05);
+  }
+  .aigc-stage .node.done .node-orb { border-color: rgba(245, 208, 138, 0.45); color: var(--gold); background: rgba(245, 208, 138, 0.09); }
+  .aigc-stage .node-card {
+    width: 100%; background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 10px 10px; transition: all 0.35s ease;
+  }
+  .aigc-stage .node.active .node-card { background: rgba(245,208,138,0.07); border-color: rgba(245,208,138,0.32); }
+  .aigc-stage .node.done .node-card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.11); }
+  .aigc-stage .node-title { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .aigc-stage .node.active .node-title, .aigc-stage .node.done .node-title { color: #fff; }
+  .aigc-stage .node-detail { font-size: 10.5px; line-height: 1.45; color: rgba(255,255,255,0.28); }
+  .aigc-stage .node.active .node-detail { color: var(--gold); }
+  .aigc-stage .node.done .node-detail { color: rgba(255,255,255,0.62); }
+
+  /* =============================================
+     ACT 3: QIXI GIFT PREVIEW + PRD APPROVAL BAR
+     ============================================= */
+  .aigc-stage .act-preview {
+    position: absolute; inset: 0; z-index: 8;
+    opacity: 0; transform: scale(1.04); pointer-events: none;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aigc-stage .stage[data-act="3"] .act-preview { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .aigc-stage .stage[data-act="4"] .act-preview {
+    opacity: 0; transform: scale(0.32) translate(-72%, -18%); border-radius: 28px; pointer-events: none;
+  }
+
+  .aigc-stage .qixi-cg {
+    position: absolute; inset: -3%; width: 106%; height: 106%;
+    object-fit: cover; object-position: center 42%; z-index: 1;
+    transform: scale(1.0); transition: transform 4.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .aigc-stage .stage[data-act="3"] .qixi-cg { transform: scale(1.08); }
+  .aigc-stage .qixi-vignette {
+    position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(180deg, rgba(7,9,23,0.38) 0%, transparent 28%, transparent 60%, rgba(7,9,23,0.84) 100%);
+  }
+  .aigc-stage #qixiCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+  .aigc-stage .qixi-title-wrap {
+    position: absolute; left: 0; right: 0; bottom: 68px; z-index: 6; text-align: center;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  }
+  .aigc-stage .stage[data-act="3"] .qixi-title-wrap { opacity: 1; transform: translateY(0); }
+  .aigc-stage .qixi-title {
+    font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(30px, 4.4vw, 42px); font-weight: 700;
+    letter-spacing: 0.24em; padding-left: 0.24em;
+    background: linear-gradient(180deg, #fffaf0 0%, #f5d08a 52%, #c98932 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(245, 208, 138, 0.45));
+  }
+
+  .aigc-stage .approve-dock {
+    position: absolute; left: 50%; bottom: 18px;
+    transform: translateX(-50%) translateY(16px); z-index: 12;
+    background: rgba(13, 15, 24, 0.88); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+    padding: 7px 14px; display: flex; align-items: center; gap: 9px;
+    font-size: 11px; white-space: nowrap;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    opacity: 0; transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aigc-stage .approve-dock.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .aigc-stage .ap-step { display: inline-flex; align-items: center; gap: 4px; color: rgba(255,255,255,0.42); transition: color 0.3s ease; }
+  .aigc-stage .ap-step.ok { color: #fff; font-weight: 600; }
+  .aigc-stage .ap-step.ok .chk { color: var(--green); }
+  .aigc-stage .ap-sep { color: rgba(255,255,255,0.22); }
+
+  /* =============================================
+     ACT 4: GIFT LIBRARY (Sorted by Created Time + Fixed 5 Semantic Tags)
+     ============================================= */
+  .aigc-stage .act-library {
+    position: absolute; inset: 0; z-index: 10;
+    padding: 52px 20px 18px; display: flex; flex-direction: column; gap: 12px;
+    background: radial-gradient(circle at 18% 22%, rgba(245, 208, 138, 0.12), transparent 45%), #0d0f18;
+    opacity: 0; transform: translateY(14px); pointer-events: none;
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aigc-stage .stage[data-act="4"] .act-library { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  .aigc-stage .lib-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .aigc-stage .lib-title { font-size: 13px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .aigc-stage .sort-badge {
+    font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,0.62);
+    background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px;
+  }
+  .aigc-stage .tax-bar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 10px; color: rgba(255,255,255,0.45); }
+  .aigc-stage .tax-chip {
+    padding: 2px 7px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.68); background: rgba(255,255,255,0.03);
+  }
+  .aigc-stage .tax-chip.hi {
+    border-color: rgba(245, 208, 138, 0.55); color: var(--gold);
+    background: rgba(245, 208, 138, 0.12); font-weight: 700;
+  }
+
+  .aigc-stage .lib-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; min-height: 0; }
+  .aigc-stage .g-item {
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aigc-stage .g-item.is-new {
+    border-color: rgba(245, 208, 138, 0.72);
+    background: rgba(245, 208, 138, 0.06);
+    box-shadow: 0 0 28px rgba(245, 208, 138, 0.18), inset 0 1px 0 rgba(245,208,138,0.28);
+    transform: scale(0.92); opacity: 0;
+  }
+  .aigc-stage .stage[data-act="4"] .g-item.is-new { transform: scale(1); opacity: 1; transition-delay: 0.18s; }
+
+  .aigc-stage .g-thumb { position: relative; flex: 1; min-height: 165px; overflow: hidden; }
+  .aigc-stage .g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .aigc-stage .new-pill {
+    position: absolute; top: 7px; left: 7px; background: var(--gold); color: #14110b;
+    font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .aigc-stage .time-pill {
+    position: absolute; top: 7px; right: 7px; background: rgba(10, 12, 20, 0.72);
+    color: rgba(255,255,255,0.82); font-size: 9.5px; padding: 2px 6px;
+    border-radius: 6px; backdrop-filter: blur(6px);
+  }
+  .aigc-stage .g-info { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 0 0 auto; }
+  .aigc-stage .g-name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+  .aigc-stage .g-name { font-size: 12.5px; font-weight: 700; color: #fff; }
+  .aigc-stage .g-price { font-size: 11px; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+  .aigc-stage .g-scene { font-size: 10.5px; color: rgba(255,255,255,0.58); }
+  .aigc-stage .g-tags { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .aigc-stage .sem-tag {
+    font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 5px;
+    background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.78);
+  }
+  .aigc-stage .g-item.is-new .sem-tag { background: rgba(245, 208, 138, 0.16); color: var(--gold); }
+
+  .aigc-stage .progress-rail { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.08); z-index: 35; }
+  .aigc-stage .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #8b7bff, #f5d08a, #34d399); }@media (max-width: 680px) {
+    .aigc-stage .lib-grid { grid-template-columns: repeat(2, 1fr); }
+    .aigc-stage .inputs-2col, .aigc-stage .tier-grid, .aigc-stage .nodes-grid { grid-template-columns: 1fr; }
+    .aigc-stage .track-line-bg { display: none; }
+    .aigc-stage .stage { aspect-ratio: auto; min-height: 540px; }
+  }
 
     @media (max-width: 1000px) {
       .v2-featured, .v2-small { grid-template-columns: 1fr; }
@@ -675,15 +926,9 @@
       .pill { min-height: 40px; padding: 0 13px; font-size: 10px; }
       .hero-footer { right: 18px; bottom: 26px; font-size: 8px; }
       .content-section { padding: 96px var(--page-pad); }
-      .toolbox-head, .toolbox-actions, .lib-head, .style-row { flex-wrap: wrap; }
+      .toolbox-head, .toolbox-actions { flex-wrap: wrap; }
       .toolbox-head { align-items: flex-start; }
       .toolbox-hint { white-space: normal; }
-      .price-grid { grid-template-columns: 1fr 1fr; }
-      .film { min-height: 168px; }
-      .gift b { font-size: 11px; }
-      .gift em { font-size: 11px; }
-      .aigc-tabs button { font-size: 10px; }
-      .prompt, .pipe li { font-size: 11px; }
     }
 
     @media (max-width: 430px) {
@@ -812,83 +1057,211 @@
         </header>
         <div class="v2-featured" data-reveal>
           <a class="v2-card" href="projects/aigc-platform/">
-            <div class="v2-cover cover-aigc aigc-demo" id="aigcDemo" data-act="1">
-              <div class="aigc-tabs" role="tablist" aria-label="AIGC 生产四幕">
-                <button type="button" data-act="1" aria-pressed="true">01 提需</button>
-                <button type="button" data-act="2" aria-pressed="false">02 管线</button>
-                <button type="button" data-act="3" aria-pressed="false">03 成片</button>
-                <button type="button" data-act="4" aria-pressed="false">04 礼物库</button>
+            <div class="v2-cover aigc-stage">
+          <div class="aigc-stage-bar">
+            <div class="ctrl-group">
+              <button type="button" class="step-jump" data-jump="1">1.结构化提需</button>
+              <button type="button" class="step-jump" data-jump="2">2.自动拼装与编排</button>
+              <button type="button" class="step-jump" data-jump="3">3.成片与入库</button>
+              <button type="button" class="step-jump" data-jump="4">4.落位礼物库</button>
+            </div>
+          </div>
+          <div class="stage" id="stage" data-act="1">
+
+      <div class="stage-grid"></div>
+
+      <div class="stage-topbar">
+        <span class="status-pill"><span class="status-dot"></span><span id="phaseLabel">1/4 · 运营结构化提需表单</span></span>
+        <span style="font-family:monospace;">AIGC WORKBENCH</span>
+      </div>
+
+      <!-- ACT 1: STRUCTURED FORM (PRD 4.1) -->
+      <div class="act-form">
+        <div class="form-card">
+          <div class="f-row">
+            <div class="f-label">① 价格档位 <em>(必选 · 自动决定路由管线)</em></div>
+            <div class="tier-grid">
+              <div class="tier-opt">低价<small>100元以下</small></div>
+              <div class="tier-opt">中价<small>100~500元</small></div>
+              <div class="tier-opt" id="tierL3">中高价<small>501~999元</small></div>
+              <div class="tier-opt">高价<small>1000元以上</small></div>
+            </div>
+          </div>
+
+          <div class="inputs-2col">
+            <div class="f-row">
+              <div class="f-label">② 画面主元素 <em>(必填)</em></div>
+              <div class="f-input" id="boxMain"><span id="txtMain"></span><span class="f-cursor hidden" id="curMain"></span></div>
+            </div>
+            <div class="f-row">
+              <div class="f-label">③ 次元素 / 氛围 <em>(必填)</em></div>
+              <div class="f-input" id="boxSub"><span id="txtSub"></span><span class="f-cursor hidden" id="curSub"></span></div>
+            </div>
+          </div>
+
+          <div class="f-row">
+            <div class="f-label">④ 风格 / 模板 <em>(选填 · 可不选走默认)</em></div>
+            <div class="style-row">
+              <div class="style-chips">
+                <span class="st-chip">默认不选</span>
+                <span class="st-chip" id="styleGold">国风鎏金</span>
+                <span class="st-chip">甜宠治愈</span>
+                <span class="st-chip">赛博霓虹</span>
               </div>
-              <div class="aigc-viewport">
-                <div class="aigc-act" data-panel="1">
-                  <p class="aigc-kicker">01 · 结构化提需</p>
-                  <div class="price-grid" role="radiogroup" aria-label="价格带">
-                    <span>低价 (100元以下)</span>
-                    <span>中价 (100~500元)</span>
-                    <span class="price-on" data-replay style="animation-delay:.35s">中高价 (501~999元)</span>
-                    <span>高价 (1000元以上)</span>
-                  </div>
-                  <div class="field"><span>画面主元素</span><b class="type c4" data-replay data-text="牛郎织女" style="animation-delay:.7s"></b></div>
-                  <div class="field"><span>次元素</span><b class="type c8" data-replay data-text="鹊桥、星河、喜鹊" style="animation-delay:1.35s"></b></div>
-                  <div class="style-row"><span>风格 / 模板</span><em>选填 · 可不选</em><i class="style-pick" data-replay style="animation-delay:2.45s">国风鎏金</i></div>
-                  <span class="gen" data-replay style="animation-delay:3.05s">开始生成</span>
-                </div>
-                <div class="aigc-act" data-panel="2">
-                  <p class="aigc-kicker">02 · 自动拼装 PROMPT</p>
-                  <p class="prompt">价格带 <mark data-replay style="animation-delay:.15s">520 元</mark> · 场景 <mark data-replay style="animation-delay:.4s">中高价全屏 · 古风七夕</mark><br>主元素 <mark data-replay style="animation-delay:.7s">牛郎织女</mark> · 次元素 <mark data-replay style="animation-delay:.95s">鹊桥、星河、喜鹊</mark> · 风格 <mark data-replay style="animation-delay:1.2s">国风鎏金</mark></p>
-                  <p class="aigc-note">自动注入留白与 Alpha 通道约束</p>
-                  <ol class="pipe">
-                    <li data-replay style="animation-delay:.45s">01 路由 V2 · 分镜（命中中高价 V2 管线 / 三幕分镜 10s）</li>
-                    <li data-replay style="animation-delay:1.35s">02 关键帧锁定（F0–F3 锚点静帧 / 设计师把关锁定 ✓）</li>
-                    <li data-replay style="animation-delay:2.25s">03 首尾帧串联（无缝生成 .vap / 3.8MB ≤ 5MB 合规）</li>
-                  </ol>
-                </div>
-                <div class="aigc-act" data-panel="3">
-                  <p class="aigc-kicker">03 · 古风七夕成片</p>
-                  <div class="film shot-qixi">
-                    <img src="assets/home/gift-qixi.webp" alt="古风七夕成片" onerror="this.remove()">
-                    <i class="dust" data-replay style="left:12%;top:30%;animation-delay:.1s"></i>
-                    <i class="dust" data-replay style="left:28%;top:58%;animation-delay:.4s"></i>
-                    <i class="dust" data-replay style="left:46%;top:24%;animation-delay:.2s"></i>
-                    <i class="dust" data-replay style="left:63%;top:48%;animation-delay:.6s"></i>
-                    <i class="dust" data-replay style="left:78%;top:32%;animation-delay:.3s"></i>
-                    <i class="dust" data-replay style="left:86%;top:64%;animation-delay:.8s"></i>
-                    <strong>七夕快乐</strong>
-                  </div>
-                  <ul class="checks">
-                    <li data-replay style="animation-delay:.55s">✓ 派生全规格 (面板/横幅/.vap)</li>
-                    <li data-replay style="animation-delay:1.25s">✓ 审核入库（携带语义标签）</li>
-                  </ul>
-                  <div class="fly-row" aria-hidden="true">
-                    <span class="shot shot-qixi" data-replay style="animation-delay:1.7s"><img src="assets/home/gift-qixi.webp" alt="" onerror="this.remove()"></span>
-                    <span class="shot shot-crown" data-replay style="animation-delay:1.9s"><img src="assets/home/gift-crown.webp" alt="" onerror="this.remove()"></span>
-                    <span class="shot shot-cat" data-replay style="animation-delay:2.1s"><img src="assets/home/gift-cat.webp" alt="" onerror="this.remove()"></span>
-                    <span class="shot shot-car" data-replay style="animation-delay:2.3s"><img src="assets/home/gift-car.webp" alt="" onerror="this.remove()"></span>
-                  </div>
-                </div>
-                <div class="aigc-act" data-panel="4">
-                  <div class="lib-head"><b>直播间礼物库 · 按创建时间倒序 ↓</b><span>固定 5 套语义标签</span></div>
-                  <div class="lib-tags"><i>浪漫国风</i><i>甜宠治愈</i><i>赛博炫酷</i><i>荣耀尊享</i><i>节日限定</i></div>
-                  <div class="lib-grid">
-                    <article class="gift is-landed" data-replay>
-                      <span class="shot shot-qixi"><img src="assets/home/gift-qixi.webp" alt="" onerror="this.remove()"></span>
-                      <div class="meta"><b>鹊桥星河</b><em>520 元</em><p>适用：七夕全屏大礼 · 中高价</p><small>刚刚入库</small><span class="tag">浪漫国风 / 节日限定</span></div>
-                    </article>
-                    <article class="gift">
-                      <span class="shot shot-crown"><img src="assets/home/gift-crown.webp" alt="" onerror="this.remove()"></span>
-                      <div class="meta"><b>星曜皇冠</b><em>188 元</em><p>适用：周星打榜冠名 · 中价</p><small>2小时前</small><span class="tag">荣耀尊享</span></div>
-                    </article>
-                    <article class="gift">
-                      <span class="shot shot-cat"><img src="assets/home/gift-cat.webp" alt="" onerror="this.remove()"></span>
-                      <div class="meta"><b>奶糖招财猫</b><em>6 元</em><p>适用：日常破冰连击 · 低价</p><small>昨天</small><span class="tag">甜宠治愈</span></div>
-                    </article>
-                    <article class="gift">
-                      <span class="shot shot-car"><img src="assets/home/gift-car.webp" alt="" onerror="this.remove()"></span>
-                      <div class="meta"><b>量子超跑</b><em>1314 元</em><p>适用：高价全屏进场 · 高价</p><small>3天前</small><span class="tag">赛博炫酷 / 荣耀尊享</span></div>
-                    </article>
-                  </div>
-                </div>
+              <span class="gen-btn" id="genBtn">开始生成 ✦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 2: AUTO-ASSEMBLED PROMPT + V2 PIPELINE -->
+      <div class="act-pipeline">
+        <div class="assembled-box">
+          <div class="assembled-head">
+            <span>✦ 中台自动拼装标准化 Prompt</span>
+            <span>自动注入防截断留白 &amp; Alpha 通道约束</span>
+          </div>
+          <div class="assembled-text">
+            帮我生成一个价值 <span class="hl">520 元</span> 的 <span class="hl-v">中高价全屏 · 古风七夕</span> 礼物，主元素为 <span class="hl">牛郎织女</span>，次元素为 <span class="hl">鹊桥、星河、喜鹊</span>，视觉风格采用 <span class="hl-v">国风鎏金</span>，输出 10s 三幕全屏动效。
+          </div>
+        </div>
+
+        <div class="pipeline-wrap">
+          <div class="track-line-bg"><div class="track-line-fill" id="trackFill"></div></div>
+          <div class="nodes-grid">
+            <div class="node" id="node0">
+              <div class="node-orb">01</div>
+              <div class="node-card">
+                <div class="node-title">路由 V2 · 分镜</div>
+                <div class="node-detail">命中中高价 V2 管线<br>拆解三幕分镜 (10s)</div>
               </div>
+            </div>
+            <div class="node" id="node1">
+              <div class="node-orb">02</div>
+              <div class="node-card">
+                <div class="node-title">关键帧锁定</div>
+                <div class="node-detail">F0–F3 锚点静帧<br>设计师把关锁定 ✓</div>
+              </div>
+            </div>
+            <div class="node" id="node2">
+              <div class="node-orb">03</div>
+              <div class="node-card">
+                <div class="node-title">首尾帧串联</div>
+                <div class="node-detail">无缝生成 .vap 全屏包<br>3.8MB / ≤5MB 合规</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 3: QIXI FINALE + PRD APPROVAL ORDER -->
+      <div class="act-preview">
+        <img class="qixi-cg" src="assets/home/gift-qixi.webp" alt="古风七夕虚拟礼物动效成片">
+        <div class="qixi-vignette"></div>
+        <canvas id="qixiCanvas"></canvas>
+        <div class="qixi-title-wrap">
+          <div class="qixi-title">七夕快乐</div>
+        </div>
+        <div class="approve-dock" id="approveDock">
+          <span class="ap-step" id="ap1"><span class="chk">✓</span> 派生全规格 (面板/横幅/.vap)</span>
+          <span class="ap-sep">→</span>
+          <span class="ap-step" id="ap2"><span class="chk">✓</span> 审核入库（携带语义标签）</span>
+        </div>
+      </div>
+
+      <!-- ACT 4: LIVE GIFT LIBRARY -->
+      <div class="act-library">
+        <div class="lib-header">
+          <div class="lib-title">
+            直播间礼物库
+            <span class="sort-badge">按创建时间倒序 ↓</span>
+          </div>
+          <div class="tax-bar">
+            <span>全库固定 5 套语义标签：</span>
+            <span class="tax-chip hi">浪漫国风</span>
+            <span class="tax-chip">甜宠治愈</span>
+            <span class="tax-chip">赛博炫酷</span>
+            <span class="tax-chip">荣耀尊享</span>
+            <span class="tax-chip hi">节日限定</span>
+          </div>
+        </div>
+
+        <div class="lib-grid">
+          <div class="g-item is-new">
+            <div class="g-thumb">
+              <img src="assets/home/gift-qixi.webp" alt="鹊桥星河">
+              <span class="new-pill">刚刚入库</span>
+              <span class="time-pill">今天 11:55</span>
+            </div>
+            <div class="g-info">
+              <div class="g-name-row">
+                <span class="g-name">鹊桥星河</span>
+                <span class="g-price">520 元</span>
+              </div>
+              <div class="g-scene">适用：七夕全屏大礼 · 中高价</div>
+              <div class="g-tags">
+                <span class="sem-tag">浪漫国风</span>
+                <span class="sem-tag">节日限定</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-item">
+            <div class="g-thumb">
+              <img src="assets/home/gift-crown.webp" alt="星曜皇冠">
+              <span class="time-pill">2小时前</span>
+            </div>
+            <div class="g-info">
+              <div class="g-name-row">
+                <span class="g-name">星曜皇冠</span>
+                <span class="g-price">188 元</span>
+              </div>
+              <div class="g-scene">适用：周星打榜冠名 · 中价</div>
+              <div class="g-tags">
+                <span class="sem-tag">荣耀尊享</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-item">
+            <div class="g-thumb">
+              <img src="assets/home/gift-cat.webp" alt="奶糖招财猫">
+              <span class="time-pill">昨天</span>
+            </div>
+            <div class="g-info">
+              <div class="g-name-row">
+                <span class="g-name">奶糖招财猫</span>
+                <span class="g-price">6 元</span>
+              </div>
+              <div class="g-scene">适用：日常破冰连击 · 低价</div>
+              <div class="g-tags">
+                <span class="sem-tag">甜宠治愈</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-item">
+            <div class="g-thumb">
+              <img src="assets/home/gift-car.webp" alt="量子超跑">
+              <span class="time-pill">3天前</span>
+            </div>
+            <div class="g-info">
+              <div class="g-name-row">
+                <span class="g-name">量子超跑</span>
+                <span class="g-price">1314 元</span>
+              </div>
+              <div class="g-scene">适用：高价全屏进场 · 高价</div>
+              <div class="g-tags">
+                <span class="sem-tag">赛博炫酷</span>
+                <span class="sem-tag">荣耀尊享</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-rail"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
             </div>
             <div class="v2-cap"><div><small>真实商业项目</small><h3>AIGC 虚拟内容生产平台</h3><p>结构化提需后自动拼装标准 Prompt，按价格带路由 V1/V2 管线；关键帧人机锁定后派生多规格成片，并用固定 5 套语义标签反哺礼物库。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
           </a>
@@ -1200,6 +1573,7 @@
     })();
   </script>
   <script src="js/home-stage.js"></script>
+  <script src="js/aigc-stage.js"></script>
   <script type="module" src="js/home-articles.js"></script>
   <!-- 智能机器人对话入口（暂隐藏，后续如需恢复取消注释即可）
   <script>
