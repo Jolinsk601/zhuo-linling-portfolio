@@ -107,3 +107,22 @@ a.v2-row:hover time:before{content:"● ";color:#97bc00}
  .v2-contact dd{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Explorer signature */
+@media (hover:hover) and (pointer:fine){
+  #projects .v2-card .v2-cover{cursor:url("../assets/view.svg") 32 32,pointer}
+}
+#projects .v2-card:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+#projects .v2-card:is(:hover,:focus-visible) .v2-arrow{
+  background:var(--lime);color:var(--ink);border-radius:50%
+}
+#projects .v2-arrow{flex:none;width:32px;height:32px;display:grid;place-items:center}
+.signature{display:flex;align-items:flex-end;justify-content:space-between;margin:32px 0 16px}
+.signature svg{width:78%;fill:currentColor;font:900 152px Impact,Haettenschweiler,"Arial Narrow",sans-serif}
+.signature .portrait{width:18%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#c8cbe0;position:relative}
+.signature img{width:94%;position:absolute;top:8%;left:3%}
+.page-footer{align-items:center;border-top:1px solid #11121830}
+.page-footer .star-top{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:700}
+.star-top svg{width:48px;color:var(--lime)}
+.star-top:is(:hover,:focus-visible) svg{color:#c8cbe0}
+@media(max-width:720px){.page-footer{align-items:flex-start}}

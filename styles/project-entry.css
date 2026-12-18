@@ -1,0 +1,9 @@
+.project-curtain {
+  position:fixed; inset:0; z-index:2147483647;
+  display:grid; place-content:center; justify-items:center; gap:16px;
+  background:#c9ff3d; color:#111218;
+  font:900 clamp(24px,5vw,80px)/1.16 Arial,"PingFang SC",sans-serif;
+  text-align:center; padding:16px; pointer-events:none;
+}
+.project-curtain::before { content:"✳"; font-size:1.15em; line-height:1 }
+@media(prefers-reduced-motion:reduce){.project-curtain{display:none}}
