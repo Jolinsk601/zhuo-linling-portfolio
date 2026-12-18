@@ -539,6 +539,7 @@
     @media (min-width: 721px) { #writing .v2-head { grid-template-columns: 1.2fr 1fr; } }
   </style>
   <link rel="stylesheet" href="styles/showcase.css">
+  <link rel="stylesheet" href="styles/explorer.css">
 </head>
 <body>
   <header class="site-nav" aria-label="主导航">
@@ -558,34 +559,22 @@
 
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <h1 class="wordmark" id="hero-title">ZHUO LINLING</h1>
-
+      <div class="mast"><h1 id="hero-title">ZHUO LINLING</h1><strong>THE EXPLORER. <i class="spark">✳</i></strong></div>
+      <div class="theatre">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="role"><strong>AI PRODUCT<br>MANAGER</strong>独立产品构建者</div>
+        <div class="motto">✦<br>永葆好奇，<br>永远探索。</div>
       <div class="character-stage" id="characterStage" aria-label="动态 3D 潮玩女孩形象">
         <img class="character-fallback" src="assets/hero-character-still.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
         <canvas id="characterCanvas" aria-hidden="true"></canvas>
-        <video class="source-video" id="characterVideo" data-src="assets/hero-character-v2.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video class="source-video" id="characterVideo" data-src="assets/hero-character-v2.mp4" muted playsinline preload="none" aria-hidden="true"></video>
       </div>
 
-      <div class="positioning">
-        <p class="positioning-role">AI PRODUCT MANAGER · INDEPENDENT BUILDER</p>
-        <p class="positioning-copy"><strong class="explorer-title">THE EXPLORER.</strong>持续探索 AI、产品、商业与自我，<br>将好奇心转化为思考，将想法转化为真实的产品。</p>
+        <span class="hello" hidden>Hi!</span>
+        <a class="down" href="#about" aria-label="向下浏览" hidden>↓</a>
+        <div class="controls" hidden><button id="again" aria-label="重新播放">↻</button><button id="pause" aria-label="暂停">Ⅱ</button></div>
       </div>
-
-      <aside class="profile" aria-label="个人档案">
-        <span class="profile-rule" aria-hidden="true"></span>
-        <dl class="profile-list">
-          <div class="profile-row"><dt>身份</dt><dd>AI 产品经理 / 产品构建者</dd></div>
-          <div class="profile-row"><dt>关注</dt><dd>AI · PRODUCT · BUSINESS</dd></div>
-          <div class="profile-row"><dt>信条</dt><dd>永葆好奇，永远探索。</dd></div>
-        </dl>
-      </aside>
-
-      <div class="hero-actions" aria-label="首屏操作">
-        <a class="pill" href="#projects">探索我的作品&nbsp;→</a>
-        <a class="pill" href="#writing">阅读我的思考&nbsp;→</a>
-      </div>
-
-      <p class="hero-footer">WHIMSICAL THINKER<br>THE EXPLORER&nbsp;&nbsp;2026</p>
+      <div class="intro-actions"><p>持续探索 AI、产品、商业与自我。</p><a class="pill" href="#projects">探索我的作品 ↗</a><a class="pill" href="#writing">阅读我的思考 ↗</a></div>
     </section>
 
     <div class="portfolio">
@@ -593,44 +582,48 @@
 
       <section class="content-section" id="about" aria-labelledby="about-title">
         <header class="v2-head" data-reveal>
-          <div><p class="v2-kicker">01 · ABOUT</p><h2 class="v2-title" id="about-title">一个认真构建<br><span>自己人生的探索者</span></h2></div>
-          <p class="v2-desc">随机人生玩家，AI 产品经理。在探索、思考、创造中持续练习产品判断。</p>
-          <span></span>
+          <div><p class="v2-kicker">01 · ABOUT</p><h2 class="v2-title" id="about-title">一个认真探索，<br><span>也动手创造的人。</span><i class="spark">✳</i></h2></div>
+          <div class="v2-desc">我是卓琳凌，一个对 AI、产品、商业和人的行为保持好奇的产品经理。<br><br>从直播商业化到 AI 内容生产，再到独立构建自己的产品，我一直想弄清楚，一个想法究竟要经历什么，才能变成真正有人需要的产品？<br><br>现在，我也开始用 AI 编程亲手验证自己的想法，把过程中的判断、踩坑和新发现记录下来。</div>
         </header>
         <div class="v2-rows" data-reveal>
-          <div class="v2-row"><time>2023.04 — 2024.06</time><h3>从零看懂商业运转</h3><p>在商业化营收产品实习中，从零理解互联网商业模式与功能背后的商业化思考。</p></div>
-          <div class="v2-row"><time>2024.08 — 2026.04</time><h3>从业务问题到产品落地</h3><p>在商业化业务中持续练习需求梳理、流程设计、验收迭代与用户反馈闭环。</p></div>
-          <div class="v2-row"><time>2026.04 — NOW</time><h3>从产品判断到独立构建</h3><p>用独立构建持续训练产品判断、AI Agent、内容系统与端到端实现能力。</p></div>
+          <div class="v2-row"><time>2023.04 — 2024.06</time><h3>从商业化理解产品</h3><p>在商业化营收产品实习中，近距离观察用户为什么愿意付费，以及产品机制如何影响用户行为和业务收入。</p></div>
+          <a class="v2-row" href="projects/aigc-platform/"><time>2024.08 — 2026.04</time><h3>从业务现场走向产品建设 ↗</h3><p>深入秀场直播商业化业务，参与虚拟内容生产与 AI 平台建设，从需求梳理、流程设计到上线验收和反馈迭代，逐步建立自己的产品判断。</p></a>
+          <a class="v2-row" href="#projects"><time>2026.04 — NOW</time><h3>开始独立构建 AI 产品 ↗</h3><p>借助 AI 编程，把职业成长、社交表达、角色陪伴和信息核查中的具体问题做成产品，独立探索从需求发现到开发验证的全过程。</p></a>
+        </div>
+        <div class="now"><h3>✳ 最近在探索</h3>
+          <a href="projects/xinjian/"><small>AI MEMORY</small>AI 如何记住一个人，又让人随时修改记忆？</a>
+          <a href="projects/quicklyseek/"><small>AI RESEARCH</small>如何让 AI 研究报告里的每个数字都有据可查？</a>
+          <a href="projects/career-os/"><small>VIBE CODING</small>AI 时代，产品经理可以独立完成一个产品吗？</a>
         </div>
         <div class="toolbox-block" id="toolbox">
           <div class="toolbox-head">
             <div class="toolbox-title">
               <h3>探索者的装备栏 <span class="spark">✳</span></h3>
-              <span class="toolbox-badge">17 款日常 AI &amp; 产研工具</span>
+              <span class="toolbox-badge">17 款常用工具</span>
             </div>
             <div class="toolbox-actions">
-              <span class="toolbox-hint">抓起拖动 / 抛掷堆叠试试 ↗</span>
+              <span class="toolbox-hint">拖一拖，看看我平时用什么 ↗</span>
               <button class="toolbox-reset" type="button">↻ 重新掉落</button>
             </div>
           </div>
           <div class="toolbox-world" id="toolboxWorld" aria-label="可拖动的工具胶囊沙盒">
-            <div class="tool-chip is-white" data-tool="Claude"><img draggable="false" src="assets/tools/Claude.png" alt="">Claude</div>
-            <div class="tool-chip is-lime" data-tool="Codex"><img draggable="false" src="assets/tools/Codex.png" alt="">Codex</div>
-            <div class="tool-chip is-white" data-tool="Figma"><img draggable="false" src="assets/tools/Figma.png" alt="">Figma</div>
-            <div class="tool-chip is-lime" data-tool="ChatGPT"><img draggable="false" src="assets/tools/ChatGPT.png" alt="">ChatGPT</div>
-            <div class="tool-chip is-white" data-tool="Gemini"><img draggable="false" src="assets/tools/Gemini.png" alt="">Gemini</div>
-            <div class="tool-chip is-ink" data-tool="Hermes"><img draggable="false" src="assets/tools/Hermes.png" alt="">Hermes</div>
-            <div class="tool-chip is-ink" data-tool="WorkBuddy"><img draggable="false" src="assets/tools/WorkBuddy.png" alt="">WorkBuddy</div>
-            <div class="tool-chip is-white" data-tool="DeepSeek"><img draggable="false" src="assets/tools/DeepSeek.png" alt="">DeepSeek</div>
-            <div class="tool-chip is-ink" data-tool="Grok Bot"><img draggable="false" src="assets/tools/Grok%20Bot.png" alt="">Grok Bot</div>
-            <div class="tool-chip is-ink" data-tool="MiniMax"><img draggable="false" src="assets/tools/MiniMax%20Code.png" alt="">MiniMax</div>
-            <div class="tool-chip is-ink" data-tool="Grok"><img draggable="false" src="assets/tools/Grok.png" alt="">Grok</div>
-            <div class="tool-chip is-lime" data-tool="Cursor"><img draggable="false" src="assets/tools/Cursor.png" alt="">Cursor</div>
-            <div class="tool-chip is-white" data-tool="VS Code"><img draggable="false" src="assets/tools/Visual%20Studio%20Code.png" alt="">VS Code</div>
-            <div class="tool-chip is-white" data-tool="Antigravity"><img draggable="false" src="assets/tools/Antigravity.png" alt="">Antigravity</div>
-            <div class="tool-chip is-white" data-tool="Axure"><img draggable="false" src="assets/tools/Axure%20RP%2011.png" alt="">Axure</div>
-            <div class="tool-chip is-white" data-tool="Qwen"><img draggable="false" src="assets/tools/Qwen.png" alt="">Qwen</div>
-            <div class="tool-chip is-ink" data-tool="DeepSeek Harness"><img draggable="false" src="assets/tools/DeepSeek%20Harness.png" alt=""><span>DeepSeek<br>Harness</span></div>
+            <div class="tool-chip is-white" data-tool="Claude" tabindex="0" aria-label="Claude，梳理复杂需求，推敲产品逻辑。" data-tip="梳理复杂需求，推敲产品逻辑。"><img draggable="false" src="assets/tools/Claude.png" alt="">Claude</div>
+            <div class="tool-chip is-lime" data-tool="Codex" tabindex="0" aria-label="Codex，把脑海里的产品想法写成能运行的代码。" data-tip="把脑海里的产品想法写成能运行的代码。"><img draggable="false" src="assets/tools/Codex.png" alt="">Codex</div>
+            <div class="tool-chip is-white" data-tool="Figma" tabindex="0" aria-label="Figma，给还没有成形的想法画出轮廓。" data-tip="给还没有成形的想法画出轮廓。"><img draggable="false" src="assets/tools/Figma.png" alt="">Figma</div>
+            <div class="tool-chip is-lime" data-tool="ChatGPT" tabindex="0" aria-label="ChatGPT，和我一起拆问题、想点子。" data-tip="和我一起拆问题、想点子。"><img draggable="false" src="assets/tools/ChatGPT.png" alt="">ChatGPT</div>
+            <div class="tool-chip is-white" data-tool="Gemini" tabindex="0" aria-label="Gemini，探索多模态内容和创意表达。" data-tip="探索多模态内容和创意表达。"><img draggable="false" src="assets/tools/Gemini.png" alt="">Gemini</div>
+            <div class="tool-chip is-ink" data-tool="Hermes" tabindex="0" aria-label="Hermes，探索个人智能体的长期协作。" data-tip="探索个人智能体的长期协作。"><img draggable="false" src="assets/tools/Hermes.png" alt="">Hermes</div>
+            <div class="tool-chip is-ink" data-tool="WorkBuddy" tabindex="0" aria-label="WorkBuddy，把重复的办公任务交给 AI 试试看。" data-tip="把重复的办公任务交给 AI 试试看。"><img draggable="false" src="assets/tools/WorkBuddy.png" alt="">WorkBuddy</div>
+            <div class="tool-chip is-white" data-tool="DeepSeek" tabindex="0" aria-label="DeepSeek，验证模型能力，接入自己的产品。" data-tip="验证模型能力，接入自己的产品。"><img draggable="false" src="assets/tools/DeepSeek.png" alt="">DeepSeek</div>
+            <div class="tool-chip is-ink" data-tool="Grok Bot" tabindex="0" aria-label="Grok Bot，尝试用智能体处理日常任务。" data-tip="尝试用智能体处理日常任务。"><img draggable="false" src="assets/tools/Grok%20Bot.png" alt="">Grok Bot</div>
+            <div class="tool-chip is-ink" data-tool="MiniMax" tabindex="0" aria-label="MiniMax，探索 AI 编程和智能体工作流。" data-tip="探索 AI 编程和智能体工作流。"><img draggable="false" src="assets/tools/MiniMax%20Code.png" alt="">MiniMax</div>
+            <div class="tool-chip is-ink" data-tool="Grok" tabindex="0" aria-label="Grok，从不同视角观察热点和新鲜事。" data-tip="从不同视角观察热点和新鲜事。"><img draggable="false" src="assets/tools/Grok.png" alt="">Grok</div>
+            <div class="tool-chip is-lime" data-tool="Cursor" tabindex="0" aria-label="Cursor，阅读、修改和调试项目代码。" data-tip="阅读、修改和调试项目代码。"><img draggable="false" src="assets/tools/Cursor.png" alt="">Cursor</div>
+            <div class="tool-chip is-white" data-tool="VS Code" tabindex="0" aria-label="VS Code，查看代码，管理本地项目。" data-tip="查看代码，管理本地项目。"><img draggable="false" src="assets/tools/Visual%20Studio%20Code.png" alt="">VS Code</div>
+            <div class="tool-chip is-white" data-tool="Antigravity" tabindex="0" aria-label="Antigravity，尝试让 AI Agent 参与产品开发。" data-tip="尝试让 AI Agent 参与产品开发。"><img draggable="false" src="assets/tools/Antigravity.png" alt="">Antigravity</div>
+            <div class="tool-chip is-white" data-tool="Axure" tabindex="0" aria-label="Axure，梳理产品原型、页面逻辑与交互细节。" data-tip="梳理产品原型、页面逻辑与交互细节。"><img draggable="false" src="assets/tools/Axure%20RP%2011.png" alt="">Axure</div>
+            <div class="tool-chip is-white" data-tool="Qwen" tabindex="0" aria-label="Qwen，探索国产模型的应用场景。" data-tip="探索国产模型的应用场景。"><img draggable="false" src="assets/tools/Qwen.png" alt="">Qwen</div>
+            <div class="tool-chip is-ink" data-tool="DeepSeek Harness" tabindex="0" aria-label="DeepSeek Harness，探索智能体的任务执行与工具协作。" data-tip="探索智能体的任务执行与工具协作。"><img draggable="false" src="assets/tools/DeepSeek%20Harness.png" alt=""><span>DeepSeek<br>Harness</span></div>
           </div>
         </div>
       </section>
@@ -639,7 +632,7 @@
         <div class="showcase">
           <header class="project-index">
             <p class="v2-kicker">02 / PROJECTS</p>
-            <h2 id="projects-title">做过的产品<span class="spark">✳</span><br>和正在做的</h2>
+            <h2 id="projects-title">把好奇心<br>做成产品。<span class="spark">✳</span></h2><p>从真实业务中的问题，到生活里的奇思妙想。这里记录了我参与建设和独立完成的产品。</p>
             <nav aria-label="项目目录">
               <a href="#gift" aria-current="location">01　AIGC 虚拟内容生产平台</a>
               <a href="#career">02　职引 Career OS</a>
@@ -650,11 +643,11 @@
           <div class="project-list">
           <a class="v2-card" id="gift" href="projects/aigc-platform/">
             <div class="v2-cover" aria-hidden="true"><div class="gift-board"><b>直播间礼物库</b><div><img src="assets/home/gift-qixi.webp" loading="lazy" alt="">鹊桥星河</div><div><img src="assets/home/gift-crown.webp" loading="lazy" alt="">星曜皇冠</div><div><img src="assets/home/gift-cat.webp" loading="lazy" alt="">奶糖招财猫</div><div><img src="assets/home/gift-car.webp" loading="lazy" alt="">量子超跑</div></div></div>
-            <div class="v2-cap"><div><small>真实商业项目</small><h3>AIGC 虚拟内容生产平台</h3><p>让直播礼物从创意到入库，拥有一套可复用的 AI 生产流程。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+            <div class="v2-cap"><div><small>真实商业项目 · AI 内容生产</small><h3>AIGC 虚拟内容生产平台</h3><p>将直播虚拟礼物从需求提出、AI 生成到审核入库的过程，整理成一套可复用的生产流程。</p><p>需求分析　/　工作流设计　/　业务落地</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
           </a>
           <a class="v2-card" id="career" href="projects/career-os/">
             <div class="v2-cover" aria-hidden="true"><img loading="lazy" src="assets/projects/career-os/02-live-home.png" alt="职引首页"></div>
-            <div class="v2-cap"><div><small>独立产品 · MVP</small><h3>职引 Career OS</h3><p>从简历与岗位要求中找出能力差距，拆解成每天可以执行的成长任务。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+            <div class="v2-cap"><div><small>独立产品 · AI 职业成长</small><h3>职引 Career OS</h3><p>帮助想转型 AI 产品经理的人找出能力差距，确定学习优先级，把职业规划拆解成每日行动。</p><p>产品定义　/　能力评估体系　/　RAG 设计　/　独立开发</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
           </a>
           </div>
         </div>
@@ -662,36 +655,36 @@
         <div class="v2-small">
           <a class="v2-card" id="friend" href="projects/friend-manual/">
             <div class="v2-cover" aria-hidden="true"><span class="phone-art"></span></div>
-            <div class="v2-cap"><div><h3>朋友说明书</h3><p>把性格变成一张可分享的身份卡。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+            <div class="v2-cap"><div><h3>朋友说明书</h3><p>回答五个问题，让朋友也来补充你是什么样的人。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
           </a>
           <a class="v2-card" id="letter" href="projects/xinjian/">
             <div class="v2-cover" aria-hidden="true"><span class="phone-art"></span></div>
-            <div class="v2-cap"><div><h3>心笺</h3><p>在一封封来信里，展开你的故事。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+            <div class="v2-cap"><div><h3>心笺</h3><p>走进一个故事，和里面的人物聊聊天。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
           </a>
           <a class="v2-card" id="research" href="projects/quicklyseek/">
             <div class="v2-cover" aria-hidden="true"><div class="check-card"><h4>数字核对清单</h4><div><span><i style="background:#1aa364"></i>已核对</span><b>12</b></div><div><span><i style="background:#e0a200"></i>未核对</span><b>4</b></div><div><span><i style="background:#e04848"></i>来源矛盾</span><b>1</b></div></div></div>
-            <div class="v2-cap"><div><h3>quicklyseek</h3><p>让研究报告里的数字有据可查。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
+            <div class="v2-cap"><div><h3>quicklyseek</h3><p>给 AI 写下的数字，找一个靠得住的出处。</p></div><span class="v2-arrow" aria-hidden="true">↗</span></div>
           </a>
         </div>
       </section>
 
       <section class="content-section" id="methods" aria-labelledby="methods-title">
         <header class="v2-head" data-reveal>
-          <div><p class="v2-kicker">03 · HOW I BUILD</p><h2 class="v2-title" id="methods-title">先确认阻力，<br><span>再做成产品</span></h2></div>
-          <p class="v2-desc">三个我每次做产品都会走的步骤。</p>
+          <div><p class="v2-kicker">03 · HOW I BUILD</p><h2 class="v2-title" id="methods-title">我如何做<br><span>产品判断。</span>✳</h2></div>
+          <p class="v2-desc">做产品时，我会反复问自己三个问题。它们来自不同的项目，也一直在改变我做下一件产品的方式。</p>
           <span></span>
         </header>
         <div class="v2-stack">
-          <article class="v2-step is-ink"><div class="v2-step-text"><span>01 / 03</span><div><h3>从真实问题开始</h3><p>先确认谁在什么场景里遇到什么阻力，再决定 AI 是否真的能让流程更短、结果更好，而不是先寻找模型的使用理由。</p></div></div><img src="assets/home/method-01.webp" alt="" loading="lazy"></article>
-          <article class="v2-step is-lilac"><div class="v2-step-text"><span>02 / 03</span><div><h3>把能力变成产品</h3><p>用模板、规范、参数与反馈机制把一次性的生成效果沉淀为稳定流程，让非技术用户也能理解并持续使用。</p></div></div><img src="assets/home/method-02.webp" alt="" loading="lazy"></article>
-          <article class="v2-step is-white"><div class="v2-step-text"><span>03 / 03</span><div><h3>在验证中迭代</h3><p>把 MVP 当成问题探测器：观察真实使用、记录失败样本、收敛优先级，再逐步扩展功能和内容边界。</p></div></div><img src="assets/home/method-03.webp" alt="" loading="lazy"></article>
+          <article class="v2-step is-ink"><div class="v2-step-text"><span>01 / PROBLEM</span><div><h3>什么时候值得用 AI？</h3><p>做 AIGC 内容平台时，我发现不少时间花在需求沟通和反复返工上。我会先理清输入和协作流程，再决定模型在哪一步能帮上忙。</p><a href="projects/aigc-platform/">查看 AIGC 内容平台 ↗</a></div></div><img src="assets/home/method-01.webp" alt="" loading="lazy"></article>
+          <article class="v2-step is-lilac"><div class="v2-step-text"><span>02 / TRUST</span><div><h3>哪些判断不能完全交给 AI？</h3><p>用户应该相信 AI 给出的能力评分吗？做职引时，我把计算规则、经历证据和模型解释分开，让重要判断尽可能有据可查。</p><a href="projects/career-os/">查看职引 Career OS ↗</a></div></div><img src="assets/home/method-02.webp" alt="" loading="lazy"></article>
+          <article class="v2-step is-white"><div class="v2-step-text"><span>03 / VALIDATION</span><div><h3>新鲜感过去之后，用户还会回来吗？</h3><p>在心笺里，我关心读者是否愿意回来继续对话。在朋友说明书里，我更关心分享之后，朋友们有没有聊起来。</p><a href="projects/xinjian/">查看心笺 ↗</a>　<a href="projects/friend-manual/">查看朋友说明书 ↗</a></div></div><img src="assets/home/method-03.webp" alt="" loading="lazy"></article>
         </div>
       </section>
 
       <section class="content-section" id="writing" aria-labelledby="writing-title">
         <header class="v2-head" data-reveal>
           <div><p class="v2-kicker">04 · WRITING</p><h2 class="v2-title" id="writing-title">把思考<br><span>写成文字</span></h2></div>
-          <p class="v2-desc">记录 AI、产品、商业，以及持续变化中的个人判断。</p>
+          <p class="v2-desc">记录我对 AI、产品和商业的观察，也记录那些被实践改变的想法。</p>
         </header>
         <div class="v2-list" id="homeArticleList" data-reveal aria-label="最新文章"></div>
         <p class="article-note" id="homeArticleNote">正在加载文章……</p>
@@ -705,23 +698,23 @@
           <div><p class="v2-kicker">05 · AFTER WORK</p><h2 class="v2-title" id="playground-title">工作之外<br><span>舞蹈和甜点</span></h2></div>
         </header>
         <div class="v2-hobby" data-reveal>
-          <article class="has-pic"><div class="v2-hobby-pic" style="background-image:url(assets/home/hobby-ballet.webp)" role="img" aria-label="芭蕾练习的水彩插画"></div><span class="v2-pill">MOVE / RHYTHM / STAGE</span><div><h3>爵士和芭蕾</h3><p>跟随节拍律动，拥抱鲜活张扬的舞台情绪；踮起足尖，在日复一日的极致舒展中感受生命的沉静与从容。</p></div></article>
-          <article class="has-pic"><div class="v2-hobby-pic" style="background-image:url(assets/home/hobby-dessert.webp);background-position:center" role="img" aria-label="芒果蛋糕的水彩插画"></div><span class="v2-pill">SUGAR / BUTTER / JOY</span><div><h3>甜点大王</h3><p>甜点是生活里的高浓度小确幸。对好吃的标准很认真，对分享快乐这件事更认真。</p></div></article>
+          <article class="has-pic"><div class="v2-hobby-pic" style="background-image:url(assets/home/hobby-ballet.webp)" role="img" aria-label="芭蕾练习的水彩插画"></div><span class="v2-pill">MOVE / RHYTHM / STAGE</span><div><h3>爵士和芭蕾</h3><p>爵士让我放开一点，芭蕾让我再耐心一点。<br>一个练习表达，一个练习控制。两种我都喜欢。</p></div></article>
+          <article class="has-pic"><div class="v2-hobby-pic" style="background-image:url(assets/home/hobby-dessert.webp);background-position:center" role="img" aria-label="芒果蛋糕的水彩插画"></div><span class="v2-pill">SUGAR / BUTTER / JOY</span><div><h3>甜点大王</h3><p>对甜点的研究热情，有时候不输给 AI。<br>快乐可以很复杂，也可以只是一块好吃的蛋糕。</p></div></article>
         </div>
       </section>
 
       <section class="content-section" id="contact" aria-labelledby="contact-title">
         <div class="v2-contact" data-reveal>
-          <div><p class="v2-kicker">06 · CONTACT</p><h2 id="contact-title">Let's be a<br>whimsical thinker.</h2><a class="v2-btn is-lime" href="mailto:1607601703@qq.com">发邮件给我 <span aria-hidden="true">↗</span></a></div>
+          <div><p class="v2-kicker">06 · CONTACT</p><h2 id="contact-title">保持好奇。<br>一起探索。<i class="spark">✳</i></h2><p>如果你也在探索 AI 产品、独立构建，或者有一个值得一起讨论的问题，欢迎来找我聊聊。</p><a class="v2-btn is-lime" href="mailto:1607601703@qq.com">发邮件给我 <span aria-hidden="true">↗</span></a></div>
           <dl>
             <div><dt>NAME</dt><dd>卓琳凌</dd></div>
-            <div><dt>EMAIL</dt><dd><a href="mailto:1607601703@qq.com">1607601703@qq.com</a></dd></div>
-            <div><dt>GITHUB</dt><dd><a href="https://github.com/Jolinsk601" target="_blank" rel="noopener noreferrer">Jolinsk601 ↗</a></dd></div>
-            <div><dt>WECHAT</dt><dd>lynn00_99</dd></div>
+            <div><dt>EMAIL</dt><dd><a href="mailto:1607601703@qq.com">1607601703@qq.com</a> <button data-copy>复制</button></dd></div>
+
+            <div><dt>WECHAT</dt><dd><span>lynn00_99</span> <button data-copy>复制</button></dd></div>
           </dl>
         </div>
         <p class="v2-wordmark" aria-hidden="true">ZHUO LINLING</p>
-        <footer class="page-footer"><span>DESIGNED &amp; BUILT WITH CURIOSITY</span><span>© 2026 ZHUO LINLING</span></footer>
+        <footer class="page-footer"><a href="#home">↑ 回到顶部</a><span>DESIGNED &amp; BUILT WITH CURIOSITY</span><span>© 2026 ZHUO LINLING</span></footer>
       </section>
     </div>
   </main>
@@ -732,29 +725,11 @@
       const canvas = document.getElementById('characterCanvas');
       const stage = document.getElementById('characterStage');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      // Phones and Safari: keep the clean still image, skip the video entirely.
-      const ua = navigator.userAgent;
-      const isPhone = /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || (window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 900);
-      const isAppleWebKit = /AppleWebKit/.test(ua) && !/Chrome|CriOS|Chromium|Edg|Android/.test(ua);
-      if (isPhone || isAppleWebKit) {
-        video.removeAttribute('src');
-        video.removeAttribute('autoplay');
-        video.preload = 'none';
-        video.load();
-        video.remove();
-        canvas.remove();
-        return;
-      }
-
-      video.src = video.dataset.src;
-      video.preload = 'auto';
-      video.autoplay = true;
-
       const gl = canvas.getContext('webgl', {
         alpha: true,
         antialias: true,
         premultipliedAlpha: false,
-        preserveDrawingBuffer: false
+        preserveDrawingBuffer: true
       });
 
       if (!gl) return;
@@ -792,10 +767,10 @@
           float chroma = length(vec2(color.r - color.g, color.b - color.g));
           float shade = max(0.0, luminance(background) - luminance(color));
           float detail = rgbDistance + chroma * 0.56 + shade * 0.20;
-          float alpha = smoothstep(0.060, 0.155, detail);
+          float alpha = smoothstep(0.046, 0.110, detail);
           float neutral = 1.0 - smoothstep(0.018, 0.085, chroma);
           float bright = smoothstep(0.72, 0.94, luminance(color));
-          alpha *= 1.0 - neutral * bright * 0.82;
+          alpha *= 1.0 - neutral * bright * 0.27;
           alpha = smoothstep(0.18, 0.72, alpha);
 
           float lowerFrame = smoothstep(0.58, 0.92, v_texCoord.y);
@@ -848,7 +823,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
 
-      let active = true;
+      let active = false;
       let hasPainted = false;
 
       function resize() {
@@ -861,10 +836,7 @@
       }
 
       function draw() {
-        if (!active || video.readyState < 2) {
-          requestAnimationFrame(draw);
-          return;
-        }
+        if (!active || video.readyState < 2) return;
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -872,40 +844,63 @@
           hasPainted = true;
           stage.classList.add('is-ready');
         }
-        if (!reduceMotion.matches) requestAnimationFrame(draw);
       }
 
-      function start() {
+      const controls = document.querySelector('.controls');
+      const again = document.querySelector('#again');
+      const pause = document.querySelector('#pause');
+      const hi = document.querySelector('.hello');
+      const down = document.querySelector('.down');
+      let visible = false, requested = !reduceMotion.matches && (!location.hash || location.hash === "#home");
+      try { if (sessionStorage.getItem('greeted')) requested = false; } catch {}
+      function update() {
+        const playing = !video.paused;
+        pause.textContent = playing ? 'Ⅱ' : '▶';
+        pause.setAttribute('aria-label',playing ? '暂停' : '播放');
+        hi.hidden = video.currentTime < 2.8 || video.currentTime > 4.5;
+        down.hidden = video.currentTime < 4.55;
+      }
+      function sync() {
+        if (!visible || document.hidden || !requested) return video.pause();
+        if (!video.src) video.src = video.dataset.src;
+        video.play().catch(err => { if (err.name !== 'AbortError') { requested=false; update(); } });
+      }
+      function replay() {
+        if (video.readyState) video.currentTime=0;
+        requested=true;
+        sync();
+      }
+      controls.hidden=false;
+      stage.tabIndex=0;
+      stage.setAttribute('role','button');
+      stage.setAttribute('aria-label','点击人物重播欢迎动画');
+      stage.onclick=again.onclick=replay;
+      stage.onkeydown=e=>{ if(['Enter',' '].includes(e.key)){e.preventDefault();replay();} };
+      pause.onclick=()=>{requested=video.paused; sync();};
+      video.onplaying=()=>{
         resize();
-        active = true;
-        const play = video.play();
-        if (play && typeof play.catch === 'function') play.catch(() => {});
-        requestAnimationFrame(draw);
-      }
-
-      video.muted = true;
-      if (video.readyState >= 2) start();
-      else video.addEventListener('loadeddata', start, { once: true });
-      const retry = () => {
-        if (video.paused && !reduceMotion.matches) {
-          const p = video.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        }
+        active=true;
+        try {sessionStorage.setItem('greeted','1')} catch {}
+        update();
       };
-      ['touchstart', 'pointerdown', 'scroll'].forEach((type) => window.addEventListener(type, retry, { once: true, passive: true }));
-      window.addEventListener('resize', resize, { passive: true });
-      document.addEventListener('visibilitychange', () => {
-        active = !document.hidden;
-        if (active && !reduceMotion.matches) requestAnimationFrame(draw);
-      });
-
-      if (reduceMotion.matches) {
-        video.addEventListener('canplay', () => {
-          video.currentTime = Math.min(0.3, video.duration || 0.3);
-          video.pause();
-          requestAnimationFrame(draw);
-        }, { once: true });
-      }
+      video.onpause=update;
+      video.ontimeupdate=update;
+      video.onended=()=>{requested=false;update()};
+      video.onerror=()=>{controls.hidden=true;stage.classList.remove('is-ready')};
+      const paint=()=>{draw();if(!video.paused)requestAnimationFrame(paint)};
+      video.onplay=()=>{active=true;requestAnimationFrame(paint)};
+      video.onseeked=draw;
+      window.addEventListener('resize',()=>{if(active){resize();draw()}});
+      document.addEventListener('visibilitychange',sync);
+      new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;
+        if(!visible && active) {
+          requested=false;video.pause();video.currentTime=0;
+          stage.classList.remove('is-ready');hasPainted=false;
+        }
+        sync();
+      },{threshold:0.1}).observe(stage);
+      update();
     })();
 
     (() => {
@@ -988,5 +983,6 @@
     }
   </style>
   -->
+<script src="js/explorer.js"></script>
 </body>
 </html>

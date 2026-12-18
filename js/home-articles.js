@@ -61,9 +61,10 @@ function createArticleRow(article) {
 function renderList(articles) {
   const nodes = articles.slice(0, 3).map(createArticleRow);
   list.replaceChildren(...nodes);
+  list.classList.toggle("failed", !nodes.length);
   if (!nodes.length) {
     note.hidden = false;
-    note.textContent = "还没有已发布文章。登录管理后台即可创建第一篇。";
+    note.textContent = "还没有已发布文章。";
     return;
   }
   note.textContent = "";
@@ -72,16 +73,29 @@ function renderList(articles) {
 
 async function load() {
   if (!list || !note) return;
+  const key="homePublished-v1";
+  let cache;
+  try {
+    cache=JSON.parse(localStorage.getItem(key));
+    if(Array.isArray(cache?.rows) && Date.now()-cache.time<300000){
+      renderList(cache.rows);
+      return;
+    }
+  }catch{}
   if (!isSupabaseConfigured) {
+    list.classList.add("failed");
     note.hidden = false;
-    note.textContent = "文章系统已经就绪，连接 Supabase 后即可在后台发布第一篇文章。";
+    note.textContent = "文章暂时无法加载。";
     return;
   }
 
   try {
-    const articles = await listPublishedArticles(30);
+    const articles = await listPublishedArticles(3);
+    try{localStorage.setItem(key,JSON.stringify({time:Date.now(),rows:articles}))}catch{}
     renderList(articles);
   } catch (error) {
+    if(cache?.rows?.length && Date.now()-cache.time<86400000)return renderList(cache.rows);
+    list.classList.add("failed");
     console.error("Failed to load articles", error);
     note.hidden = false;
     note.textContent = "文章暂时无法加载，请稍后再试。";

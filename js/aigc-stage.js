@@ -30,6 +30,8 @@
   }
   function schedule(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function setAct(n, label) {
+    const caption=document.querySelector('#demoCaption');
+    if(caption) caption.textContent=['运营选定价格、主角和场景','平台拼装提示词并选择生成流程','确认关键帧，生成并审核不同规格','礼物入库，按标签查找'][n-1];
     stage.setAttribute("data-act", String(n));
     phaseLabel.textContent = label;
     jumpBtns.forEach(b => b.classList.toggle("active", b.dataset.jump === String(n)));
@@ -178,6 +180,7 @@
   resize();
   window.addEventListener("resize", resize);
   function loop() {
+    if(stage.classList.contains("demo-paused"))return requestAnimationFrame(loop);
     const r = canvas.getBoundingClientRect();
     ctx.clearRect(0, 0, r.width, r.height);
     for (const p of pts) {
@@ -190,6 +193,19 @@
     }
     requestAnimationFrame(loop);
   }
-  loop();
-  startSequence();
+  const play=document.querySelector('#demoToggle');
+  if(!play){loop();startSequence();return}
+  let paused=false;
+  function stop(){
+    paused=true;
+    play.textContent='重新播放';
+    stage.classList.add('demo-paused');
+  }
+  jumpBtns.forEach(b=>b.addEventListener('click',stop));
+  play.onclick=()=>{
+    if(!paused){clearAll();stop();return}
+    paused=false;stage.classList.remove('demo-paused');play.textContent='暂停演示';startSequence();
+  };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)jumpBtns[0].click();
+  else {loop();startSequence()}
 })();

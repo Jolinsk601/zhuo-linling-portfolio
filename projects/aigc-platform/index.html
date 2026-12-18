@@ -8,7 +8,7 @@
   <title>AIGC 虚拟内容生产平台 | 卓琳凌 JOLIN</title>
   <link rel="stylesheet" href="../../styles/project-case.css">
   <link rel="stylesheet" href="../../styles/gift-demo.css">
-</head>
+<link rel="stylesheet" href="../../styles/reading.css"></head>
 <body>
   <header class="case-nav">
     <a class="case-brand" href="../../index.html#home" aria-label="返回卓琳凌个人主页"><span class="case-brand-mark">Z</span><span>ZHUO LINLING</span></a>
@@ -18,7 +18,7 @@
     <div class="case-hero-inner">
       <p class="case-kicker">商业项目 · 内容生产中台 · 内容已脱敏</p>
       <h1 class="case-title">AIGC 虚拟内容生产平台</h1>
-      <p class="case-lead">把依赖个人经验的虚拟内容生产，变成可复用的标准化产品能力。</p>
+      <p class="case-lead">一款直播礼物，是怎么被生产出来的？</p>
       <div class="case-meta-grid" aria-label="项目关键信息">
         <div class="case-meta-cell"><span class="case-meta-label">我的角色</span><div class="case-meta-val">需求梳理、流程设计、验收迭代与内部推广</div></div>
         <div class="case-meta-cell"><span class="case-meta-label">技术</span><div class="case-meta-val">AIGC Workflow · Prompt Template · Parameter System</div></div>
@@ -26,7 +26,7 @@
       </div>
     </div>
   </section>
-<div class="v2-cover aigc-stage">
+<div class="case-actions-row"><span id="demoCaption"></span><button id="demoToggle">暂停演示</button></div><div class="v2-cover aigc-stage">
           <div class="aigc-stage-bar">
             <div class="ctrl-group">
               <button type="button" class="step-jump" data-jump="1">1.结构化提需</button>
@@ -233,26 +233,17 @@
     </div>
             </div>
   <main class="case-shell">
-    <aside class="case-toc" aria-label="文章目录"><p class="case-toc-label">目录</p><ol class="case-toc-list" id="tocList">
-      <li><a href="#sec-01" class="is-active"><span>01</span><span>背景与问题定义</span></a></li><li><a href="#sec-02"><span>02</span><span>平台架构</span></a></li><li><a href="#sec-03"><span>03</span><span>标准化生产</span></a></li><li><a href="#sec-04"><span>04</span><span>能力矩阵</span></a></li><li><a href="#sec-05"><span>05</span><span>推广与反馈</span></a></li><li><a href="#sec-06"><span>06</span><span>复盘与演进</span></a></li>
-    </ol></aside>
-    <article class="case-prose">
-      <section class="highlights-card" aria-label="核心成果摘要"><p class="highlights-kicker">核心亮点</p><ol class="highlights-list">
-        <li><span class="highlights-num">01</span><div><strong>把分散协作变成统一生产链</strong></div></li>
-        <li><span class="highlights-num">02</span><div><strong>把个人经验变成平台资产</strong></div></li>
-        <li><span class="highlights-num">03</span><div><strong>用培训与反馈形成迭代闭环</strong></div></li>
-      </ol></section>
-      <section class="case-section" id="sec-01"><p class="sec-index">01</p><h2>当模型能力进入业务，真正的阻力往往发生在协作与标准之间</h2><p>虚拟内容生产并不是一次生成动作，而是需求理解、素材准备、参数配置、结果审核和交付复盘的连续协作。</p><div class="insight-grid"><div class="insight-card"><span>PAIN 01</span><h4>协作链条分散</h4></div><div class="insight-card"><span>PAIN 02</span><h4>生成标准隐性</h4></div><div class="insight-card"><span>PAIN 03</span><h4>复用成本过高</h4></div></div></section>
-      <section class="case-section" id="sec-02"><p class="sec-index">02</p><h2>以任务为中心，连接规范资产、生成能力与审核交付</h2><p>平台把业务输入转化为结构化生产任务，再从模板与参数资产中组合生成配置；结果进入统一审核节点，最终沉淀可复用的案例与反馈。</p><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/01-platform-architecture.svg" data-zoom-cap="图 1｜AIGC 虚拟内容生产平台脱敏模块架构"><img src="../../assets/projects/aigc-platform/01-platform-architecture.svg" alt="AIGC 虚拟内容生产平台脱敏模块架构图" loading="lazy"></button><figcaption><span>图 1｜从业务输入到规范资产、生成引擎与审核交付</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
-      <section class="case-section" id="sec-03"><p class="sec-index">03</p><h2>Prompt、生成规范和参数模板共同构成可复制的生产基线</h2><p>Prompt 不再以单段文本孤立存在，而是与内容类型、输入约束、参数组合和验收标准绑定。</p><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/02-standard-workflow.svg" data-zoom-cap="图 2｜标准化虚拟内容生产工作流"><img src="../../assets/projects/aigc-platform/02-standard-workflow.svg" alt="标准化虚拟内容生产工作流图" loading="lazy"></button><figcaption><span>图 2｜需求拆解、模板配置、生成审核与资产回流</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
-      <section class="case-section" id="sec-04"><p class="sec-index">04</p><h2>共用底座承接不同内容形态，而不是为每种外显重复造流程</h2><p>短动画强调快速批量生产，长动画需要镜头连续性与阶段审核，虚拟勋章、座驾等外显关注视觉规范和批次一致性。</p><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/03-capability-matrix.svg" data-zoom-cap="图 3｜虚拟内容能力矩阵"><img src="../../assets/projects/aigc-platform/03-capability-matrix.svg" alt="短动画长动画与虚拟外显能力矩阵" loading="lazy"></button><figcaption><span>图 3｜统一底座上的短动画、长动画与虚拟外显能力</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
-      <section class="case-section" id="sec-05"><p class="sec-index">05</p><h2>平台上线不是终点，真实使用反馈才决定下一轮优先级</h2><ul class="case-points"><li><strong>使用手册</strong></li><li><strong>内部培训</strong></li><li><strong>反馈闭环</strong></li></ul></section>
-      <section class="case-section" id="sec-06"><p class="sec-index">06</p><h2>产品化的价值，是让模型能力从“偶尔有效”走向“可持续交付”</h2><p>这段实践让我更确认：AIGC 中台的核心不是堆叠模型入口，而是把输入约束、生成规范、质量判断与反馈机制组织成业务能够理解的系统。</p><div class="case-bottom-nav"><a class="case-bottom-back" href="../../index.html#projects">← 返回全部项目 · BUILDING THINGS</a></div></section>
-    </article>
+    <aside class="case-toc" aria-label="文章目录"><p class="case-toc-label">目录</p><ol class="case-toc-list" id="tocList"><li><a href="#sec-01"><span>01</span><span>七夕礼物</span></a></li><li><a href="#sec-02"><span>02</span><span>需求入口</span></a></li><li><a href="#sec-03"><span>03</span><span>人和 AI</span></a></li><li><a href="#sec-04"><span>04</span><span>内容类型</span></a></li><li><a href="#sec-05"><span>05</span><span>角色一致性</span></a></li><li><a href="#sec-06"><span>06</span><span>使用情况</span></a></li></ol></aside>
+    <article class="case-prose"><section class="case-section" id="sec-01"><p class="sec-index">01</p><h2>从一款七夕礼物说起</h2><p>假设你是直播运营，想在七夕上架一款 520 元的全屏礼物。你写下「牛郎织女在鹊桥相会，要浪漫一点」。设计师接到需求，还要追问几件事。星河和喜鹊都要出现吗？相会发生在哪一秒？不同屏幕上，观众都能看到两个人吗？</p><p>这个脱敏示例里，一句「浪漫一点」留下了太多选择。等动画做完才发现双方想象的画面不同，改动就会牵连后面的镜头。</p><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/01-platform-architecture.svg" data-zoom-cap="图 1｜AIGC 虚拟内容生产平台脱敏模块架构"><img src="../../assets/projects/aigc-platform/01-platform-architecture.svg" alt="AIGC 虚拟内容生产平台脱敏模块架构图" loading="lazy"></button><figcaption><span>图 1｜从业务输入到规范资产、生成引擎与审核交付</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
+<section class="case-section" id="sec-02"><p class="sec-index">02</p><h2>我先重新设计了需求入口</h2><p>我把运营熟悉的价格、场景、主角和辅助元素放到表单里。以这款礼物为例，牛郎织女是主角，鹊桥、星河和喜鹊是辅助元素。即使要删减画面，也知道该先保留什么。</p><p>平台根据价格档位选择生成流程，再把表单内容和对应的规格模板拼成提示词。设计师可以在生成前检查这份描述。</p><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/02-standard-workflow.svg" data-zoom-cap="图 2｜标准化虚拟内容生产工作流"><img src="../../assets/projects/aigc-platform/02-standard-workflow.svg" alt="标准化虚拟内容生产工作流图" loading="lazy"></button><figcaption><span>图 2｜需求拆解、模板配置、生成审核与资产回流</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
+<section class="case-section" id="sec-03"><p class="sec-index">03</p><h2>哪些交给 AI，哪些必须由人决定？</h2><p>我把每个阶段需要人做的决定单独列了出来。</p><p><strong>提需</strong>　系统检查必填项，运营决定送礼场景和预算。</p><p><strong>出图</strong>　AI 生成候选画面，设计师挑选符合主题的方向。</p><p><strong>动画</strong>　设计师确认关键帧，再交给模型生成动态画面。</p><p><strong>验收</strong>　系统检查文件规格，人来判断节奏和主体是否清楚。</p><p><strong>入库</strong>　平台按标签归档，运营确认礼物适合在哪个场景使用。</p></section>
+<section class="case-section" id="sec-04"><p class="sec-index">04</p><h2>同一个平台，三种不同的验收重点</h2><details><summary>短动画</summary><p>小礼物可能被连续送出。把同一段动画连播几遍，检查起落是否干净、会不会挡住直播主体。</p></details><details><summary>长动画</summary><p>全屏礼物有铺垫、相遇和收尾。把关键帧排在一起，先看角色和场景能不能接上。</p></details><details><summary>虚拟外显</summary><p>头像框等装饰需要贴合界面。放回真实显示尺寸，检查边缘和透明区域有没有盖住头像。</p></details><figure class="case-figure"><button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/aigc-platform/03-capability-matrix.svg" data-zoom-cap="图 3｜虚拟内容能力矩阵"><img src="../../assets/projects/aigc-platform/03-capability-matrix.svg" alt="短动画长动画与虚拟外显能力矩阵" loading="lazy"></button><figcaption><span>图 3｜统一底座上的短动画、长动画与虚拟外显能力</span><span class="zoom-hint">点击放大 ↗</span></figcaption></figure></section>
+<section class="case-section" id="sec-05"><p class="sec-index">05</p><h2>多镜头生成过程中角色出现不一致。</h2><p>以鹊桥相会为例，远景里的织女转到近景时，如果发饰、衣服颜色都变了，观众就得重新辨认人物。单看每张图可能都好看，连起来才看得出问题。</p><p>所以我把确认环节前移。先并排看各个镜头的关键帧，核对人物特征，锁定之后再生成动画、派生不同规格。这样，设计师可以在出整套成片前指出具体要改的镜头。</p></section>
+<section class="case-section" id="sec-06"><p class="sec-index">06</p><h2>上线之后</h2><p><strong>协作效率：</strong>减少了运营和设计反复沟通动画调整细节的时间，也减少了设计师重复返工的时间。</p><p><strong>使用情况：</strong>覆盖内部设计、运营同学 100+ 人。</p></section><div class="case-actions-row"><a href="../../index.html#projects">返回首页作品</a><a href="../career-os/">下一个项目 · 职引 Career OS ↗</a></div></article>
   </main>
   <footer class="case-footer"><span>© 2026 卓琳凌 ZHUO LINLING</span><span>CASE STUDY 01 · AIGC PLATFORM</span></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden><button type="button" class="lightbox-close" id="lightboxClose">关闭 ESC ✕</button><img class="lightbox-img" id="lightboxImg" src="" alt=""><p class="lightbox-cap" id="lightboxCap"></p></div>
   <script src="../../js/project-case.js"></script>
   <script src="../../js/aigc-stage.js"></script>
-</body>
+<script src="../../js/examples.js"></script></body>
 </html>

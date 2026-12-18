@@ -1,4 +1,5 @@
 import {
+  listPublishedArticles,
   getPublishedArticle,
   isSupabaseConfigured,
 } from "./article-service.js";
@@ -97,6 +98,7 @@ async function renderArticle(article) {
   footerBack.textContent = "← 返回全部文章";
   nodes.push(footerBack);
   detail.replaceChildren(...nodes);
+  addReadingTools(article,header,body,footerBack);
 }
 
 async function loadArticle() {
@@ -123,3 +125,62 @@ async function loadArticle() {
 }
 
 loadArticle();
+
+function addReadingTools(article, header, body, footer) {
+  const make=createTextElement;
+  const tools=make("div","read-tools","");
+  const copy=make("button","","复制链接");
+  copy.onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copy.textContent="已复制 ✓";
+      setTimeout(()=>copy.textContent="复制链接",1800);
+    } catch {window.prompt("复制文章链接",location.href)}
+  };
+  const length=body.textContent.replace(/\s/g,"").length;
+  tools.append(make("span","", "约 "+Math.max(1,Math.ceil(length/450))+" 分钟读完"),copy);
+  header.append(tools);
+  const headings=[...body.querySelectorAll("h2,h3")];
+  if(headings.length>=3){
+    const toc=document.createElement("details");
+    toc.append(make("summary","","文章目录"));
+    headings.forEach((h,i)=>{
+      h.id ||= "topic-"+i;
+      const link=make("a","",h.textContent);
+      link.href="#"+encodeURIComponent(h.id);
+      toc.append(link);
+    });
+    header.append(toc);
+  }
+  const bar=document.createElement("div");
+  bar.id="readProgress";
+  document.body.append(bar);
+  function progress(){
+    const rect=body.getBoundingClientRect();
+    bar.style.width=Math.min(100,Math.max(0,(innerHeight-rect.top)/Math.max(1,rect.height)*100))+"%";
+  }
+  for(const event of ["load","resize","scroll"]) window.addEventListener(event,progress,{passive:true});
+  progress();
+  const links=make("nav","related-reading","");
+  function add(label,url){
+    const link=make("a","",label);
+    link.href=url;
+    links.append(link);
+    footer.before(links);
+  }
+  const project=[
+    [/quicklyseek|研究行业|行业研究/i,"quicklyseek","QuicklySeek"],
+    [/心笺|AI\s*记忆/i,"xinjian","心笺"],
+    [/职引|职业成长|转型/,"career-os","职引 Career OS"],
+    [/直播礼物|AIGC/i,"aigc-platform","AIGC 虚拟内容生产平台"],
+    [/朋友说明书/,"friend-manual","朋友说明书"]
+  ].find(([pattern])=>pattern.test(article.title));
+  if(project)add("相关项目 · "+project[2]+" ↗","../projects/"+project[1]+"/");
+  listPublishedArticles(200).then(rows=>{
+    const i=rows.findIndex(r=>r.slug===slug);
+    const related=rows.find((r,j)=>r.category===article.category&&Math.abs(j-i)>1);
+    if(i>0)add("上一篇 · "+rows[i-1].title,"?slug="+encodeURIComponent(rows[i-1].slug));
+    if(i>=0&&rows[i+1])add("下一篇 · "+rows[i+1].title,"?slug="+encodeURIComponent(rows[i+1].slug));
+    if(related)add("同主题 · "+related.title,"?slug="+encodeURIComponent(related.slug));
+  }).catch(()=>{});
+}

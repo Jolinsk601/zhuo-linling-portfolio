@@ -7,7 +7,7 @@
   <meta name="description" content="职引 Career OS 产品案例拆解：聚焦 AI 产品经理转型的个性化职业成长闭环，涵盖多格式简历解析、分批并行能力评估、确定性算法分离、阈值 RAG 教练与多模型风控网关。">
   <title>职引 Career OS | 卓琳凌 JOLIN</title>
   <link rel="stylesheet" href="../../styles/project-case.css">
-</head>
+<link rel="stylesheet" href="../../styles/reading.css"></head>
 <body>
   <header class="case-nav">
     <a class="case-brand" href="../../index.html#home" aria-label="返回卓琳凌个人主页">
@@ -25,7 +25,7 @@
       <h1 class="case-title">
         职引 Career OS
       </h1>
-      <p class="case-lead">帮 AI 产品经理转型者看清差距、按天推进的职业成长系统。</p>
+      <p class="case-lead">想转型 AI 产品经理，我今天应该做什么？</p>
 
       <div class="case-meta-grid" aria-label="项目关键信息">
         <div class="case-meta-cell">
@@ -47,150 +47,47 @@
   <main class="case-shell">
     <aside class="case-toc" aria-label="文章目录">
       <p class="case-toc-label">目录</p>
-      <ol class="case-toc-list" id="tocList">
-        <li><a href="#sec-01" class="is-active"><span>01</span><span>真实转型痛点</span></a></li>
-        <li><a href="#sec-02"><span>02</span><span>7 模块产品闭环</span></a></li>
-        <li><a href="#sec-03"><span>03</span><span>评估与防幻觉决策</span></a></li>
-        <li><a href="#sec-04"><span>04</span><span>克制型 RAG 教练</span></a></li>
-        <li><a href="#sec-05"><span>05</span><span>多模型网关与风控</span></a></li>
-        <li><a href="#sec-06"><span>06</span><span>产品边界与演进</span></a></li>
-      </ol>
+      <ol class="case-toc-list" id="tocList"><li><a href="#sec-01"><span>01</span><span>转型示例</span></a></li><li><a href="#sec-02"><span>02</span><span>评估依据</span></a></li><li><a href="#sec-03"><span>03</span><span>知识边界</span></a></li><li><a href="#sec-04"><span>04</span><span>反馈复评</span></a></li><li><a href="#sec-05"><span>05</span><span>独立构建</span></a></li><li><a href="#sec-06"><span>06</span><span>下一步</span></a></li></ol>
     </aside>
 
-    <article class="case-prose">
-      <section class="highlights-card" aria-label="核心成果摘要">
-        <p class="highlights-kicker">核心亮点</p>
-        <ol class="highlights-list">
-          <li>
-            <span class="highlights-num">01</span>
-            <div><strong>从简历与目标 JD 到每日行动的完整闭环</strong></div>
-          </li>
-          <li>
-            <span class="highlights-num">02</span>
-            <div><strong>确定性计算与模型生成严格分离</strong></div>
-          </li>
-          <li>
-            <span class="highlights-num">03</span>
-            <div><strong>宁可拒答也不硬凑的 RAG 与生产级配额网关</strong></div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="case-section" id="sec-01">
-        <p class="sec-index">01</p>
-        <h2>转型学 AI 产品经理时，最缺的不是资料清单，而是“基于我现有背景还差多远”</h2>
-        <p>这个项目直接源于我自己转向 AI 产品经理过程中的真实困扰：市面上的转型教程和技能树大多是“一刀切”的标准课表——不管你原本做过三年传统业务 PM、运营还是应届生，拿到的都是同一张从 Python 读到微调的庞大书单。</p>
-        <div class="insight-grid">
-          <div class="insight-card">
-            <span>PAIN 01</span>
-            <h4>不知道该学到什么深度</h4>
-          </div>
-          <div class="insight-card">
-            <span>PAIN 02</span>
-            <h4>不知道还要准备多久</h4>
-          </div>
-          <div class="insight-card">
-            <span>PAIN 03</span>
-            <h4>一次性问答无法沉淀进度</h4>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section" id="sec-02">
-        <p class="sec-index">02</p>
-        <h2>7 大模块咬合运转：让每一次任务产出都能推动阶段晋级</h2>
-        <p>围绕“看清差距 → 拆解路径 → 每日推进 → 反馈晋级”的主线，当前 MVP 已在全栈层面完整跑通 7 个核心业务模块：支持上传 <code>.pdf</code>、<code>.doc/.docx</code> 及图片（<code>tesseract.js</code> OCR）格式的个人简历并解析目标岗位 JD，依次完成<strong>职业目标分析</strong>、<strong>胜任力差距分析</strong>与<strong>分阶段成长路线规划</strong>；进入执行期后，系统生成<strong>每日可执行任务</strong>（注册用户可上传任务产出附件留存证据），根据完成反馈复评能力成长并裁决是否进入下一阶段，全程辅以融合知识库的<strong>职业教练</strong>与灵活的<strong>多模型设置</strong>。</p>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/01-system-architecture.svg" data-zoom-cap="图 1｜职引 Career OS 系统架构：上层个性化成长闭环与下层确定性评估、RAG 及风控底座">
-            <img src="../../assets/projects/career-os/01-system-architecture.svg" alt="职引 Career OS 系统双层架构图" loading="lazy">
-          </button>
-          <figcaption>
-            <span>图 1｜上层 4 步成长推进主线 × 下层确定性评估、阈值 RAG 与多模型网关底座</span>
-            <span class="zoom-hint">点击放大 ↗</span>
-          </figcaption>
-        </figure>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/02-live-home.png" data-zoom-cap="图 2｜Career OS 线上入口：清晰的四阶段成长主线与个人成长档案保存">
+    <article class="case-prose"><section class="case-section" id="sec-01"><p class="sec-index">01</p><h2>从两年产品经验，到今天的一项练习</h2><p>假设你做了两年传统产品，做过用户调研和需求分析，想投 AI 产品经理。岗位要求里写着「能评估模型输出质量」。这句话怎么变成你今天可以做的事？</p><div class="tryout" id="careerWalkthrough"></div><figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/02-live-home.png" data-zoom-cap="图 1｜Career OS 线上入口：清晰的四阶段成长主线与个人成长档案保存">
             <img src="../../assets/projects/career-os/02-live-home.png" alt="Career OS 线上入口界面截图" loading="lazy">
           </button>
           <figcaption>
-            <span>图 2｜线上产品入口：将定位、评估、路线与执行计划收敛为低认知负担的四阶段主线</span>
+            <span>图 1｜线上产品入口：将定位、评估、路线与执行计划收敛为低认知负担的四阶段主线</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-section" id="sec-03">
-        <p class="sec-index">03</p>
-        <h2>关键工程决策：为什么不能把能力评估直接丢给一段大 Prompt？</h2>
-        <p>在真实开发过程中，如果把“读简历、打分、排优先级、判晋级”一股脑交给大模型自由生成，系统很快就会暴露评分前后漂移、长列表漏判与自造能力名词三大顽疾。</p>
-        <ul class="case-points">
-          <li><strong>确定性计算与模型生成严格分离</strong></li>
-          <li><strong>对照实验驱动的分批并行评估</strong></li>
-          <li><strong>三层幻觉治理防线</strong></li>
-        </ul>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/03-engineering-decisions.svg" data-zoom-cap="图 3｜开发实测中演进出的三项关键工程取舍：确定性分离、分批防退化与拒答保护">
+        </figure></section>
+<section class="case-section" id="sec-02"><p class="sec-index">02</p><h2>为什么没让 AI 直接给简历打分？</h2><p>同一份简历换个问法就得到不同分数，用户很难判断自己有没有进步。我让模型从简历和岗位描述中提取证据，再用固定规则计算差距。</p><p>比如简历里提到「负责客服产品」，可以支持场景经验这一项。至于是否设计过模型评测集，还需要具体样例。缺少证据的地方，留给用户补充。</p><figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/03-engineering-decisions.svg" data-zoom-cap="图 2｜开发实测中演进出的三项关键工程取舍：确定性分离、分批防退化与拒答保护">
             <img src="../../assets/projects/career-os/03-engineering-decisions.svg" alt="Career OS 三项关键 AI 工程设计取舍对比图" loading="lazy">
           </button>
           <figcaption>
-            <span>图 3｜从“直觉方案踩坑”到“工程约束收敛”的三次关键设计迭代</span>
+            <span>图 2｜从“直觉方案踩坑”到“工程约束收敛”的三次关键设计迭代</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-section" id="sec-04">
-        <p class="sec-index">04</p>
-        <h2>融合 RAG 的职业教练：宁可直说“知识库未覆盖”，也不编造面试概念</h2>
-        <p>针对转型者在做每日任务时随时冒出的概念追问，系统内置了多轮对话职业教练。</p>
-        <ul class="case-points">
-          <li><strong>99 张精选知识卡片向量化</strong></li>
-          <li><strong>余弦相似度阈值硬截断</strong></li>
-          <li><strong>引用来源强校验与显式拒答</strong></li>
-        </ul>
-      </section>
-
-      <section class="case-section" id="sec-05">
-        <p class="sec-index">05</p>
-        <h2>自建多模型网关：平衡零门槛体验、BYOK 自由度与公网防刷风控</h2>
-        <p>为了让访客打开网页就能直接跑通主流程，同时避免公网暴露导致 API 账单与存储失控，后端围绕模型调用、身份权限与附件生命周期做了完整的生产级加固：</p>
-        <ul class="case-points">
-          <li><strong>默认 DeepSeek + 多厂商加密 BYOK</strong></li>
-          <li><strong>游客 / 注册双轨配额与分层限流</strong></li>
-          <li><strong>双存储兼容与数据主权</strong></li>
-        </ul>
-        <figure class="case-figure">
-          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/04-rag-and-gateway.svg" data-zoom-cap="图 4｜99 张知识卡片阈值 RAG 检索护栏（左）与自建多模型配额安全网关（右）">
+        </figure></section>
+<section class="case-section" id="sec-03"><p class="sec-index">03</p><h2>职业教练不知道答案时怎么办？</h2><p>教练先从 99 张精选知识卡中检索相关内容。相似度达不到阈值时，系统会说明依据不足。通过阈值后，还要检查回答引用的卡片是否真的在检索结果里。</p><p>例如，知识卡能解释如何做模型评估，却无法证明某家公司下周会问哪道面试题。这时就该明确告诉用户，哪些信息还需要自行确认。</p><figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/04-rag-and-gateway.svg" data-zoom-cap="图 3｜99 张知识卡片阈值 RAG 检索护栏（左）与自建多模型配额安全网关（右）">
             <img src="../../assets/projects/career-os/04-rag-and-gateway.svg" alt="Career OS RAG 护栏与多模型网关示意图" loading="lazy">
           </button>
           <figcaption>
-            <span>图 4｜左：余弦阈值截断与同构维度校验；右：多供应商 BYOK 与双轨配额风控</span>
+            <span>图 3｜左：余弦阈值截断与同构维度校验；右：多供应商 BYOK 与双轨配额风控</span>
             <span class="zoom-hint">点击放大 ↗</span>
           </figcaption>
-        </figure>
-      </section>
-
-      <section class="case-section" id="sec-06">
-        <p class="sec-index">06</p>
-        <h2>诚实交代当前边界：先把确定性闭环做扎实，再走向自主 Agent</h2>
-        <p>复盘整个构建过程，我刻意没有在一开始就追求炫技式的“全自动多 Agent 编排”——在胜任力标尺、证据判定与评估稳定性还没立住之前，盲目引入过多自主规划只会放大幻觉与成本。</p>
-        <div class="roadmap-grid">
-          <div class="roadmap-item">
-            <strong>01 · 跨周期长期学习记忆</strong>
-          </div>
-          <div class="roadmap-item">
-            <strong>02 · 动态自主任务规划（Agent 化）</strong>
-          </div>
-          <div class="roadmap-item">
-            <strong>03 · 多目标岗位胜任力扩展</strong>
-          </div>
-        </div>
-        <div class="case-bottom-nav">
-          <a class="case-bottom-back" href="../../index.html#projects">← 返回全部项目 · BUILDING THINGS</a>
-        </div>
-      </section>
-    </article>
+        </figure></section>
+<section class="case-section" id="sec-04"><p class="sec-index">04</p><h2>做完任务，能力就提升了吗？</h2><p>勾选「已完成」只能说明做过练习。提交评测表后，教练才能针对样本和判断标准给出反馈，复评时也能看到新的证据。</p><p>比如，评测表里写了「回答不好」，下一步就可以把它拆成事实错误、遗漏条件、没有依据三类，让另一个人也能照着标准判断。</p></section>
+<section class="case-section" id="sec-05"><p class="sec-index">05</p><h2>一个人如何把这个产品做出来？</h2><p>我先把简历、岗位要求、能力差距和任务成果之间的关系画出来，再用 AI 辅助实现页面和接口。哪些证据能影响评分、什么时候必须拒答，由我定义规则，再用测试检查。</p><p>界面使用 Next.js、React 和 TypeScript。检索增强生成（RAG）负责提供知识依据，多模型网关统一处理模型调用，让评估规则可以独立于模型调整。</p><figure class="case-figure">
+          <button type="button" class="case-figure-btn" data-zoom-src="../../assets/projects/career-os/01-system-architecture.svg" data-zoom-cap="图 4｜职引 Career OS 系统架构：上层个性化成长闭环与下层确定性评估、RAG 及风控底座">
+            <img src="../../assets/projects/career-os/01-system-architecture.svg" alt="职引 Career OS 系统双层架构图" loading="lazy">
+          </button>
+          <figcaption>
+            <span>图 4｜上层 4 步成长推进主线 × 下层确定性评估、阈值 RAG 与多模型网关底座</span>
+            <span class="zoom-hint">点击放大 ↗</span>
+          </figcaption>
+        </figure></section>
+<section class="case-section" id="sec-06"><p class="sec-index">06</p><h2>第二天，用户会带着成果回来吗？</h2><p>下一版我想验证两件事。第一天拿到建议的人，有多少真的提交了第一份练习？第二天回来的人，能不能根据反馈改好它？</p><p>如果很多人停在任务页，我会先比较「学习模型评估」和「为 5 条客服回答标注错误类型」这两种写法，看把第一步写具体，能否让更多人动手。</p></section><div class="case-actions-row"><a href="../../index.html#projects">返回首页作品</a><a href="../quicklyseek/">下一个项目 · QuicklySeek ↗</a></div></article>
   </main>
 
   <footer class="case-footer">
@@ -204,5 +101,5 @@
     <p class="lightbox-cap" id="lightboxCap"></p>
   </div>
   <script src="../../js/project-case.js"></script>
-</body>
+<script src="../../js/examples.js"></script></body>
 </html>

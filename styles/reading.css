@@ -1,0 +1,25 @@
+.content-brand-mark,.case-brand-mark{background:#c4fa38;color:#15151a}
+.writing-title{font-size:clamp(26px,5.2vw,64px);line-height:1.2;text-wrap:balance}
+.writing-title span{color:#696970}
+.case-actions-row,.tryout>div,.read-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.case-actions-row{width:92%;max-width:1160px;margin:24px auto 16px;justify-content:space-between;font-size:15px}
+.case-prose .case-actions-row{width:100%;border-top:1px solid #ccc;padding-top:24px}
+.case-actions-row a,.related-reading a,.read-tools a{color:inherit;text-decoration:none}
+.case-actions-row a:hover,.related-reading a:hover,.read-tools a:hover{color:#6245ab;text-decoration:underline}
+.tryout{margin:24px 0;padding:clamp(16px,3vw,32px);background:#eeecfa;color:#17161e;border-radius:24px}
+.tryout small{display:block;margin-bottom:16px;font-size:14px}
+.tryout button,.case-actions-row button,.read-tools button{font-weight:600;line-height:1.4;font-family:inherit;font-size:14px;border:1px solid #aaa8b6;padding:10px 16px;background:white;color:#18181f;border-radius:32px;cursor:pointer}
+.tryout button[aria-pressed=true],.tryout>button,.case-actions-row button{background:#17171e;color:white;border-color:transparent}
+.tryout button:hover,.case-actions-row button:hover,.read-tools button:hover{background:#c4fa38;color:#17171e}
+.tryout p{margin:20px 0!important;min-height:4em}
+.case-prose details{border-bottom:1px solid #ccc;padding:16px 0}
+.case-prose summary{cursor:pointer;font-weight:700}
+.demo-paused *{animation-play-state:paused!important;transition:none!important}
+dialog button.gallery-arrow{position:fixed;top:48%;right:12px;left:auto;bottom:auto;width:44px;height:44px;display:grid;place-items:center;background:white;color:black;border-radius:50%;font-size:20px;cursor:pointer;z-index:10;transform:none}
+dialog button.gallery-arrow:nth-last-child(2){left:12px;right:auto}
+.read-tools{font-size:15px;margin:20px 0;justify-content:space-between}
+.article-detail details,.related-reading{margin:24px 0;border-block:1px solid #d5d5db;padding:16px 0;text-align:left;line-height:1.7}
+.article-detail summary{cursor:pointer}
+.article-detail details a,.related-reading a{display:block;margin:12px 0;color:inherit;font-size:16px}
+.article-detail :is(h2,h3){scroll-margin-top:100px}
+#readProgress{position:fixed;top:0;left:0;z-index:2000;height:4px;background:#7754d2;pointer-events:none}

@@ -7,7 +7,7 @@
   <meta name="description" content="quicklyseek 开源 Agent Skill 案例拆解：在固定检索预算内完成陌生行业研究、多市场官方财报数字核查与面试提纲生成的轻量协议设计。">
   <title>quicklyseek · 行业研究与核查 Skill | 卓琳凌 JOLIN</title>
   <link rel="stylesheet" href="../../styles/project-case.css">
-</head>
+<link rel="stylesheet" href="../../styles/reading.css"></head>
 <body>
   <header class="case-nav">
     <a class="case-brand" href="../../index.html#home" aria-label="返回卓琳凌个人主页">
@@ -16,7 +16,7 @@
     </a>
     <nav class="case-nav-actions" aria-label="案例页导航">
       <a class="case-nav-link" href="../index.html">← 全部项目</a>
-      <a class="case-nav-pill" href="https://github.com/Jolinsk601/quicklyseek" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 ↗</a>
+
     </nav>
   </header>
 
@@ -26,7 +26,7 @@
       <h1 class="case-title">
         quicklyseek
       </h1>
-      <p class="case-lead">让 AI 做行业研究时，每个数字都能核对来源、不再胡编。</p>
+      <p class="case-lead">AI 给你的数字，你敢直接拿去面试吗？</p>
 
       <div class="case-meta-grid" aria-label="项目关键信息">
         <div class="case-meta-cell">
@@ -88,7 +88,7 @@
 
       <section class="case-section" id="sec-01">
         <p class="sec-index">01</p>
-        <h2>大模型最擅长“把二手估算写成精确小数”，而求职调研恰恰最怕这件事</h2>
+        <h2>大模型最擅长“把二手估算写成精确小数”，而求职调研恰恰最怕这件事</h2><div class="tryout" id="researchCheck"></div>
         <p>跨行业看机会或快速摸底陌生赛道时，直接向通用大模型提问往往会踩中三个隐蔽的坑：一是营收占比张口就来（把第三方模糊猜测写成精确到小数点后一位的百分比）；二是官方财报与自媒体口径混为一谈且无从回溯；三是不管用户只问行业还是准备面试，模型总想讨好式地脑补岗位画像甚至硬塞一套“职业规划”。</p>
         <div class="insight-grid">
           <div class="insight-card">
@@ -153,20 +153,20 @@
 
       <section class="case-section" id="sec-05">
         <p class="sec-index">05</p>
-        <h2>产品复盘：用最轻的规则协议，固化最关键的人机分工</h2>
+        <h2>知道在哪里停下来，也是能力的一部分。</h2>
         <ul class="case-points">
           <li><strong>清楚不知道什么，比显得无所不知更重要</strong></li>
           <li><strong>工具负责守纪律，人负责做最终判断</strong></li>
         </ul>
         <div class="case-bottom-nav">
-          <a class="case-bottom-back" href="../../index.html#projects">← 返回全部项目 · BUILDING THINGS</a>
+
           <a class="case-btn-primary" href="https://github.com/Jolinsk601/quicklyseek" target="_blank" rel="noopener noreferrer">
             <span>前往 GitHub 获取 quicklyseek</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>
       </section>
-    </article>
+    <div class="case-actions-row"><a href="../../index.html#projects">返回首页作品</a><a href="../friend-manual/">下一个项目 · 朋友说明书 ↗</a></div></article>
   </main>
 
   <footer class="case-footer">
@@ -180,5 +180,5 @@
     <p class="lightbox-cap" id="lightboxCap"></p>
   </div>
   <script src="../../js/project-case.js"></script>
-</body>
+<script src="../../js/examples.js"></script></body>
 </html>
